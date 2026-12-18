@@ -1,11 +1,12 @@
 {
-  "name": "Timesheet Creator",
-  "short_name": "Timesheet",
-  "description": "Daily timesheet, invoice, and quote tracker",
+  "name": "Timesheet Beta",
+  "short_name": "TS Beta",
+  "description": "The redesigned Timesheet app: jobs, invoices, Black Iron parts and truck inventory",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0e1430",
-  "theme_color": "#0e1430",
+  "background_color": "#0f1115",
+  "theme_color": "#111318",
   "orientation": "portrait-primary",
   "icons": [
     {

@@ -1,0 +1,62 @@
+# Bumps the service worker cache name (timesheet-beta-vNN in sw.js) whenever
+# app files change on main, so installed copies drop the old cache and pick up
+# the new version.
+name: Bump cache version
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'sw.js'          # a sw.js-only push needs no bump (and avoids loops)
+      - '.github/**'
+      - '**.md'
+  workflow_dispatch:     # lets you bump by hand from the Actions tab
+
+permissions:
+  contents: write        # push the bump commit
+  pages: write           # request a Pages rebuild
+
+concurrency:
+  group: bump-cache-version
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Bump CACHE in sw.js
+        id: bump
+        run: |
+          current=$(grep -oP "^const CACHE = 'timesheet-beta-v\K[0-9]+(?=';)" sw.js || true)
+          if [ -z "$current" ]; then
+            echo "::error file=sw.js::Could not find a line like: const CACHE = 'timesheet-beta-v5';"
+            exit 1
+          fi
+          next=$((current + 1))
+          sed -i -E "s/^const CACHE = 'timesheet-beta-v[0-9]+';/const CACHE = 'timesheet-beta-v${next}';/" sw.js
+          echo "version=timesheet-beta-v${next}" >> "$GITHUB_OUTPUT"
+          echo "Bumped timesheet-beta-v${current} -> timesheet-beta-v${next}"
+
+      - name: Commit and push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Bump cache version to ${{ steps.bump.outputs.version }}"
+          # Retry if main moved while we ran (e.g. two uploads in quick succession)
+          for i in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase origin main
+          done
+          exit 1
+
+      # Pushes made with GITHUB_TOKEN may not start a Pages build by themselves,
+      # so ask for one explicitly to make sure the new sw.js gets deployed.
+      - name: Request Pages build
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

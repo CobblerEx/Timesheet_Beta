@@ -1,7 +1,10 @@
-// ── Timesheet PWA — Service Worker ──────────────────────────────────────────
-// Bump the cache name any time you deploy updated files so old caches are
-// cleared automatically on the next visit.
-const CACHE = 'timesheet-v4';
+// ── Timesheet Beta PWA — Service Worker ─────────────────────────────────────
+// The beta sits next to the main Timesheet app on the same site, so its cache
+// has its own name ("timesheet-beta-vNN") and it only ever deletes its own old
+// caches. The number is bumped on every push to main by
+// .github/workflows/bump-cache-version.yml, so installed copies update.
+const CACHE = 'timesheet-beta-v1';
+const PREFIX = 'timesheet-beta-';
 
 // App shell + all CDN assets needed to run fully offline
 const FILES = [
@@ -20,40 +23,59 @@ const FILES = [
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css',
 ];
 
+function precache() {
+  return caches.open(CACHE)
+    // cache: 'reload' skips the browser's HTTP cache (GitHub Pages lets it keep
+    // files ~10 min), so a new version never stores a stale copy of a file.
+    .then(cache => cache.addAll(FILES.map(url => new Request(url, { cache: 'reload' }))));
+}
+
 // ── Install: pre-cache everything ───────────────────────────────────────────
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then(cache => cache.addAll(FILES))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil(precache().then(() => self.skipWaiting()));
 });
 
-// ── Activate: delete any old caches ─────────────────────────────────────────
+// ── Activate: delete this app's old caches (never the main app's) ──────────
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys =>
-        Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-      )
+      .then(keys => Promise.all(keys.filter(k => k.startsWith(PREFIX) && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
-// ── Fetch: cache-first for app files, network-first for everything else ──────
+// The main app's service worker clears every cache but its own when it
+// updates, and that can include this one. Fill it again (when online) the
+// next time the beta is opened, so it keeps working offline.
+let refilling = null;
+function ensureCache() {
+  if (!refilling) {
+    refilling = caches.open(CACHE)
+      .then(cache => cache.match('./index.html'))
+      .then(hit => (hit ? null : precache()))
+      .catch(() => {})
+      .then(() => { refilling = null; });
+  }
+  return refilling;
+}
+
+// ── Fetch: cache-first for app files, network for everything else ──────────
 self.addEventListener('fetch', event => {
   const { request } = event;
+
+  // Leave POSTs (AI Parse / AI Write calls) and other non-GET requests to the
+  // browser: they cannot be cached, and an offline fallback to index.html
+  // would look like an empty AI reply.
+  if (request.method !== 'GET') return;
+
+  if (request.mode === 'navigate') event.waitUntil(ensureCache());
+
   const url = new URL(request.url);
+  // The folder itself (…/Timesheet_Beta/) is the app page
+  const isAppRoot = url.origin === self.location.origin && url.pathname === new URL('./', self.registration.scope).pathname;
 
-  // Serve root or bare path from cached index.html
-  if (url.pathname === '/' || url.pathname === '') {
-    event.respondWith(caches.match('./index.html'));
-    return;
-  }
-
-  // Cache-first strategy: perfect for a static offline app
   event.respondWith(
-    caches.match(request).then(cached => {
+    caches.match(isAppRoot ? './index.html' : request).then(cached => {
       if (cached) return cached;
 
       // Not in cache — try the network then cache the result
@@ -67,8 +89,10 @@ self.addEventListener('fetch', event => {
           return response;
         })
         .catch(() => {
-          // Fully offline and not cached — fall back to the app shell
-          return caches.match('./index.html');
+          // Offline and not cached: opening the app gets the app shell; other
+          // files (scripts, images) fail normally instead of getting HTML.
+          if (request.mode === 'navigate') return caches.match('./index.html');
+          return Response.error();
         });
     })
   );
