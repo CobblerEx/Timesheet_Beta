@@ -3,7 +3,7 @@
 // has its own name ("timesheet-beta-vNN") and it only ever deletes its own old
 // caches. The number is bumped on every push to main by
 // .github/workflows/bump-cache-version.yml, so installed copies update.
-const CACHE = 'timesheet-beta-v1';
+const CACHE = 'timesheet-beta-v2';
 const PREFIX = 'timesheet-beta-';
 
 // App shell + all CDN assets needed to run fully offline
