@@ -25043,7 +25043,7 @@
       // ══ Everything that moves ══════════════════════════════════════════════
       const DX = [1, 0, -1, 0], DY = [0, 1, 0, -1], KMH = .42;
       let W = null;   // the world while the game is open
-      const COST = { mail: ['Mailbox', 25], bin: ['Garbage bin', 5], binb: ['Recycling bin', 5], fence: ['Fence panel', 30], snowman: ['Somebody\'s snowman', 0], flamingo: ['Lawn flamingo', 10], bench: ['Park bench', 40], hyd: ['Hydrant', 60] };
+      const COST = { mail: ['Mailbox', 10], bin: ['Garbage bin', 0], binb: ['Recycling bin', 0], fence: ['Fence panel', 10], snowman: ['Somebody\'s snowman', 0], flamingo: ['Lawn flamingo', 5], bench: ['Park bench', 15], hyd: ['Hydrant', 20] };
       const seg = (n, d) => { const m = n.to[d]; return { n, m, d, L: Math.abs(m.x - n.x) + Math.abs(m.y - n.y), h0: d % 2 ? n.hy : n.hx, h1: d % 2 ? m.hy : m.hx, big: d % 2 ? n.hx > 30 : n.hy > 30 }; };
       // Which way has the green: 0 go, 1 amber, 2 stop
       const lightAt = (n, d) => { const t = (W.t + n.ph) % 20, q = d % 2 ? (t + 10) % 20 : t; return q < 8.2 ? 0 : q < 9.7 ? 1 : 2; };
@@ -25868,14 +25868,17 @@
 
       // ── What happens out on the road ────────────────────────────────────
       function charge(n, t) { G.today.billed -= n; G.billed -= n; G.wk.me -= n; UI.feed(n ? `${t}  -$${n}` : t, 'You', true); }
-      let lastTicket = -99, lastComp = -99;
+      // Steering with a thumb is not easy, so small bumps are free, big ones are cheap and one crash is one bill
+      let lastTicket = -99, lastComp = -99, lastBump = -99; const TICKET = { red: 20, speed: 15, crash: 25, cruiser: 50 };
+      function fender(v) { if (v < 110 || W.t - lastBump < 8) return; lastBump = W.t; charge(Math.min(30, 10 + Math.round((v - 110) / 40) * 5), 'Fender repair'); }
       function complain(t) { if (W.t - lastComp < 20) return; lastComp = W.t; G.today.comp++; if (G.job) G.job.comp++; radio(W.look.letters ? `Somebody just called the number on your ${W.look.ride === 'hatch' ? 'car' : 'truck'}. ${t}` : t, W.look.letters ? 'Dispatch' : 'Street', true); }
       function wireWorld() {
         CITY.props.forEach(p => { p.x0 = p.x; p.y0 = p.y; p.a0 = p.a; });
-        W.on = { horn: () => sfx('horn'), smash: p => { const [n, c] = COST[p.kind]; charge(c, n); sfx('door'); if (p.kind === 'snowman') complain('A kid is crying about a snowman.'); }, crash: (o, v) => { if (v > 70) charge(Math.round(v / 10) * 5, 'Fender repair'); if (o.name === 'cop') ticket('You hit a cruiser', 180); else { if (o.name.startsWith('rv_') && v > 40) complain(`${rn(o.name.slice(3))} called. That was their truck.`); foul('crash'); } }, hit: h => { sfx('crash'); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} const J = G.job; if (J && (JOB[J.s].haul || JOB[J.s].drop || J.helper) && h > 60) { const st = J.stops[0]; if (JOB[J.s].haul && st && st.act === 'site') { J.cargo = Math.max(.2, J.cargo - h / 900); UI.feed('The equipment slid. Easy.', 'Cargo', true); } } }, dive: () => sfx('horn'), mad: () => complain(['You nearly took my foot off!', 'Slow down on our street.', 'That was the sidewalk!'][fl(R() * 3)]), foul };
+        W.on = { horn: () => sfx('horn'), smash: p => { const [n, c] = COST[p.kind]; charge(c, n); sfx('door'); if (p.kind === 'snowman') complain('A kid is crying about a snowman.'); }, crash: (o, v) => { fender(v); if (o.name === 'cop') ticket('You hit a cruiser', TICKET.cruiser, o); else { if (o.name.startsWith('rv_') && v > 40) complain(`${rn(o.name.slice(3))} called. That was their truck.`); foul('crash'); } }, hit: h => { sfx('crash'); if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {} const J = G.job; if (J && (JOB[J.s].haul || JOB[J.s].drop || J.helper) && h > 60) { const st = J.stops[0]; if (JOB[J.s].haul && st && st.act === 'site') { J.cargo = Math.max(.2, J.cargo - h / 900); UI.feed('The equipment slid. Easy.', 'Cargo', true); } } }, dive: () => sfx('horn'), mad: () => complain(['You nearly took my foot off!', 'Slow down on our street.', 'That was the sidewalk!'][fl(R() * 3)]), foul };
       }
-      function foul(k) { const c = W.cars.find(o => o.name === 'cop' && hyp(o.x - W.me.x, o.y - W.me.y) < 330); if (c && W.t - lastTicket > 20) ticket({ red: 'Running a red light', speed: 'Speeding', crash: 'Careless driving' }[k], { red: 85, speed: 60, crash: 110 }[k], c); }
-      function ticket(t, n, c) { if (W.t - lastTicket < 20) return; lastTicket = W.t; if (c) c.siren = W.t + 6; charge(n, 'Ticket: ' + t.toLowerCase()); sfx('bad'); }
+      function foul(k) { const c = W.cars.find(o => o.name === 'cop' && hyp(o.x - W.me.x, o.y - W.me.y) < 330); if (c) ticket({ red: 'Running a red light', speed: 'Speeding', crash: 'Careless driving' }[k], TICKET[k], c); }
+      function ticket(t, n, c) { // The first one each day is only a warning, and they leave you alone for a minute after
+        if (W.t - lastTicket < 60) return; lastTicket = W.t; if (c) c.siren = W.t + 6; if (!G.today.warn) { G.today.warn = 1; UI.feed(`${t}. Just a warning this time.`, 'Police', true); } else charge(n, 'Ticket: ' + t.toLowerCase()); sfx('bad'); }
 
       // ── The page ────────────────────────────────────────────────────────
       const ICO = { stick: 'fa-gamepad', keys: 'fa-arrows-left-right' };
