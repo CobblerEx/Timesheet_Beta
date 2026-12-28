@@ -4,7 +4,7 @@
 // caches. The number is bumped on every push to main by
 // .github/workflows/bump-cache-version.yml, so installed copies update.
 // The app shows it as its version: timesheet-beta-v102 is version 1.02.
-const CACHE = 'timesheet-beta-v112';
+const CACHE = 'timesheet-beta-v113';
 const PREFIX = 'timesheet-beta-';
 
 // App shell + all CDN assets needed to run fully offline
