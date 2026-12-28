@@ -3,7 +3,8 @@
 // has its own name ("timesheet-beta-vNN") and it only ever deletes its own old
 // caches. The number is bumped on every push to main by
 // .github/workflows/bump-cache-version.yml, so installed copies update.
-const CACHE = 'timesheet-beta-v3';
+// The app shows it as its version: timesheet-beta-v102 is version 1.02.
+const CACHE = 'timesheet-beta-v101';
 const PREFIX = 'timesheet-beta-';
 
 // App shell + all CDN assets needed to run fully offline
@@ -23,11 +24,18 @@ const FILES = [
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css',
 ];
 
+// Cached too, but an install never fails because of them: 3D for the Pipe layout.
+const OPTIONAL_FILES = [
+  'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+];
+
 function precache() {
   return caches.open(CACHE)
     // cache: 'reload' skips the browser's HTTP cache (GitHub Pages lets it keep
     // files ~10 min), so a new version never stores a stale copy of a file.
-    .then(cache => cache.addAll(FILES.map(url => new Request(url, { cache: 'reload' }))));
+    .then(cache => cache.addAll(FILES.map(url => new Request(url, { cache: 'reload' })))
+      .then(() => Promise.all(OPTIONAL_FILES.map(url =>
+        cache.add(new Request(url, { cache: 'reload' })).catch(() => {})))));
 }
 
 // ── Install: pre-cache everything ───────────────────────────────────────────
@@ -68,9 +76,13 @@ self.addEventListener('fetch', event => {
   // would look like an empty AI reply.
   if (request.method !== 'GET') return;
 
+  const url = new URL(request.url);
+
+  // Private and always changing (the automatic backup): never keep a copy.
+  if (url.hostname === 'api.github.com' || request.cache === 'no-store') return;
+
   if (request.mode === 'navigate') event.waitUntil(ensureCache());
 
-  const url = new URL(request.url);
   // The folder itself (…/Timesheet_Beta/) is the app page
   const isAppRoot = url.origin === self.location.origin && url.pathname === new URL('./', self.registration.scope).pathname;
 
