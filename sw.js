@@ -4,7 +4,7 @@
 // and it only ever deletes its own old caches. The number is bumped on every
 // push to main by .github/workflows/bump-cache-version.yml, so installed
 // copies update. It is also the version shown in Settings: v117 is 1.17.
-const CACHE = 'timesheet-beta-v120';
+const CACHE = 'timesheet-beta-v121';
 const PREFIX = 'timesheet-beta-';
 
 // Everything needed to play offline
