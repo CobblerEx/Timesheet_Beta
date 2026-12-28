@@ -2649,324 +2649,332 @@
       .pp-help p { margin:.35rem 0; }
       .pp-help b { color:var(--ink); }
 
-      /* ════════════════════════ GAME ════════════════════════ */
-      /* Rank colours: Rookie steel → Apprentice bronze → Journeyman silver → Service Tech gold →
-         Senior emerald → Lead sapphire → Master amethyst → Field Legend ruby → Hall of Fame */
-      .r0 { --rk1: #9aa4b6; --rk2: #586172; }
-      .r1 { --rk1: #e09a5a; --rk2: #8f5426; }
-      .r2 { --rk1: #dfe6ee; --rk2: #7d8896; }
-      .r3 { --rk1: #ffd257; --rk2: #b9841a; }
-      .r4 { --rk1: #4fe0b8; --rk2: #158a6b; }
-      .r5 { --rk1: #6eb0ff; --rk2: #2257c9; }
-      .r6 { --rk1: #c191ff; --rk2: #6b37c9; }
-      .r7 { --rk1: #ff7d8e; --rk2: #b9253a; }
-      .r8 { --rk1: #ffe27a; --rk2: #e0447c; }
-      .t1 { --tc: #d99357; --tc-tx: #e8a56b; }
-      .t2 { --tc: #c4ced9; --tc-tx: #d5dde6; }
-      .t3 { --tc: #f5c242; --tc-tx: #ffd257; }
-      .t4 { --tc: #8fe3f0; --tc-tx: #9feefa; }
-      html[data-theme="daylight"] .t1 { --tc-tx: #9a5a22; }
-      html[data-theme="daylight"] .t2 { --tc: #9aa6b3; --tc-tx: #56616e; }
-      html[data-theme="daylight"] .t3 { --tc: #e0a91f; --tc-tx: #8a6200; }
-      html[data-theme="daylight"] .t4 { --tc: #3fb8cc; --tc-tx: #0e6f80; }
+      /* ════════════════════════ CAREER AND SHOP ════════════════════════ */
+      /* Rank plates: five apprentice years in steel and bronze, then the trade ranks */
+      .r0 { --rk1: #7b858f; --rk2: #4a525a; }
+      .r1 { --rk1: #87786a; --rk2: #51463b; }
+      .r2 { --rk1: #96765a; --rk2: #5a432f; }
+      .r3 { --rk1: #a67c55; --rk2: #64472c; }
+      .r4 { --rk1: #b58553; --rk2: #6b4a28; }
+      .r5 { --rk1: #5b7ea3; --rk2: #2b4461; }
+      .r6 { --rk1: #56877a; --rk2: #274a40; }
+      .r7 { --rk1: #8a5a5e; --rk2: #4e2a2e; }
+      .r8 { --rk1: #c2a05a; --rk2: #7a5c26; }
+      .r9 { --rk1: #3b4149; --rk2: #14171b; }
+      .t1 { --tc: #a5764c; --tc-tx: #c79a72; }
+      .t2 { --tc: #98a3ad; --tc-tx: #bac3cb; }
+      .t3 { --tc: #b8923f; --tc-tx: #d6b468; }
+      .t4 { --tc: #7f98a8; --tc-tx: #b4cddb; }
+      html[data-theme="daylight"] .t1 { --tc-tx: #7d5230; }
+      html[data-theme="daylight"] .t2 { --tc-tx: #55606a; }
+      html[data-theme="daylight"] .t3 { --tc-tx: #7a5a14; }
+      html[data-theme="daylight"] .t4 { --tc-tx: #37596c; }
+      :root { --gm-gold: #d0ac62; }
+      html[data-theme="daylight"] { --gm-gold: #7a5a14; }
 
-      /* Level emblem: a hexagon in the rank's colours */
+      /* Level plate */
       .gm-emblem {
         position: relative; flex: 0 0 auto;
         display: inline-flex; align-items: center; justify-content: center;
-        width: 40px; height: 44px;
+        width: 38px; height: 42px;
         clip-path: polygon(50% 0, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
-        background: linear-gradient(160deg, var(--rk1), var(--rk2));
-        color: #fff; font-weight: 800; font-size: .95rem; letter-spacing: -.02em;
+        background: linear-gradient(170deg, var(--rk1), var(--rk2));
+        color: #fff; font-weight: 700; font-size: .92rem;
       }
       .gm-emblem::before {
-        content: ""; position: absolute; inset: 3px;
+        content: ""; position: absolute; inset: 2px;
         clip-path: polygon(50% 0, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
-        background: linear-gradient(160deg, rgba(255,255,255,.28), rgba(0,0,0,.18) 60%);
+        background: linear-gradient(170deg, var(--rk2), rgba(0,0,0,.35));
+        opacity: .55;
       }
-      .gm-emblem b { position: relative; text-shadow: 0 1px 2px rgba(0,0,0,.45); font-variant-numeric: tabular-nums; }
-      .gm-emblem.r8 { background: linear-gradient(135deg, #ffe27a, #ff9f43 35%, #ff5b8a 65%, #8f6bff); }
-      .gm-emblem-lg { width: 54px; height: 60px; font-size: 1.25rem; }
-      .gm-emblem-xl { width: 84px; height: 94px; font-size: 2rem; }
+      .gm-emblem.r9 { background: linear-gradient(170deg, #c39b4c, #7a5c26); }
+      .gm-emblem b { position: relative; font-variant-numeric: tabular-nums; }
+      .gm-emblem-lg { width: 48px; height: 54px; font-size: 1.12rem; }
 
-      .gm-bar { position: relative; display: block; height: 8px; border-radius: 999px; background: var(--sf3); overflow: hidden; }
-      .gm-bar > i {
-        position: absolute; inset: 0 auto 0 0; border-radius: inherit;
-        background: linear-gradient(90deg, var(--acc), #ffd257);
-        transition: width .8s cubic-bezier(.2,.9,.3,1);
-      }
-      .gm-bar.sm { height: 6px; }
-      .gm-dim { color: var(--mute); font-size: .8rem; }
-      .gm-today { color: #e0a400; font-weight: 750; font-size: .78rem; white-space: nowrap; }
-      html[data-theme="daylight"] .gm-today { color: #8a6200; }
+      .gm-bar { position: relative; display: block; height: 6px; border-radius: 3px; background: var(--sf3); overflow: hidden; }
+      .gm-bar > i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--acc); transition: width .6s ease; }
+      .gm-bar.sm { height: 4px; }
+      .gm-dim { color: var(--mute); font-size: .82rem; }
+      .gm-strong { color: var(--ink); font-weight: 650; }
+      .gm-today { color: var(--gm-gold); font-weight: 600; font-size: .8rem; }
+      .gm-c { color: var(--gm-gold); font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .gm-c small { margin-left: .22em; font-size: .72em; font-weight: 600; letter-spacing: .04em; opacity: .85; color: inherit !important; }
 
-      /* ── Header chip: level ring + streak ── */
+      /* ── Header: level ring and streak ── */
       .gm-chip {
-        flex: none; display: inline-flex; align-items: center; gap: 6px;
-        min-height: 40px; height: 40px; margin: 0; padding: 3px 10px 3px 3px;
+        flex: none; display: inline-flex; align-items: center; gap: 7px;
+        min-height: 40px; height: 40px; margin: 0; padding: 3px 11px 3px 3px;
         border: 1px solid var(--line); border-radius: 999px;
         background: var(--sf2); color: var(--ink); box-shadow: none;
         font: inherit; font-size: 1rem; cursor: pointer;
       }
-      .gm-chip:active { transform: scale(.95); }
+      #appHeader .gm-chip { margin-left: auto; }
       .gm-ring { position: relative; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; }
       .gm-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-      .gm-ring circle { fill: none; stroke-width: 3.4; }
+      .gm-ring circle { fill: none; stroke-width: 2.8; }
       .gm-ring-bg { stroke: var(--sf3); }
-      .gm-ring-fg { stroke: var(--rk1, var(--acc)); stroke-linecap: round; stroke-dasharray: 97.4; stroke-dashoffset: 97.4; transition: stroke-dashoffset .9s cubic-bezier(.2,.9,.3,1); }
-      .gm-ring b { font-size: .8rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-      .gm-streak { display: inline-flex; align-items: center; gap: 3px; font-size: .85rem; font-weight: 750; color: var(--mute); }
-      .gm-chip.lit .gm-streak { color: var(--ink); }
-      .gm-chip.lit .gm-streak i { color: #ff8a3d; filter: drop-shadow(0 0 4px rgba(255,138,61,.55)); animation: gmFlicker 2.4s ease-in-out infinite; }
-      .gm-chip.pop { animation: gmPop .6s cubic-bezier(.2,1.6,.4,1); }
-      @keyframes gmFlicker { 0%, 100% { transform: scale(1) rotate(0); } 40% { transform: scale(1.12) rotate(-4deg); } 70% { transform: scale(.96) rotate(3deg); } }
-      @keyframes gmPop { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
+      .gm-ring-fg { stroke: var(--acc); stroke-linecap: round; stroke-dasharray: 97.4; stroke-dashoffset: 97.4; transition: stroke-dashoffset .8s ease; }
+      .gm-ring b { font-size: .8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .gm-streak { display: inline-flex; align-items: center; gap: 5px; font-size: .85rem; font-weight: 600; color: var(--mute); }
+      .gm-streak i { font-size: .8rem; }
+      .gm-chip.lit .gm-streak { color: var(--ink2); }
 
-      /* ── Strip at the foot of the Timesheet day card ── */
+      /* ── Card under Total time ── */
       .gm-card {
-        display: flex; align-items: center; gap: 12px; width: 100%; min-height: 0;
-        margin: 0 0 1.25rem; padding: .8rem 1rem;
+        display: flex; align-items: center; gap: 13px; width: 100%; min-height: 0;
+        margin: 0 0 1.25rem; padding: .7rem 1rem .7rem .75rem;
         background: var(--sf); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow);
         color: var(--ink); text-align: left; font: inherit; font-size: 1rem; cursor: pointer;
       }
-      .gm-card:active { opacity: .75; }
-      .gm-card .gm-emblem { width: 36px; height: 40px; font-size: .9rem; }
-      .gm-card-mid { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-      .gm-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-      .gm-card-top b { font-size: .9rem; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .gm-card-mid small, .gm-card-q small { color: var(--mute); font-size: .74rem; }
-      .gm-card-q { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 5px; padding-left: 4px; }
-      .gm-dots { display: flex; gap: 4px; }
-      .gm-dots i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--bd); }
-      .gm-dots i.on { background: #3fd0a8; border-color: #3fd0a8; box-shadow: 0 0 6px rgba(63,208,168,.6); }
+      .gm-face { position: relative; flex: 0 0 54px; width: 54px; height: 62px; }
+      .gm-portrait { display: block; width: 100%; height: 100%; border-radius: 9px; background: radial-gradient(circle at 50% 35%, #7d8791, #3c434b 78%); }
+      .gm-face b { position: absolute; right: -5px; bottom: -4px; min-width: 22px; height: 20px; padding: 0 5px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; background: var(--acc); color: #fff; font-size: .74rem; font-weight: 700; box-shadow: 0 0 0 2px var(--sf); }
+      .gm-card-mid { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+      .gm-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; }
+      .gm-card-top > b { font-size: .93rem; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .gm-card-top > small { color: var(--mute); font-size: .76rem; white-space: nowrap; }
+      .gm-card-top > small:first-child { overflow: hidden; text-overflow: ellipsis; }
+      .gm-card-top .gm-c { font-size: .9rem; }
 
-      /* ── More: trophy room row ── */
+      /* ── More and Settings ── */
       .ms-item span.gm-emblem { display: inline-flex; flex-direction: row; width: 38px; height: 42px; flex: none; min-width: 0; }
-      .ms-item span.gm-emblem b { font-size: .9rem; }
-
-      /* ── Settings ── */
       .gm-set-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: .55rem 1rem; }
       .gm-set-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
       .gm-set-text b { font-size: .95rem; font-weight: 650; color: var(--ink); }
       .gm-set-text small { font-size: .8rem; color: var(--mute); }
       .gm-set-row .archive-switch { margin: 0; }
-      .gm-goal { width: 76px !important; flex: 0 0 76px; text-align: center; min-height: 40px; }
-      .settings-btn-icon.gm-set-ico { color: #e0a400; background: rgba(255,200,60,.14); }
+      .gm-goal { width: 84px !important; flex: 0 0 84px; text-align: center; min-height: 40px; margin: 0 !important; }
 
-      /* ── XP pills (never in the way: they can't be tapped) ── */
+      /* ── "+XP" notes: they never take a tap ── */
       #gmToasts {
         position: fixed; z-index: 2600; left: 50%; transform: translateX(-50%);
         top: calc(env(safe-area-inset-top, 0px) + 70px);
         display: flex; flex-direction: column; align-items: center; gap: 6px;
         pointer-events: none; width: max-content; max-width: calc(100vw - 24px);
-        transition: top .35s cubic-bezier(.2,1,.35,1);
       }
-      /* Below a banner while one is showing */
-      #gmBanner.show + #gmToasts { top: calc(env(safe-area-inset-top, 0px) + 70px + var(--gm-bn-h, 96px)); }
+      #gmBanner.show + #gmToasts { top: calc(env(safe-area-inset-top, 0px) + 70px + var(--gm-bn-h, 84px)); }
       .gm-toast {
-        display: inline-flex; align-items: center; gap: 7px;
-        padding: 7px 13px 7px 11px; border-radius: 999px;
-        background: var(--sf); border: 1px solid var(--bd); box-shadow: 0 12px 32px rgba(0,0,0,.35);
-        color: var(--ink); font-size: .85rem; font-weight: 600;
-        animation: gmToastIn .35s cubic-bezier(.2,1.4,.4,1);
-        max-width: 100%;
+        display: inline-flex; align-items: center; gap: 8px; max-width: 100%;
+        padding: 8px 14px; border-radius: 9px;
+        background: var(--sf); border: 1px solid var(--bd); box-shadow: 0 8px 24px rgba(0,0,0,.3);
+        color: var(--ink); font-size: .86rem; font-weight: 550;
+        animation: gmIn .25s ease;
       }
       .gm-toast span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-      .gm-toast i { color: #ffc23d; }
-      .gm-toast b { color: #e0a400; font-weight: 800; white-space: nowrap; }
-      html[data-theme="daylight"] .gm-toast b, html[data-theme="daylight"] .gm-toast i { color: #9a6c00; }
-      .gm-toast.out { opacity: 0; transform: translateY(-8px); transition: opacity .35s, transform .35s; }
-      @keyframes gmToastIn { from { opacity: 0; transform: translateY(-10px) scale(.85); } to { opacity: 1; transform: none; } }
+      .gm-toast i { color: var(--mute); font-size: .85em; }
+      .gm-toast b { font-weight: 700; white-space: nowrap; }
+      .gm-toast b:not(.gm-c) { color: var(--acc-tx, var(--acc)); }
+      .gm-toast.out { opacity: 0; transition: opacity .35s; }
+      @keyframes gmIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
-      /* ── Banners: level up, badge, streak, quests ── */
+      /* ── Banners: promotions, badges, payments ── */
       #gmBanner {
         position: fixed; z-index: 2650; left: 50%;
         top: calc(env(safe-area-inset-top, 0px) + 70px);
         width: min(440px, calc(100vw - 20px));
-        transform: translate(-50%, -140%); opacity: 0;
-        transition: transform .45s cubic-bezier(.2,1.25,.35,1), opacity .3s;
+        transform: translate(-50%, -24px); opacity: 0; visibility: hidden;
+        transition: transform .3s ease, opacity .3s, visibility .3s;
         pointer-events: none; cursor: pointer;
       }
-      #gmBanner.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+      #gmBanner.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; pointer-events: auto; }
       .gm-bn {
-        display: flex; align-items: center; gap: 14px;
-        padding: 13px 16px; border-radius: 18px;
-        background: linear-gradient(var(--sf), var(--sf)) padding-box,
-                    linear-gradient(120deg, #ffd257, var(--acc), #ff6b7d, #3fd0a8) border-box;
-        border: 2px solid transparent;
-        box-shadow: 0 14px 40px rgba(0,0,0,.45);
+        display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 12px;
+        background: var(--sf); border: 1px solid var(--bd); border-left: 3px solid var(--gm-gold);
+        box-shadow: 0 12px 32px rgba(0,0,0,.4);
       }
       .gm-bn-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-      .gm-bn-text small { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #e0a400; }
-      html[data-theme="daylight"] .gm-bn-text small { color: #8a6200; }
-      .gm-bn-text b { font-size: 1.12rem; font-weight: 800; color: var(--ink); line-height: 1.2; }
+      .gm-bn-text small { font-size: .76rem; font-weight: 600; color: var(--gm-gold); }
+      .gm-bn-text b { font-size: 1.05rem; font-weight: 700; color: var(--ink); line-height: 1.25; }
       .gm-bn-text span { font-size: .84rem; color: var(--ink2); }
-      .gm-bn-art { flex: 0 0 auto; display: inline-flex; animation: gmArt .7s cubic-bezier(.2,1.6,.4,1) .1s both; }
-      @keyframes gmArt { from { transform: scale(.3) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }
-      .gm-bn-ico, .gm-coin {
-        width: 50px; height: 50px; border-radius: 50%;
-        display: inline-flex; align-items: center; justify-content: center;
-        font-size: 1.4rem; color: #fff;
-        background: linear-gradient(160deg, var(--acc), var(--acc-dk, var(--acc)));
-      }
-      .gm-flame { background: linear-gradient(160deg, #ffb347, #ff5b22); }
-      .gm-coin { background: radial-gradient(circle at 35% 30%, #ffe58a, #f6c445 55%, #b9841a); color: #8a5c00; font-weight: 900; font-size: 1.6rem; }
-      .gm-bn-level .gm-bn-art .gm-emblem, .gm-bn-welcome .gm-bn-art .gm-emblem { filter: drop-shadow(0 0 10px rgba(255,210,87,.5)); }
+      .gm-bn-art { flex: 0 0 auto; display: inline-flex; }
+      .gm-bn-ico { width: 44px; height: 44px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; color: var(--ink); background: var(--sf3); }
+      .gm-bn-face { width: 48px; height: 58px; }
+      /* While the career window is open they sit at the bottom, clear of Close and the picture */
+      #gameModal.show ~ #gmBanner { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); }
+      #gameModal.show ~ #gmToasts { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); }
+      #gameModal.show ~ #gmBanner.show + #gmToasts { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px + var(--gm-bn-h, 84px)); }
 
       /* ── Badge medal ── */
       .gm-medal {
-        position: relative; flex: 0 0 auto;
-        width: 50px; height: 50px; border-radius: 50%;
+        position: relative; flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%;
         display: inline-flex; align-items: center; justify-content: center;
-        border: 3px solid var(--tc);
-        background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--tc) 38%, transparent), color-mix(in srgb, var(--tc) 10%, transparent) 70%);
-        color: var(--tc-tx); font-size: 1.15rem;
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 18%, transparent);
+        border: 2px solid var(--tc); background: rgba(127,140,152,.12);
+        box-shadow: inset 0 0 0 3px var(--sf), inset 0 0 0 4px var(--tc);
+        color: var(--tc-tx); font-size: 1.02rem;
       }
-      .gm-medal.t4::after {
-        content: ""; position: absolute; inset: -3px; border-radius: 50%;
-        background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%);
-        background-size: 250% 100%; animation: gmShine 3s linear infinite;
-      }
-      @keyframes gmShine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
 
-      /* ── Trophy room ── */
-      #gameModal .saved-materials-body { padding-top: 0; }
-      .gm-hd { color: #e0a400; }
-      .gm-hero {
-        display: flex; align-items: center; gap: 18px;
-        margin: 0 -16px 4px; padding: 22px 18px 20px;
-        background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--rk1) 26%, transparent), transparent 60%), var(--bg1);
-        border-bottom: 1px solid var(--line);
+      /* ── Career window ── */
+      #gameModal .saved-materials-panel { width: min(720px, 100%); max-height: 90vh; }
+      #gameModal .saved-materials-header h3 { display: flex; align-items: center; gap: .5rem; }
+      #gameModal .saved-materials-body { padding: 0; position: relative; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+      .gm-scene { background: #1a2028; }
+      .gm-scene-svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+      .sky-day { background: linear-gradient(#8fabc0, #dbe4e8); }
+      .sky-dawn { background: linear-gradient(#5f7590, #c9b3a3); }
+      .sky-dusk { background: linear-gradient(#2f3850, #8a6a68 60%, #c08a68); }
+      .sky-night { background: linear-gradient(#0b111b, #25324a); }
+      .gm-snow circle { animation: gmSnow 11s linear infinite; }
+      @keyframes gmSnow { from { transform: translateY(-24px); opacity: 0; } 12% { opacity: .85; } 88% { opacity: .85; } to { transform: translateY(70px); opacity: 0; } }
+      .gm-fan { transform-box: fill-box; transform-origin: center; animation: gmSpin 5s linear infinite; }
+      @keyframes gmSpin { to { transform: rotate(360deg); } }
+      .gm-fresh { animation: gmFresh .7s ease; }
+      @keyframes gmFresh { from { opacity: 0; } to { opacity: 1; } }
+
+      .gm-id { display: flex; align-items: center; gap: 13px; padding: 13px 16px; border-bottom: 1px solid var(--line); }
+      .gm-id-mid { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+      .gm-id h4 { margin: 0; font-size: 1.08rem; font-weight: 700; line-height: 1.2; color: var(--ink); }
+      .gm-id small { color: var(--mute); font-size: .78rem; }
+      .gm-bal { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; padding-left: 12px; border-left: 1px solid var(--line); }
+      .gm-bal .gm-c { font-size: 1.12rem; }
+      .gm-bal .gm-c small { display: none; }
+
+      .gm-tabs { position: sticky; top: 0; z-index: 5; display: flex; background: var(--sf); border-bottom: 1px solid var(--line); }
+      .gm-tab {
+        flex: 1 1 0; min-width: 0; min-height: 46px; margin: 0; padding: 0 2px;
+        background: transparent; color: var(--mute); border: 0; border-bottom: 2px solid transparent; border-radius: 0; box-shadow: none;
+        font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer;
       }
-      .gm-hero .gm-emblem-xl { filter: drop-shadow(0 6px 18px color-mix(in srgb, var(--rk1) 45%, transparent)); }
-      .gm-hero-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-      .gm-hero-text small { font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
-      .gm-hero-text h4 { margin: 0; font-size: 1.4rem; font-weight: 850; letter-spacing: -.02em; color: var(--ink); }
-      .gm-hero-text p { margin: 0; font-size: .84rem; color: var(--ink2); }
-      .gm-hero .gm-bar { height: 10px; }
-      .gm-sec { padding: 16px 2px; border-bottom: 1px solid var(--line); }
-      .gm-sec:last-of-type { border-bottom: 0; }
-      .gm-sec h5 { margin: 0 0 10px; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+      .gm-tab.on { color: var(--ink); border-bottom-color: var(--acc); }
+      .gm-pane { padding: 0 16px 18px; min-height: 50vh; }
+      .gm-sec { padding: 16px 0; border-bottom: 1px solid var(--line); }
+      .gm-sec:last-child { border-bottom: 0; }
+      .gm-sec h5 { margin: 0 0 10px; font-size: 1rem; font-weight: 700; line-height: 1.2; color: var(--ink); }
+      .gm-sec h6 { margin: 16px 0 8px; font-size: .84rem; font-weight: 600; color: var(--ink2); }
+      .gm-sec h6:first-child { margin-top: 0; }
+      .gm-sec h6 label { margin: 0; font: inherit; color: inherit; letter-spacing: 0; }
       .gm-sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-      .gm-sec p { margin: 8px 0 0; }
+      .gm-sec p { margin: 10px 0 0; line-height: 1.45; }
 
-      .gm-streak-sec { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 16px; }
-      .gm-streak-sec p { grid-column: 1 / -1; }
-      .gm-streak-big { display: flex; align-items: center; gap: 8px; }
-      .gm-streak-big i { font-size: 2rem; color: var(--bd); }
-      .gm-streak-big.lit i { color: #ff8a3d; filter: drop-shadow(0 0 8px rgba(255,138,61,.6)); animation: gmFlicker 2.4s ease-in-out infinite; }
-      .gm-streak-big b { font-size: 2rem; font-weight: 850; line-height: 1; font-variant-numeric: tabular-nums; }
-      .gm-streak-big span { display: flex; flex-direction: column; font-size: .85rem; font-weight: 650; color: var(--ink2); line-height: 1.2; }
-      .gm-streak-big span small { color: var(--mute); font-weight: 500; }
-      .gm-week { display: flex; justify-content: flex-end; gap: 6px; }
-      .gm-wd { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 28px; }
-      .gm-wd i { font-size: .95rem; color: var(--sf3); }
-      .gm-wd.on i { color: #ff8a3d; }
-      .gm-wd small { font-size: .7rem; font-weight: 700; color: var(--mute); }
-      .gm-wd.today small { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+      .gm-quest { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+      .gm-sec-h + .gm-quest { border-top: 0; padding-top: 2px; }
+      .gm-q-ico { flex: 0 0 34px; height: 34px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: var(--sf3); color: var(--ink2); font-size: .9rem; }
+      .gm-q-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+      .gm-q-text b { font-size: .92rem; font-weight: 600; color: var(--ink); }
+      .gm-q-text small { font-size: .77rem; color: var(--mute); }
+      .gm-q-xp { flex: 0 0 auto; font-weight: 700; font-size: .82rem; color: var(--gm-gold); }
+      .gm-quest.done .gm-q-ico { background: rgba(63,140,110,.22); color: var(--ok-tx, #4fae8a); }
+      .gm-quest.done .gm-bar > i { background: #3f8c6e; }
+      .gm-quest.done .gm-q-xp { color: var(--mute); }
+
+      .gm-wk { display: flex; align-items: baseline; gap: 8px; margin-bottom: 9px; }
+      .gm-wk-big { font-size: 1.5rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+      .gm-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 14px; }
+      .gm-wd { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+      .gm-wd i { width: 100%; height: 26px; border-radius: 6px; background: var(--sf3); display: flex; align-items: center; justify-content: center; font-size: .72rem; color: #fff; }
+      .gm-wd.on i { background: var(--acc); }
+      .gm-wd small { font-size: .74rem; font-weight: 600; color: var(--mute); }
+      .gm-wd.today small { color: var(--ink); }
       .gm-wd.wknd:not(.on) i { opacity: .5; }
 
-      .gm-quest { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 8px; border-radius: 14px; background: var(--sf); border: 1px solid var(--line); }
-      .gm-q-ico { flex: 0 0 36px; height: 36px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; background: var(--sf3); color: var(--ink2); }
-      .gm-q-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
-      .gm-q-text b { font-size: .9rem; font-weight: 650; color: var(--ink); }
-      .gm-q-text small { font-size: .74rem; color: var(--mute); }
-      .gm-q-xp { flex: 0 0 auto; font-weight: 800; font-size: .82rem; color: #e0a400; }
-      html[data-theme="daylight"] .gm-q-xp { color: #8a6200; }
-      .gm-quest.done { border-color: rgba(63,208,168,.45); background: color-mix(in srgb, #3fd0a8 8%, var(--sf)); }
-      .gm-quest.done .gm-q-ico { background: #3fd0a8; color: #06281f; }
-      .gm-quest.done .gm-bar > i { background: #3fd0a8; }
-      .gm-quest.done .gm-q-xp { color: var(--mute); text-decoration: line-through; }
-
-      .gm-week-sec { display: flex; align-items: center; gap: 16px; }
-      .gm-wring { flex: 0 0 86px; width: 86px; height: 86px; transform: rotate(-90deg); }
-      .gm-wring circle { fill: none; stroke-width: 10; }
-      .gm-wring .bg { stroke: var(--sf3); }
-      .gm-wring .fg { stroke: var(--acc); stroke-linecap: round; transition: stroke-dashoffset .9s cubic-bezier(.2,.9,.3,1); }
-      .gm-week-sec h5 { margin-bottom: 4px; }
-      .gm-wk-big { font-size: 1.5rem; font-weight: 850; color: var(--ink); }
-
-      .gm-badge-info {
-        display: flex; align-items: center; gap: 12px; min-height: 64px;
-        padding: 10px 12px; margin-bottom: 12px; border-radius: 14px;
-        background: var(--sf); border: 1px solid var(--line);
+      /* Shop */
+      .gm-cats { display: flex; gap: 7px; margin: 0 -16px 14px; padding: 0 16px 2px; overflow-x: auto; scrollbar-width: none; }
+      .gm-cats::-webkit-scrollbar { display: none; }
+      .gm-cat {
+        flex: none; margin: 0; min-height: 40px; padding: 0 13px; border-radius: 8px; box-shadow: none;
+        background: transparent; border: 1px solid var(--bd); color: var(--ink2); font: inherit; font-size: .86rem; font-weight: 600; cursor: pointer; white-space: nowrap;
       }
+      .gm-cat i { margin-right: 3px; opacity: .8; }
+      .gm-cat small { margin-left: 3px; opacity: .7; font-weight: 500; font-variant-numeric: tabular-nums; }
+      .gm-cat.on { background: var(--acc); border-color: var(--acc); color: #fff; }
+      .gm-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 10px; }
+      .gm-items.wide { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
+      .gm-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding: 0 0 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--sf2); overflow: hidden; }
+      .gm-item-art { display: flex; align-items: center; justify-content: center; height: 86px; background: radial-gradient(circle at 50% 38%, #78828c, #3d444c 78%); }
+      .gm-item.wide .gm-item-art { height: 104px; }
+      .gm-art { width: 58px; height: 58px; display: block; }
+      .gm-art-wide { width: 94%; height: 92%; }
+      .gm-art-face { width: 72px; height: 86px; }
+      .gm-art-belt { width: 60px; height: 84px; }
+      .gm-item > b { margin: 5px 9px 0; font-size: .82rem; font-weight: 600; line-height: 1.25; color: var(--ink); }
+      .gm-item .gm-price { margin: 0 9px; font-size: .82rem; color: var(--mute); }
+      .gm-item .gm-price:empty { display: none; }
+      .gm-item > b + .gm-price { margin-bottom: auto; }
+      .gm-item.locked .gm-item-art { filter: grayscale(.9) brightness(.75); }
+      .gm-buy { margin: 4px 8px 0; min-height: 40px; padding: 0 6px; border: 1px solid var(--acc); border-radius: 7px; background: var(--acc); color: #fff; font: inherit; font-size: .86rem; font-weight: 650; box-shadow: none; cursor: pointer; }
+      .gm-buy.sure { background: #2f7d5f; border-color: #2f7d5f; }
+      .gm-buy.own { background: transparent; border-color: var(--bd); color: var(--ink2); }
+      .gm-buy.own.used { border-color: var(--acc); color: var(--acc-tx, var(--acc)); opacity: 1; }
+      .gm-have, .gm-lock, .gm-short { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 40px; margin: 4px 9px 0; font-size: .8rem; font-weight: 600; color: var(--mute); }
+      .gm-have i { color: var(--ok-tx, #4fae8a); }
+      .gm-short .gm-bar { flex: 1; }
+
+      /* You */
+      .gm-you { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: start; }
+      .gm-you-fig { position: sticky; top: 62px; padding: 8px 0; border-radius: 10px; background: radial-gradient(circle at 50% 35%, #78828c, #3a4149 78%); }
+      .gm-figure { display: block; width: 100%; height: auto; }
+      .gm-sws { display: flex; flex-wrap: wrap; gap: 8px; }
+      .gm-sw { width: 36px; height: 36px; min-height: 36px; margin: 0; padding: 0; border-radius: 8px; border: 1px solid rgba(127,140,152,.5); box-shadow: none; cursor: pointer; }
+      .gm-sw.on { outline: 2px solid var(--acc); outline-offset: 2px; }
+      .gm-faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 7px; }
+      .gm-fc { margin: 0; padding: 0; min-height: 0; height: 60px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(circle at 50% 38%, #78828c, #3d444c 78%); box-shadow: none; cursor: pointer; }
+      .gm-fc.on { outline: 2px solid var(--acc); outline-offset: 1px; }
+      .gm-fc-art { display: block; width: 100%; height: 100%; }
+      .gm-opts { display: flex; flex-wrap: wrap; gap: 7px; }
+      .gm-opt { margin: 0; min-height: 38px; padding: 0 12px; border-radius: 7px; background: transparent; border: 1px solid var(--bd); color: var(--ink2); font: inherit; font-size: .84rem; font-weight: 550; box-shadow: none; cursor: pointer; }
+      .gm-opt.on { border-color: var(--acc); color: var(--acc-tx, var(--acc)); }
+      .gm-sign { width: 100%; margin: 0 !important; }
+
+      /* Badges */
+      .gm-badge-info { display: flex; align-items: center; gap: 13px; min-height: 66px; padding: 10px 13px; margin-bottom: 4px; border-radius: 10px; background: var(--sf2); border: 1px solid var(--line); }
       .gm-badge-info > span:not(.gm-medal) { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto; }
       .gm-badge-info b { color: var(--ink); }
-      .gm-badge-info .gm-bar { max-width: 220px; }
-      .gm-badge-info.flash { animation: gmFlash .4s ease; }
-      @keyframes gmFlash { from { transform: scale(.97); opacity: .6; } to { transform: none; opacity: 1; } }
-      .gm-tier { font-style: normal; font-size: .74rem; font-weight: 750; color: var(--tc-tx); margin-left: 4px; }
-      .gm-got { color: #3fd0a8; font-size: .8rem; font-weight: 700; }
-      html[data-theme="daylight"] .gm-got { color: #0f7a5c; }
-      .gm-bgroup h6 { margin: 12px 0 8px; font-size: .8rem; font-weight: 700; color: var(--ink2); }
-      .gm-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
-      .gm-badge {
-        display: flex; flex-direction: column; align-items: center; gap: 6px;
-        min-height: 0; padding: 10px 4px 8px; border-radius: 14px;
-        background: transparent; border: 1px solid transparent; color: var(--ink);
-        font: inherit; cursor: pointer;
-      }
-      .gm-badge small { font-size: .72rem; font-weight: 650; text-align: center; line-height: 1.2; color: var(--ink2); }
-      .gm-badge:not(.got) .gm-medal { filter: grayscale(1); opacity: .35; border-style: dashed; box-shadow: none; }
+      .gm-badge-info .gm-bar { max-width: 240px; }
+      .gm-badge-info .gm-medal { --sf: var(--sf2); }
+      .gm-tier { font-style: normal; font-size: .78rem; font-weight: 600; color: var(--tc-tx); }
+      .gm-got { color: var(--ok-tx, #4fae8a); font-size: .82rem; font-weight: 600; }
+      .gm-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; }
+      .gm-badge { display: flex; flex-direction: column; align-items: center; gap: 7px; min-height: 0; margin: 0; padding: 10px 4px 9px; border-radius: 10px; background: transparent; border: 1px solid transparent; box-shadow: none; color: var(--ink); font: inherit; font-size: 1rem; cursor: pointer; }
+      .gm-badge small { font-size: .74rem; font-weight: 550; text-align: center; line-height: 1.2; }
+      .gm-badge:not(.got) .gm-medal { --tc: var(--bd); --tc-tx: var(--mute); opacity: .7; }
       .gm-badge:not(.got) small { color: var(--mute); }
-      .gm-badge.got small { color: var(--ink); }
-      .gm-badge.picked { background: var(--sf); border-color: var(--bd); }
-      .gm-badge:active { transform: scale(.94); }
+      .gm-badge.picked { border-color: var(--bd); background: var(--sf2); }
 
-      .gm-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-      .gm-stat { display: flex; flex-direction: column; gap: 2px; padding: 11px 12px; border-radius: 13px; background: var(--sf); border: 1px solid var(--line); min-width: 0; }
-      .gm-stat i { color: var(--acc-tx, var(--acc)); font-size: .9rem; }
-      .gm-stat b { font-size: 1.12rem; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
-      .gm-stat small { font-size: .72rem; color: var(--mute); }
-
-      .gm-ranks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-      .gm-ranks li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 13px; border: 1px solid transparent; }
-      .gm-ranks li .gm-emblem { width: 30px; height: 34px; font-size: .75rem; }
+      /* Career */
+      .gm-segs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+      .gm-seg { display: flex; flex-direction: column; gap: 5px; }
+      .gm-seg .gm-bar { height: 9px; border-radius: 2px; }
+      .gm-seg small { font-size: .74rem; color: var(--mute); text-align: center; }
+      .gm-nextrank { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; font-weight: 600; font-size: .92rem; }
+      .gm-rules { list-style: none; margin: 12px 0 0; padding: 0; }
+      .gm-rules li { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-top: 1px solid var(--line); font-size: .88rem; color: var(--ink2); }
+      .gm-rules li b { color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .gm-ranks { list-style: none; margin: 0; padding: 0; }
+      .gm-ranks li { display: flex; align-items: center; gap: 13px; padding: 8px 10px; border-radius: 9px; }
+      .gm-ranks li .gm-emblem { width: 34px; height: 38px; font-size: .78rem; }
       .gm-ranks li > span:not(.gm-emblem) { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
-      .gm-ranks li b { font-size: .92rem; color: var(--ink); }
-      .gm-ranks li small { font-size: .74rem; color: var(--mute); }
-      .gm-ranks li.now { background: var(--sf); border-color: var(--bd); }
-      .gm-ranks li.now em { font-style: normal; font-size: .72rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--acc); color: #fff; }
-      .gm-ranks li.next { opacity: .55; }
-      .gm-ranks li.next .gm-emblem { filter: grayscale(.85); }
-      .gm-ranks li > i { color: var(--mute); }
-      .gm-ranks li.past > i { color: #3fd0a8; }
+      .gm-ranks li b { font-size: .92rem; font-weight: 600; color: var(--ink); }
+      .gm-ranks li .gm-emblem b { color: #fff; font-size: inherit; }
+      .gm-ranks li small { font-size: .77rem; color: var(--mute); }
+      .gm-ranks li.now { background: var(--sf2); }
+      .gm-ranks li.now em { font-style: normal; font-size: .76rem; font-weight: 650; padding: 3px 9px; border-radius: 6px; background: var(--acc); color: #fff; }
+      .gm-ranks li.next { opacity: .62; }
+      .gm-ranks li > i { color: var(--mute); font-size: .85rem; }
+      .gm-ranks li.past > i { color: var(--ok-tx, #4fae8a); }
+      .gm-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
+      .gm-stat { display: grid; grid-template-columns: auto 1fr; column-gap: 7px; align-items: baseline; min-width: 0; }
+      .gm-stat i { color: var(--mute); font-size: .78rem; }
+      .gm-stat b { font-size: 1.08rem; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+      .gm-stat small { grid-column: 1 / -1; font-size: .76rem; color: var(--mute); }
+      #gameModal .gm-earn { width: 100%; border-collapse: collapse; margin: 0; font-size: .87rem; background: none; box-shadow: none; }
+      #gameModal .gm-earn th, #gameModal .gm-earn td { padding: 8px 0; border: 0; border-top: 1px solid var(--line); text-align: right; background: none; color: var(--ink2); font-size: inherit; white-space: nowrap; }
+      #gameModal .gm-earn th { border-top: 0; font-weight: 600; font-size: .8rem; color: var(--mute); }
+      #gameModal .gm-earn th:first-child, #gameModal .gm-earn td:first-child { text-align: left; white-space: normal; padding-right: 10px; }
+      #gameModal .gm-earn td + td, #gameModal .gm-earn th + th { padding-left: 14px; font-variant-numeric: tabular-nums; }
+      #gameModal .gm-earn td:last-child { color: var(--gm-gold); font-weight: 600; }
 
-      .gm-rules { list-style: none; margin: 0; padding: 0; }
-      .gm-rules li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: .88rem; color: var(--ink2); }
-      .gm-rules li b { color: #e0a400; white-space: nowrap; }
-      html[data-theme="daylight"] .gm-rules li b { color: #8a6200; }
-      .gm-room-foot { display: flex; justify-content: center; padding: 6px 0 4px; }
+      /* The app styles every button; these opt out */
+      #gmChip:hover, #gmCard:hover, .gm-badge:hover, .gm-tab:hover, .gm-fc:hover, .gm-sw:hover, #gmChip:active, #gmCard:active { filter: none; box-shadow: none; transform: none; }
+      #gmCard:hover { border-color: var(--bd); }
 
-      /* Confetti */
-      #gmFx { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2700; pointer-events: none; display: none; }
-      #gmFx.on { display: block; }
-
-      /* Game turned off: none of it shows */
+      /* Turned off: none of it shows */
       body.game-off #gmChip, body.game-off #gmCard, body.game-off .gm-more, body.game-off #gmToasts,
-      body.game-off #gmBanner, body.game-off #gmFx, body.game-off #gmOpenRoom { display: none !important; }
+      body.game-off #gmBanner, body.game-off #gmOpenRoom, body.game-off .gm-if-on { display: none !important; }
 
-      @media (prefers-reduced-motion: reduce) {
-        .gm-chip.pop, .gm-bn-art, .gm-toast, .gm-medal.t4::after, .gm-streak-big.lit i, .gm-chip.lit .gm-streak i { animation: none !important; }
-        #gmBanner { transition: opacity .2s; transform: translate(-50%, 0); }
-      }
-      @media (min-width: 700px) {
+      @media (prefers-reduced-motion: reduce) { .gm-toast, .gm-snow circle, .gm-fan, .gm-fresh { animation: none !important; } }
+      @media (min-width: 640px) {
+        .gm-you { grid-template-columns: 190px minmax(0, 1fr); gap: 24px; }
         .gm-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       }
-
-      /* The app styles every button; the game's own buttons opt out */
-      #gmChip:hover, #gmCard:hover, .gm-badge:hover, #gmChip:active, #gmCard:active { filter: none; box-shadow: none; }
-      #gmCard:hover { border-color: rgba(var(--acc-rgb), .45); }
-      #gmChip:active, #gmCard:active { transform: scale(.98); }
-      .gm-badge { margin: 0; min-height: 0; background: transparent; color: var(--ink); font-size: 1rem; }
-      #gmRoomSound { margin: 0; }
-      #appHeader .gm-chip { margin-left: auto; }
-      #gameModal .saved-materials-panel { width: min(760px, 100%); max-height: 90vh; }
-      #gameModal .saved-materials-header h3 { display: flex; align-items: center; gap: .5rem; }
-      #gameModal .saved-materials-body { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
-      .gm-sec h5, .gm-hero-text h4 { line-height: 1.2; }
       @media (max-width: 480px) { #gameModal { padding: .5rem; } #gameModal .saved-materials-panel { max-height: 94vh; } }
     </style>
   </head>
@@ -2977,9 +2985,9 @@
         <span class="ah-name">Timesheet Creator</span>
         <span id="appBuildTag">&nbsp;</span>
       </div>
-      <button type="button" id="gmChip" class="gm-chip" aria-label="Your level and streak. Open the trophy room">
+      <button type="button" id="gmChip" class="gm-chip" aria-label="Your level and streak. Open your career">
         <span class="gm-ring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="gm-ring-bg" cx="18" cy="18" r="15.5"/><circle class="gm-ring-fg" id="gmRingFg" cx="18" cy="18" r="15.5"/></svg><b id="gmChipLv">1</b></span>
-        <span class="gm-streak"><i class="fas fa-fire"></i><b id="gmChipStreakN">0</b></span>
+        <span class="gm-streak"><i class="fas fa-calendar-check"></i><b id="gmChipStreakN">0</b></span>
       </button>
       <button id="hamburgerBtn" type="button" title="Settings" aria-label="Settings"><i class="fas fa-gear"></i></button>
     </header>
@@ -3020,24 +3028,28 @@
         <div class="settings-divider"></div>
 
         <div id="gmSettings">
-          <div class="settings-group-label">Game</div>
+          <div class="settings-group-label">Career and shop</div>
           <div class="gm-set-row">
-            <span class="gm-set-text"><b>Levels, streaks and badges</b><small>Earn XP for the work you log. Turn off to hide all of it.</small></span>
-            <label class="archive-switch" aria-label="Levels, streaks and badges"><input type="checkbox" id="gmOnToggle"><span class="archive-slider"></span></label>
+            <span class="gm-set-text"><b>Career, shop and badges</b><small>Builds a career from the work you log. Turn off to hide all of it.</small></span>
+            <label class="archive-switch" aria-label="Career, shop and badges"><input type="checkbox" id="gmOnToggle"><span class="archive-slider"></span></label>
           </div>
-          <div class="gm-set-row">
-            <span class="gm-set-text"><b>Sound effects</b><small>Short sounds for XP, payments and level-ups</small></span>
+          <div class="gm-set-row gm-if-on">
+            <span class="gm-set-text"><b>Sound effects</b><small>Short tones for payments, goals and levels</small></span>
             <label class="archive-switch" aria-label="Sound effects"><input type="checkbox" id="gmSoundToggle"><span class="archive-slider"></span></label>
           </div>
-          <div class="gm-set-row">
-            <span class="gm-set-text"><b>Weekly hours goal</b><small>Fills the ring in the trophy room</small></span>
+          <div class="gm-set-row gm-if-on">
+            <span class="gm-set-text"><b>Weekly hours goal</b><small>The target for your week</small></span>
             <input type="number" id="gmGoal" class="gm-goal" min="1" max="100" step="1" inputmode="numeric" aria-label="Weekly hours goal">
           </div>
+          <div class="gm-set-row gm-if-on">
+            <span class="gm-set-text"><b>Hours before this app</b><small>Trade hours you already had. They count toward your 9,000.</small></span>
+            <input type="number" id="gmPrior" class="gm-goal" min="0" max="100000" step="1" inputmode="numeric" placeholder="0" aria-label="Trade hours from before this app">
+          </div>
           <button type="button" class="settings-btn" id="gmOpenRoom">
-            <span class="settings-btn-icon gm-set-ico"><i class="fas fa-trophy"></i></span>
+            <span class="settings-btn-icon"><i class="fas fa-user-gear"></i></span>
             <span class="settings-btn-text">
-              <span class="settings-btn-title">Trophy Room</span>
-              <span class="settings-btn-desc">Level, streak, quests, badges and career stats</span>
+              <span class="settings-btn-title">Career</span>
+              <span class="settings-btn-desc">Your tech, shop, badges and hours</span>
             </span>
             <span class="settings-btn-arrow">›</span>
           </button>
@@ -3672,23 +3684,22 @@
 
     <!-- More sheet: slides up from the tab bar -->
     <div id="moreOverlay"></div>
-    <!-- ═══ Game: trophy room and celebrations ═══ -->
+    <!-- ═══ Career window and its notices ═══ -->
     <div id="gameModal" class="saved-materials-modal" aria-hidden="true" role="dialog" aria-labelledby="gmTitle">
       <div class="saved-materials-panel">
         <div class="saved-materials-header">
-          <h3><i class="fas fa-trophy gm-hd"></i> <span id="gmTitle">Trophy room</span></h3>
+          <h3 id="gmTitle">Career</h3>
           <button type="button" id="gmCloseBtn" class="btn2 mini-btn">Close</button>
         </div>
         <div class="saved-materials-body" id="gmRoom"></div>
       </div>
     </div>
-    <canvas id="gmFx" aria-hidden="true"></canvas>
-    <div id="gmBanner" role="status" aria-live="polite" title="Open the trophy room"></div>
+    <div id="gmBanner" role="status" aria-live="polite" title="Open your career"></div>
     <div id="gmToasts" aria-live="polite"></div>
 
     <div id="moreSheet" role="dialog" aria-modal="true" aria-labelledby="moreTitle" aria-hidden="true">
       <div class="ms-head"><h3 id="moreTitle">More</h3><button type="button" id="moreCloseBtn" aria-label="Close">✕</button></div>
-      <button type="button" class="ms-item gm-more" id="gmMore"><span class="gm-emblem r0" id="gmMoreEmblem"><b>1</b></span><span><b>Trophy room</b><small id="gmMoreSub">Your level, streak, quests and badges</small></span></button>
+      <button type="button" class="ms-item gm-more" id="gmMore"><span class="gm-emblem r0" id="gmMoreEmblem"><b>1</b></span><span><b>Career</b><small id="gmMoreSub">Your tech, shop and badges</small></span></button>
       <button type="button" class="ms-item" id="moreMoney"><i class="fas fa-dollar-sign"></i><span><b>Money owed and quotes</b><small id="moreMoneySub">Unpaid invoices and open quotes</small></span></button>
       <button type="button" class="ms-item" id="moreRedTag"><i class="fas fa-triangle-exclamation ms-red"></i><span><b>Red tag records</b><small>Record an unsafe condition and make a PDF</small></span></button>
       <button type="button" class="ms-item" id="moreEquip"><i class="fas fa-screwdriver-wrench ms-blue"></i><span><b>Equipment</b><small>Units saved at each address</small></span></button>
@@ -3708,7 +3719,7 @@
 
     <div id="timesheetTab" class="tab-panel active">
       <div id="totalTime"><span class="tt-label">Total time</span><span class="tt-val">0.00 hrs</span></div>
-      <button type="button" id="gmCard" class="gm-card" aria-label="Your level and daily quests. Open the trophy room"></button>
+      <button type="button" id="gmCard" class="gm-card" aria-label="Your level and daily goals. Open your career"></button>
 
       <div id="jobTimerBox">
         <div class="jt-row">
@@ -22815,13 +22826,275 @@
     })();
     </script>
 
-    <!-- ═══ Beta game: levels, ranks, streaks, daily quests and badges ═══ -->
+    <!-- ═══ Beta game: career, shop, avatar, daily goals and badges ═══ -->
     <script type="text/x-after-store">
-    /* ═══ Beta game: levels, ranks, streaks, daily quests and badges ═══
-       Reads the app's own saved data and never changes it. Points come from
-       the jobs, invoices and logs already saved, so they come back with a
-       backup. Its own state (betaGame) only holds what can't be worked out:
-       badges already earned, quest points, and its settings. */
+    /* ═══ Beta game art: the avatar, tools, vans and shops, drawn as SVG ═══
+       Only drawing here: every function takes a look and returns SVG text.
+       Nothing is downloaded, so it all shows offline. */
+    (function () {
+      'use strict';
+      const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      // Lighter (+) or darker (−) shade of a #rrggbb colour
+      function shade(hex, amt) {
+        const n = parseInt(String(hex).slice(1), 16), t = amt < 0 ? 0 : 255, p = Math.abs(amt);
+        const f = v => Math.round(v + (t - v) * p);
+        return '#' + ((1 << 24) + (f(n >> 16 & 255) << 16) + (f(n >> 8 & 255) << 8) + f(n & 255)).toString(16).slice(1);
+      }
+      const SKIN = ['#f0cdb0', '#e0b38e', '#c99468', '#a87148', '#7d4f33', '#533524'];
+      const HAIRC = ['#1c1917', '#3a281d', '#5e4029', '#8a5531', '#b99255', '#7f858b', '#c9ccce', '#2a3a50'];
+      const SHIRT = ['#2d4058', '#3c4249', '#4f5a40', '#8c7a58', '#662f33', '#4c6880', '#2f5145', '#a3a8ad'];
+      const PAINT = { white: '#e6e9ec', silver: '#a9b1b9', navy: '#263a55', burgundy: '#6a2a2e', forest: '#2b4a3e', graphite: '#373d44', bronze: '#8d6b43' };
+      let uid = 0;
+
+      /* ── Tools and gear, each in a 48 × 48 box ── */
+      const G = {
+        screwdriver: `<g transform="rotate(45 24 24)"><rect x="19" y="2" width="10" height="20" rx="4" fill="#b5403c"/><path d="M22 4v16M26 4v16" stroke="#fff" stroke-opacity=".35" stroke-width="1.4"/><rect x="21" y="21" width="6" height="3.5" fill="#2f3640"/><rect x="22.3" y="24" width="3.4" height="17" fill="#b8c2cc"/><path d="M21.4 41h5.2l-1 5h-3.2z" fill="#8d99a6"/></g>`,
+        tape: `<path d="M30 34h15v4H28z" fill="#e2cd8e"/><path d="M36 34v2.4M39 34v2.4M42 34v2.4" stroke="#6b5200" stroke-width="1"/><rect x="43.6" y="32.500" width="2.400" height="8.500" rx="1" fill="#8d99a6"/><rect x="5" y="8" width="31" height="31" rx="9" fill="#cf9f35"/><path d="M5 30v0a9 9 0 0 0 9 9h22v-9z" fill="#2f3640"/><circle cx="20.500" cy="22" r="9.500" fill="#2f3640"/><circle cx="20.500" cy="22" r="5" fill="#cf9f35"/>`,
+        wrench: `<g transform="rotate(42 24 24)"><rect x="19.500" y="17" width="9" height="29" rx="4.500" fill="#aeb9c4"/><rect x="22.500" y="21" width="3" height="16" rx="1.500" fill="#8794a1"/><circle cx="24" cy="42" r="1.900" fill="#3a424d"/><path d="M13 5l7-2v9h7V8l8-2v8c0 4-4 7-11 7s-11-3-11-8z" fill="#8f9ba8"/><rect x="20" y="15.500" width="8" height="3.600" rx="1" fill="#5d6874"/></g>`,
+        pliers: `<path d="M21 23C17 30 13 36 10 44" stroke="#3f6a96" stroke-width="6.500" stroke-linecap="round" fill="none"/><path d="M27 23c5 6 8 13 10 21" stroke="#33577d" stroke-width="6.500" stroke-linecap="round" fill="none"/><path d="M17 25C12 16 14 7 23 3l3 6-4 5 5 9z" fill="#8f9ba8"/><path d="M30 26c6-7 6-15 0-22l-2 8 2 4-7 7z" fill="#b8c2cc"/><circle cx="24" cy="22" r="3.200" fill="#3a424d"/>`,
+        flashlight: `<path d="M31 17 47 3v26z" fill="#ecd48c" opacity=".55"/><g transform="rotate(-45 24 24)"><rect x="4" y="19" width="26" height="10" rx="3" fill="#2f3640"/><path d="M28 17l8-3v20l-8-3z" fill="#46505c"/><rect x="35.500" y="14" width="3" height="20" rx="1.500" fill="#ddb557"/><rect x="13" y="17.400" width="6" height="3" rx="1.500" fill="#b5403c"/><path d="M8 21v6M11 21v6" stroke="#5d6874" stroke-width="1.200"/></g>`,
+        snips: `<path d="M20 26 12 43" stroke="#b5403c" stroke-width="6" stroke-linecap="round"/><path d="M28 26l8 17" stroke="#8f2f2d" stroke-width="6" stroke-linecap="round"/><path d="M29 28 16 4c-3 6-1 14 6 21z" fill="#b8c2cc"/><path d="M19 28 32 4c3 6 1 14-6 21z" fill="#8f9ba8"/><circle cx="24" cy="25" r="3" fill="#3a424d"/>`,
+        level: `<g transform="rotate(-14 24 24)"><rect x="2" y="16" width="44" height="15" rx="3" fill="#b5403c"/><rect x="2" y="27.500" width="44" height="3.500" rx="1.700" fill="#7d2927"/><rect x="17" y="18.500" width="14" height="6.500" rx="3.200" fill="#b7cb68"/><ellipse cx="24" cy="21.500" rx="2.600" ry="2" fill="#fff"/><path d="M20.600 18.500v6.500M27.400 18.500v6.500" stroke="#40500a" stroke-width="1"/><circle cx="9" cy="22" r="3.200" fill="#b7cb68"/><circle cx="39" cy="22" r="3.200" fill="#b7cb68"/></g>`,
+        cutter: `<path d="M14 8h17a7 7 0 0 1 7 7v3h-9v-2H18v14h11v-2h9v3a7 7 0 0 1-7 7H14a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="#3f6a96"/><circle cx="25" cy="23" r="4.500" fill="#d98a4a"/><circle cx="25" cy="23" r="2.200" fill="#7a4522"/><circle cx="17.500" cy="23" r="3.400" fill="#c9d2db"/><rect x="37" y="20" width="4" height="6" fill="#8d99a6"/><rect x="40" y="15.500" width="6" height="15" rx="2.500" fill="#3a424d"/>`,
+        pipewrench: `<g transform="rotate(38 24 24)"><path d="M20 18h8l1.500 25a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4z" fill="#b5403c"/><circle cx="24" cy="42" r="1.700" fill="#5d1518"/><path d="M15 2h16v5h-5v3h-9z" fill="#aeb9c4"/><rect x="25.500" y="6" width="5" height="17" fill="#8f9ba8"/><path d="M14 14h12v5H16z" fill="#d5dce3"/><rect x="24.500" y="17" width="7.500" height="4" rx="1" fill="#3a424d"/><path d="M17 10l1.500 1.500L20 10l1.500 1.500L23 10" stroke="#5d6874" stroke-width="1" fill="none"/></g>`,
+        seamers: `<path d="M20 24 14 44" stroke="#c07a35" stroke-width="6" stroke-linecap="round"/><path d="M28 24l6 20" stroke="#98602a" stroke-width="6" stroke-linecap="round"/><path d="M19 17h10v9H19z" fill="#5d6874"/><rect x="5" y="5" width="38" height="6.500" rx="1.500" fill="#b8c2cc"/><rect x="5" y="12" width="38" height="6" rx="1.500" fill="#8f9ba8"/><circle cx="24" cy="22" r="2.400" fill="#2f3640"/>`,
+        drill: `<path d="M7 8h24a5 5 0 0 1 5 5v8H23l-2 14h-9l2-14H7a4 4 0 0 1-4-4v-5a4 4 0 0 1 4-4z" fill="#cf9f35"/><path d="M3 13h33v3H3z" fill="#2f3640"/><rect x="36" y="11" width="6" height="8" rx="1.500" fill="#3a424d"/><rect x="42" y="13.600" width="5" height="2.800" fill="#aeb9c4"/><rect x="21.500" y="22" width="4" height="6" rx="1.500" fill="#b5403c"/><rect x="7" y="35" width="19" height="9" rx="2.500" fill="#2f3640"/><rect x="10" y="38" width="13" height="2.500" rx="1.200" fill="#cf9f35"/>`,
+        torch: `<rect x="8" y="20" width="16" height="26" rx="6" fill="#cf9f35"/><rect x="8" y="29" width="16" height="7" fill="#a63a34"/><rect x="13" y="14" width="6" height="7" fill="#8d99a6"/><path d="M16 15V9c0-3 3-5 6-5l10 2" stroke="#c9a05a" stroke-width="3.600" fill="none" stroke-linecap="round"/><path d="M32 3.500c6-1 11 1 14 5-5 1-10 1-14-.5z" fill="#7fb0d8"/><path d="M33 4.800c3-.4 6 .3 8 2-3 .5-6 .4-8-.3z" fill="#dcebf5"/><rect x="11.500" y="10.500" width="9" height="3" rx="1.500" fill="#3a424d"/>`,
+
+        multimeter: `<rect x="10" y="2" width="23" height="40" rx="5" fill="#cf9f35"/><rect x="13" y="6" width="17" height="10" rx="1.500" fill="#c3d0be"/><path d="M16 13V9M19 13V9M23 13V9h3v2h-3" stroke="#26331f" stroke-width="1.500" fill="none"/><circle cx="21.500" cy="25" r="6" fill="#2f3640"/><path d="M21.500 25l3-4" stroke="#fff" stroke-width="1.800" stroke-linecap="round"/><circle cx="17" cy="37" r="1.800" fill="#1b1f25"/><circle cx="26" cy="37" r="1.800" fill="#a63a34"/><path d="M26 38c1 8 14 7 14-4V18" stroke="#a63a34" stroke-width="2" fill="none"/><path d="M17 38c0 10 28 12 28-6V22" stroke="#1b1f25" stroke-width="2" fill="none"/><rect x="38.500" y="9" width="3" height="10" rx="1.500" fill="#a63a34"/><rect x="43.500" y="13" width="3" height="10" rx="1.500" fill="#1b1f25"/>`,
+        gauges: `<rect x="8" y="24" width="32" height="8" rx="3" fill="#b8c2cc"/><circle cx="14" cy="14" r="11" fill="#3a648f"/><circle cx="14" cy="14" r="8" fill="#f4f7fa"/><path d="M14 14 9.500 10" stroke="#b23a36" stroke-width="1.700" stroke-linecap="round"/><circle cx="34" cy="14" r="11" fill="#b23a36"/><circle cx="34" cy="14" r="8" fill="#f4f7fa"/><path d="M34 14l4.500-4" stroke="#b23a36" stroke-width="1.700" stroke-linecap="round"/><circle cx="14" cy="14" r="1.500" fill="#2f3640"/><circle cx="34" cy="14" r="1.500" fill="#2f3640"/><path d="M13 32c0 9-7 6-8 14" stroke="#3a648f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M24 32v14" stroke="#cf9f35" stroke-width="3" stroke-linecap="round"/><path d="M35 32c0 9 7 6 8 14" stroke="#b23a36" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+        scale: `<path d="M14 6h12a4 4 0 0 1 4 4v22H10V10a4 4 0 0 1 4-4z" fill="#6d8f8b"/><rect x="16" y="2" width="8" height="5" rx="1.500" fill="#8d99a6"/><rect x="12" y="16" width="16" height="8" fill="#e8f5f2"/><path d="M15 20h10" stroke="#2f3640" stroke-width="1.500"/><path d="M4 32h33l4 8H2z" fill="#3a424d"/><rect x="2" y="39" width="39" height="5" rx="1.500" fill="#2b3138"/><rect x="33" y="20" width="13" height="10" rx="2" fill="#2f3640"/><rect x="35" y="22" width="9" height="4.500" fill="#a9cfb6"/><path d="M39 30v6" stroke="#2f3640" stroke-width="2"/>`,
+        sniffer: `<path d="M22 14C24 4 34 2 38 6s-2 9 3 12" stroke="#8d99a6" stroke-width="2.600" fill="none" stroke-linecap="round"/><circle cx="41.500" cy="19" r="2.600" fill="#b5403c"/><path d="M12 13h14a4 4 0 0 1 4 4l-3 25a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4L8 17a4 4 0 0 1 4-4z" fill="#bd7030"/><rect x="12.500" y="17" width="13" height="8" rx="1.500" fill="#2b3138"/><path d="M15 23v-2M18 23v-3.500M21 23v-5" stroke="#8fd6a0" stroke-width="2"/><circle cx="19" cy="31" r="3" fill="#2b3138"/><rect x="15" y="37" width="8" height="2.500" rx="1.200" fill="#7d4a1f"/>`,
+        analyser: `<rect x="6" y="3" width="26" height="38" rx="5" fill="#3a648f"/><rect x="9" y="7" width="20" height="16" rx="2" fill="#cfe0ea"/><path d="M12 11h8M12 15h12M12 19h6" stroke="#173a75" stroke-width="1.600"/><circle cx="13" cy="29" r="2.200" fill="#fff"/><circle cx="19" cy="29" r="2.200" fill="#fff"/><circle cx="25" cy="29" r="2.200" fill="#ddb557"/><circle cx="13" cy="35.500" r="2.200" fill="#fff"/><circle cx="19" cy="35.500" r="2.200" fill="#fff"/><circle cx="25" cy="35.500" r="2.200" fill="#b5403c"/><path d="M19 41c0 7 20 7 20-5V24" stroke="#2b3138" stroke-width="2.400" fill="none"/><rect x="36" y="14" width="6" height="11" rx="2" fill="#2b3138"/><rect x="38" y="2" width="2" height="13" fill="#b8c2cc"/>`,
+        thermal: `<path d="M8 6h26a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5H23l3 14a3 3 0 0 1-3 4h-7a3 3 0 0 1-3-2.500L10 28H8a5 5 0 0 1-5-5V11a5 5 0 0 1 5-5z" fill="#2f3640"/><rect x="7" y="10" width="24" height="14" rx="2" fill="#2f2a63"/><path d="M7 20c5-6 9 1 13-4s7-3 11-1v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="#b5403c"/><path d="M12 24c3-6 8-6 12 0z" fill="#ddb557"/><path d="M19 12v8M15 16h8" stroke="#fff" stroke-width="1.100"/><rect x="39" y="12" width="6" height="10" rx="2" fill="#cf9f35"/><rect x="13" y="29" width="4" height="6" rx="1.500" fill="#cf9f35"/>`,
+
+        ladder: `<path d="M17 3 6 46M27 3l11 43" stroke="#c07a35" stroke-width="4" stroke-linecap="round"/><path d="M15.500 12h13M13.300 20h17.500M11.300 28h21.500M9.300 36h25.500" stroke="#d9dee4" stroke-width="3"/><path d="M30 5l12 41" stroke="#865322" stroke-width="3" stroke-linecap="round"/><rect x="14" y="2" width="17" height="4.500" rx="2" fill="#a63a34"/>`,
+        nitrogen: `<rect x="17" y="12" width="15" height="34" rx="6" fill="#4c6b5b"/><path d="M17 20h15v5H17z" fill="#e8f5f2"/><rect x="21.500" y="7" width="6" height="6" fill="#8d99a6"/><rect x="18" y="4" width="13" height="4" rx="2" fill="#c9a05a"/><circle cx="35" cy="9" r="4.500" fill="#f4f7fa" stroke="#c9a05a" stroke-width="1.800"/><path d="M35 9l2-2" stroke="#b23a36" stroke-width="1.200"/><path d="M20 29v12" stroke="#fff" stroke-opacity=".3" stroke-width="2.500" stroke-linecap="round"/>`,
+        vacpump: `<rect x="6" y="38" width="36" height="5" rx="2" fill="#2b3138"/><rect x="5" y="20" width="22" height="18" rx="4" fill="#3a648f"/><path d="M9 24v10M13 24v10M17 24v10M21 24v10" stroke="#2a496a" stroke-width="2"/><rect x="26" y="16" width="16" height="22" rx="3" fill="#b8c2cc"/><circle cx="34" cy="30" r="4" fill="#ecd48c" stroke="#5d6874" stroke-width="1.600"/><rect x="29" y="10" width="4" height="7" fill="#c9a05a"/><rect x="36" y="11" width="3.500" height="6" fill="#c9a05a"/><path d="M9 20c0-9 14-9 14 0" stroke="#2b3138" stroke-width="3.200" fill="none"/>`,
+        chest: `<rect x="5" y="6" width="38" height="33" rx="3" fill="#a63a34"/><rect x="5" y="6" width="38" height="5" rx="2" fill="#6f2523"/><path d="M8 14h32M8 20h32M8 27h32" stroke="#6f2523" stroke-width="1.400"/><path d="M18 12.500h12M18 17h12M18 23.500h12M18 32.500h12" stroke="#eef2f6" stroke-width="2.200" stroke-linecap="round"/><circle cx="12" cy="42.500" r="3.500" fill="#2b3138"/><circle cx="36" cy="42.500" r="3.500" fill="#2b3138"/>`,
+        recovery: `<path d="M13 14c0-10 22-10 22 0" stroke="#2b3138" stroke-width="4" fill="none"/><rect x="5" y="12" width="38" height="30" rx="6" fill="#cf9f35"/><path d="M5 34h38v2a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6z" fill="#2b3138"/><circle cx="16" cy="22" r="5.500" fill="#f4f7fa" stroke="#3a648f" stroke-width="2"/><circle cx="32" cy="22" r="5.500" fill="#f4f7fa" stroke="#b23a36" stroke-width="2"/><path d="M16 22l-2.500-2.500M32 22l2.500-2.500" stroke="#2b3138" stroke-width="1.400" stroke-linecap="round"/><circle cx="24" cy="30.500" r="2" fill="#b5403c"/><circle cx="12" cy="43.500" r="2.500" fill="#2b3138"/><circle cx="36" cy="43.500" r="2.500" fill="#2b3138"/>`,
+        threader: `<path d="M20 28 8 46M28 28l12 18M24 28v17" stroke="#8d99a6" stroke-width="3.400" stroke-linecap="round"/><rect x="9" y="12" width="30" height="17" rx="4" fill="#a63a34"/><circle cx="16" cy="20.500" r="7" fill="#aeb9c4"/><circle cx="16" cy="20.500" r="3" fill="#2b3138"/><rect x="0" y="18.800" width="14" height="3.600" fill="#2b3038"/><rect x="38" y="18.800" width="10" height="3.600" fill="#2b3038"/><rect x="26" y="8" width="9" height="5" rx="1.500" fill="#2b3138"/><path d="M27 17h8M27 21h8" stroke="#6f2523" stroke-width="2"/>`,
+        brake: `<path d="M5 44 9 22h4l-2 22zM43 44l-4-22h-4l2 22z" fill="#44607c"/><rect x="2" y="17" width="44" height="8" rx="1.500" fill="#4d6a86"/><rect x="4" y="11" width="40" height="5.500" rx="1.500" fill="#b8c2cc"/><path d="M4 26h40l-2 5H6z" fill="#3a5167"/><path d="M8 17 28 3h12l-5 8z" fill="#dfe6ee"/><path d="M8 17 28 3" stroke="#8d99a6" stroke-width="1"/><path d="M9 11 5 3M39 11l4-8" stroke="#2b3138" stroke-width="2.600" stroke-linecap="round"/><circle cx="5" cy="3.500" r="2.300" fill="#b5403c"/><circle cx="43" cy="3.500" r="2.300" fill="#b5403c"/>`,
+
+        radio: `<path d="M12 14 30 3" stroke="#8d99a6" stroke-width="2" stroke-linecap="round"/><rect x="3" y="14" width="42" height="26" rx="5" fill="#cf9f35"/><rect x="3" y="33" width="42" height="7" rx="3.500" fill="#2b3138"/><circle cx="14" cy="25" r="7" fill="#2b3138"/><circle cx="14" cy="25" r="3" fill="#5d6874"/><rect x="25" y="18" width="16" height="6" rx="1.500" fill="#ffe9ad"/><path d="M35 18v6" stroke="#b5403c" stroke-width="1.600"/><circle cx="28" cy="29" r="2" fill="#2b3138"/><circle cx="34" cy="29" r="2" fill="#2b3138"/>`,
+        coffee: `<rect x="8" y="4" width="28" height="9" rx="3" fill="#2f3640"/><rect x="8" y="10" width="9" height="32" fill="#3a424d"/><rect x="6" y="39" width="33" height="5" rx="2" fill="#2b3138"/><path d="M20 20h15v12a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z" fill="#dfeaf2" opacity=".85"/><path d="M20 26h15v6a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z" fill="#6b3f22"/><path d="M35 22c6 0 6 9 0 9" stroke="#2f3640" stroke-width="2.600" fill="none"/><circle cx="12.500" cy="8.500" r="1.700" fill="#ff5b5b"/><path d="M25 17c-1-2 1-2 0-4M30 17c-1-2 1-2 0-4" stroke="#fff" stroke-opacity=".6" stroke-width="1.400" fill="none"/>`,
+
+        rack: `<rect x="3" y="24" width="42" height="3.500" rx="1.700" fill="#8d99a6"/><path d="M9 27v10M39 27v10M24 27v10" stroke="#5d6874" stroke-width="3"/><path d="M5 14h38M5 21h38" stroke="#c07a35" stroke-width="2.600" stroke-linecap="round"/><path d="M11 14v7M18 14v7M25 14v7M32 14v7M39 14v7" stroke="#d9dee4" stroke-width="2.200"/>`,
+        dog: `<path d="M13 43c-6 1-10-2-9-6" stroke="#2f2a26" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M12 45c-3-9 0-18 7-22 4-3 6-7 7-12l1.500-7 4.500 4c5 0 8 2 10.500 5 2.500 1 2.500 4.500.5 5.500-2.500 1.500-5 1.700-8 1.700 0 5 .5 9 .5 13l1.500 12.300h-5.500L29 35c-1 4-2 7-2.500 10z" fill="#3a342f"/><path d="M29 22c2 4 3 8 2.500 13l1.500 9h2.500L34 33c0-4-.5-8-.5-13z" fill="#8a6a47"/><path d="M26 13l1.500-9 4.500 4c-1 3-3 5-6 5z" fill="#26211d"/><path d="M34 15c3 0 6-.5 8.500-1.500 1.500 1.500 1 4-.5 4.700-2.500 1.200-5 1.500-8 1.500z" fill="#8a6a47"/><circle cx="35" cy="12" r="1" fill="#d9b98a"/><circle cx="43" cy="13.800" r="1.200" fill="#15120f"/><path d="M26 20c3 2 6 2.500 8.500 1.500" stroke="#7d2927" stroke-width="2.200" fill="none"/>`,
+        neon: `<rect x="2" y="13" width="44" height="22" rx="2" fill="#15181d"/><rect x="4" y="15" width="40" height="18" rx="1" fill="none" stroke="#e7c98a" stroke-width="1"/><text x="24" y="28.300" font-size="12" font-weight="600" text-anchor="middle" fill="#ffe9c2" font-family="system-ui,sans-serif" letter-spacing="1">OPEN</text><path d="M12 13V6M36 13V6" stroke="#7d8893" stroke-width="1.200"/>`,
+        welder: `<rect x="33" y="6" width="9" height="34" rx="4" fill="#4c6b5b"/><rect x="35" y="2" width="5" height="5" fill="#a9905a"/><rect x="4" y="14" width="27" height="25" rx="2" fill="#3a648f"/><rect x="4" y="14" width="27" height="6" fill="#2a496a"/><rect x="8" y="23" width="10" height="6" fill="#15181d"/><path d="M10 27h6" stroke="#8fd6a0" stroke-width="1.400"/><circle cx="24.500" cy="26" r="3.200" fill="#d5dce3"/><path d="M24.500 26l1.500-2" stroke="#2b3138" stroke-width="1.200"/><path d="M8 33h20M8 35.500h20" stroke="#2a496a" stroke-width="1.200"/><path d="M8 39c-6 6 12 8 16 4" stroke="#2b3138" stroke-width="2" fill="none"/><circle cx="9" cy="42" r="3" fill="#2b3138"/><circle cx="37" cy="42" r="3" fill="#2b3138"/><path d="M2 39h42v2H2z" fill="#5d6874"/>`,
+        licence: `<rect x="3" y="7" width="42" height="34" rx="1" fill="#3d2b1f"/><rect x="5.500" y="9.500" width="37" height="29" fill="#f6f2e7"/><rect x="8" y="12" width="32" height="24" fill="none" stroke="#b9a77c" stroke-width=".8"/><path d="M14 17h20" stroke="#2b3138" stroke-width="2"/><path d="M12 22h24M12 25h24M12 28h14" stroke="#8d99a6" stroke-width="1"/><circle cx="33" cy="30.500" r="4" fill="#a63a34"/><path d="M31 34l-1 4.500 3-1.500 3 1.500-1-4.500z" fill="#a63a34"/><circle cx="33" cy="30.500" r="2.300" fill="none" stroke="#e9c9c4" stroke-width=".7"/>`,
+        lightbar: `<rect x="4" y="21" width="40" height="8" rx="3" fill="#d98a2b"/><path d="M6 23.500h36" stroke="#fff" stroke-opacity=".45" stroke-width="1.600"/><path d="M17 21v8M31 21v8" stroke="#7d4a1f" stroke-width="1.200"/><rect x="2" y="29" width="44" height="3.500" rx="1" fill="#2b3138"/><path d="M10 32.500v4M38 32.500v4" stroke="#5d6874" stroke-width="3"/>`,
+        stripe: `<rect x="3" y="11" width="42" height="26" rx="2" fill="#e8ecf0"/><path d="M3 26h42v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#33475e"/><path d="M3 24.500h42" stroke="#a9853f" stroke-width="1.400"/>`,
+        letters: `<rect x="3" y="12" width="42" height="24" rx="2" fill="#33475e"/><text x="24" y="23.500" font-size="8" font-weight="700" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" letter-spacing=".6">YOUR</text><text x="24" y="32" font-size="6" font-weight="500" text-anchor="middle" fill="#c9d3dc" font-family="system-ui,sans-serif" letter-spacing=".4">COMPANY</text>`
+      };
+      const icon = (id, cls) => `<svg viewBox="0 0 48 48" class="${cls || 'gm-art'}" aria-hidden="true">${G[id] || ''}</svg>`;
+      const at = (id, x, y, s, cls) => `<svg x="${x}" y="${y}" width="${s}" height="${s}" viewBox="0 0 48 48"${cls ? ` class="${cls}"` : ''}>${G[id] || ''}</svg>`;
+      const lines = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+
+      /* ── Head, drawn large (100 wide, crown at y 10, chin at y 86) and scaled down for the figure ── */
+      const FACE = 'M26.500 42C26 21 35 12 50 12s24 9 23.500 30l-1 14c-1.500 13-10.500 28.500-22.500 30-12-1.500-21-17-22.500-30z';
+      const HAIR = {
+        bald: () => ({}),
+        buzz: c => ({ front: `<path d="M26 44C24 20 35 10 50 10s26 10 24 34c-1.500-7-3-12-6-15.500C62 24 56 23 50 23s-12 1-18 5.500c-3 3.500-4.500 8.500-6 15.500z" fill="${c}" opacity=".78"/>` }),
+        side: (c, d) => ({ front: `<path d="M25.500 46C21 22 33 5 53 5.500 71 6 79 21 74.500 46c-1.200-6-2.500-11-4.500-15-11 .5-24-2-32-9-3 5-6.500 9-8.500 12.500-1.700 3-3 7-4 11.500z" fill="${c}"/><path d="M38 22c5-6 14-10 26-9M44 24c7-4 14-6 23-4" stroke="${d}" stroke-width="1.200" fill="none" opacity=".7"/>` }),
+        crop: (c, d) => ({ front: `<path d="M25.500 45C22 22 32 7 50 7s28 14 24.500 38c-1-6-2.500-10-4-13-2.500-4-5-4.500-7.500-3.500-2-2-5-1.500-7 0-2.500-2-5.500-1.500-7.500.5-2-2-5-2-7 0-3-1.500-6-.5-8.500 3-2.500 3-5 8-7.500 13z" fill="${c}"/><path d="M36 17l5 8M46 13l3 10M57 13l-1 9M66 19l-4 7" stroke="${d}" stroke-width="1.300" fill="none" opacity=".6"/>` }),
+        slick: (c, d) => ({ front: `<path d="M25.500 45C22 20 33 5.500 51 5.500S78 20 74.500 45c-1-8-3-15-6.500-20-6-3-12-4-18-4s-12 1-18 4c-3.500 5-5.500 12-6.500 20z" fill="${c}"/><path d="M36 23c2-7 6-12 11-14M46 21.500c0-6 2-10 5-12.500M56 21.500c1-5 1-9-1-12M65 24c0-6-3-11-7-14" stroke="${d}" stroke-width="1.200" fill="none" opacity=".7"/>` }),
+        curly: (c, d) => ({ front: `<path d="M25 46c-4-4-4-9-2-12-2-5 0-10 4-12 0-6 4-10 9-10 3-5 9-7 14-5 5-2 11 0 14 5 5 0 9 4 9 10 4 2 6 7 4 12 2 3 2 8-2 12-1-6-3-10-5-13-3 1-5 0-7-2-3 2-6 2-9 0-3 2-6 2-9 0-3 2-5 2-8 1-3 3-9 8-12 14z" fill="${c}"/><path d="M33 20c2-3 5-3 7-1M45 15c3-3 6-2 8 0M58 18c3-2 6-1 7 2M38 27c2-2 5-2 7 0M53 26c2-2 5-2 7 0" stroke="${d}" stroke-width="1.500" fill="none"/>` }),
+        long: (c, d) => ({ back: `<path d="M22 46C17 20 32 4 50 4s33 16 28 42c-1 16 2 30 6 44-10 8-20 6-24 4H40c-4 2-14 4-24-4 4-14 7-28 6-44z" fill="${d}"/>`, front: `<path d="M25 52C20 24 33 5 50 5s30 19 25 47c-2-10-5-20-14-27-3-2-7-5-9-9-4 10-14 16-20 22-4 4-6 9-7 14z" fill="${c}"/>` }),
+        tied: (c, d) => ({ back: `<path d="M68 26c12 2 15 14 13 28-1 10-4 18-9 22 1-14 1-34-9-46z" fill="${d}"/>`, front: `<path d="M25.500 45C22 20 33 6 50 6s28 14 24.500 39c-1-8-3-14-6.500-18-6-4-12-5-18-5s-12 1-18 5c-3.500 4-5.500 10-6.500 18z" fill="${c}"/><path d="M34 24c5-7 12-11 20-12M42 22c6-5 13-7 21-6" stroke="${d}" stroke-width="1.200" fill="none" opacity=".7"/>` }),
+        hijab: (c, d) => ({ cover: true, back: `<path d="M16 50C14 20 30 2 50 2s36 18 34 48c0 20 6 38 14 54-20 14-76 14-96 0 8-16 14-34 14-54z" fill="${d}"/>`, front: `<path fill-rule="evenodd" d="M19 50C17 20 31 3 50 3s33 17 31 47c-1 22-9 40-20 50-8 4-14 4-22 0-11-10-19-28-20-50zM29 48c0 18 9 36 21 37 12-1 21-19 21-37 0-17-8-29-21-29s-21 12-21 29z" fill="${c}"/><path d="M36 92c14 8 30 2 42-18M24 66c5 14 12 24 22 30" stroke="${d}" stroke-width="1.800" fill="none"/>` }),
+        turban: (c, d) => ({ cover: true, noHat: true, front: `<path d="M22 40C14 14 31-4 50-4s36 18 28 44C70 28 60 22 50 24 40 22 30 28 22 40z" fill="${c}"/><path d="M24 30C38 10 58 0 76 14M23 37C42 18 62 10 78 26M50 24C42 14 40 4 46-3" stroke="${d}" stroke-width="1.700" fill="none"/>` })
+      };
+      const DOME = 'M25 38C22 15 35 4 50 4s28 11 25 34c-8-5-16-6.500-25-6.500S33 33 25 38z';
+      const HATS = {
+        none: () => '',
+        cap: () => `<path d="${DOME}" fill="#2f363e"/><path d="M50 4v27M37 8c-4 7-5 15-5 26M63 8c4 7 5 15 5 26" stroke="#1d2227" stroke-width="1" fill="none"/><path d="M23.500 38C32 30 41 29 50 29s18 1 26.500 9c2 3 .5 6-2.500 5C66 38 58 36.500 50 36.500S34 38 26 43c-3 1-4.500-2-2.500-5z" fill="#1f242a"/><rect x="42" y="15" width="16" height="9" rx="1.500" fill="#8d6b43"/><path d="M45 19.500h10" stroke="#f1e6d2" stroke-width="1.500"/>`,
+        toque: () => `<path d="M25.500 32C23 12 36 2 50 2s27 10 24.500 30z" fill="#4a5159"/><path d="${lines(8, i => `M${29 + i * 6} ${i === 0 || i === 7 ? 14 : 6}v24`)}" stroke="#3a4047" stroke-width="1.300"/><path d="M24 29c8-4 17-5 26-5s18 1 26 5c1.500 4 1.500 8 0 11-8-4-17-5-26-5s-18 1-26 5c-1.500-3-1.500-7 0-11z" fill="#3a4047"/>`,
+        hardhat: () => `<path d="M24 36C22 13 35 2 50 2s28 11 26 34z" fill="#e4e7ea"/><path d="M44 2.500h12l2 30H42z" fill="#cfd4d9"/><path d="M34 9c-3 6-5 14-5 23M66 9c3 6 5 14 5 23" stroke="#b7bec5" stroke-width="1.600" fill="none"/><path d="M20 37c9-6 19-7.500 30-7.500S71 31 80 37c1 3-1 5-4 4-8-3-17-4-26-4s-18 1-26 4c-3 1-5-1-4-4z" fill="#c3c9cf"/>`,
+        headlamp: () => `<path d="M25 34c7-5 16-7 25-7s18 2 25 7v6c-7-4-16-6-25-6s-18 2-25 6z" fill="#2b3138"/><rect x="41" y="22" width="18" height="13" rx="4" fill="#3c4249"/><circle cx="50" cy="28.500" r="4.600" fill="#f7efd6"/><circle cx="50" cy="28.500" r="2" fill="#fff"/>`,
+        welding: () => `<path d="M24 34c0-3 2-5 5-6h42c3 1 5 3 5 6l-1 5H25z" fill="#2b3138"/><path d="M22 28C22 4 34-6 50-6s28 10 28 34c-8-4-18-5-28-5s-20 1-28 5z" fill="#33393f"/><rect x="35" y="2" width="30" height="13" rx="2" fill="#15181d"/><rect x="38" y="5" width="24" height="7" rx="1" fill="#3d5a48"/><path d="M39 6l5 5" stroke="#fff" stroke-opacity=".4" stroke-width="1.500"/><circle cx="24" cy="32" r="3.500" fill="#5d6874"/><circle cx="76" cy="32" r="3.500" fill="#5d6874"/>`,
+        master: () => `<path d="${DOME}" fill="#17191c"/><path d="M50 4v27M37 8c-4 7-5 15-5 26M63 8c4 7 5 15 5 26" stroke="#2e3237" stroke-width="1" fill="none"/><path d="M23.500 38C32 30 41 29 50 29s18 1 26.500 9c2 3 .5 6-2.500 5C66 38 58 36.500 50 36.500S34 38 26 43c-3 1-4.500-2-2.500-5z" fill="#0f1113"/><path d="M26 41.500C34 37 42 35.700 50 35.700s16 1.300 24 5.800" stroke="#a9853f" stroke-width="1.200" fill="none"/><path d="M50 12l5.500 3v6.500L50 24.500l-5.500-3V15z" fill="none" stroke="#c39b4c" stroke-width="1.700"/><circle cx="50" cy="18.200" r="1.900" fill="#c39b4c"/>`
+      };
+      function head(look) {
+        const skin = SKIN[look.skin] || SKIN[1], sd = shade(skin, -.2), sdd = shade(skin, -.42), fabric = HAIRC[look.hairC] || HAIRC[1], hc = look.hairC === 7 ? HAIRC[0] : fabric, hd = shade(hc, hc === HAIRC[0] ? .16 : -.3);
+        const mk = HAIR[look.hair] || HAIR.side, wrap = look.hair === 'hijab' || look.hair === 'turban', base = wrap ? mk(fabric, shade(fabric, -.3)) : mk(hc, hd), hatId = base.noHat || !HATS[look.hat] ? 'none' : look.hat;
+        const covers = hatId !== 'none' && hatId !== 'headlamp';
+        let front = base.front || '', back = base.back || '';
+        // Under a hat only the sides show
+        if (covers && !base.cover && look.hair !== 'bald') front = `<path d="M25.500 46c-1-6-1-10-.5-13l4 1c-.5 5-1.500 9-3.500 12zM74.500 46c1-6 1-10 .5-13l-4 1c.5 5 1.500 9 3.500 12z" fill="${hc}"${look.hair === 'buzz' ? ' opacity=".7"' : ''}/>${look.hair === 'curly' ? `<path d="M25 48c-5-3-5-10-1-14l4 1zM75 48c5-3 5-10 1-14l-4 1z" fill="${hc}"/>` : ''}`;
+        const jaw = 'M27.300 54c4 7 8 9 12 9.500 3-2 7-3 10.700-1.800C53.700 60.500 57.700 61.500 60.700 63.500 64.700 63 68.700 61 72.700 54c-1 14-10.700 31.500-22.700 33C38 85.500 28.300 68 27.300 54z';
+        const BEARD = {
+          none: '', stubble: `<path d="${jaw}" fill="${hc}" opacity=".24"/>`,
+          mo: `<path d="M39 69c2.500-4 7-5.500 11-4 4-1.500 8.500 0 11 4-4 .8-7.500.3-11-1.200-3.500 1.500-7 2-11 1.200z" fill="${hc}"/>`,
+          goatee: `<path d="M40 70c2-4.500 6-6 10-4.500 4-1.500 8 0 10 4.500.5 9-4 15.500-10 17-6-1.500-10.500-8-10-17z" fill="${hc}" opacity=".95"/>`,
+          short: `<path d="${jaw}" fill="${hc}" opacity=".86"/>`,
+          full: `<path d="M26.500 48c3 9 8 14 13 15 3-2.500 7-3.500 10.500-2 3.500-1.500 7.500-.5 10.500 2 5-1 10-6 13-15 1 22-7 45-23.500 47C33.500 93 25.500 70 26.500 48z" fill="${hc}"/><path d="M40 78c2 6 5 10 10 13M60 78c-2 6-5 10-10 13" stroke="${hd}" stroke-width="1" fill="none" opacity=".6"/>`
+        };
+        const dk = ['full', 'short', 'goatee'].includes(look.beard);
+        const GLASS = {
+          none: '', clear: `<g fill="#fff" fill-opacity=".1" stroke="#23272c" stroke-width="1.600"><rect x="31" y="43" width="16" height="11" rx="3.500"/><rect x="53" y="43" width="16" height="11" rx="3.500"/><path d="M47 47c2-1.200 4-1.200 6 0M31 46.500l-5-1M69 46.500l5-1" fill="none"/></g>`,
+          safety: `<path d="M29 43c14-2.500 28-2.500 42 0 .5 8-2.500 12.500-9 12.500-5.500 0-8.500-3-12-3s-6.500 3-12 3c-6.500 0-9.500-4.500-9-12.500z" fill="#dfeaf0" fill-opacity=".3" stroke="#3c4249" stroke-width="1.500"/><path d="M33 46l6-1M56 45l6 .5" stroke="#fff" stroke-opacity=".8" stroke-width="1.300" stroke-linecap="round"/>`,
+          dark: `<path d="M30 43.500h17.500c1 6.500-1.500 11.500-8 11.500S29.500 50 30 43.500zM52.500 43.500H70c.5 6.500-2.500 11.500-9 11.500s-9.500-5-8.500-11.500z" fill="#1b1f24"/><path d="M47 45.500c2-1.300 4-1.300 6 0M30 45l-4-1M70 45l4-1" stroke="#1b1f24" stroke-width="2" fill="none"/><path d="M33 46.500l6-.8M56 45.700l6 .8" stroke="#fff" stroke-opacity=".3" stroke-width="1.500" stroke-linecap="round"/>`
+        };
+        const eye = x => `<path d="M${x - 5} 48.600c2.500-2.800 7.500-2.800 10 0-2.500 2-7.500 2-10 0z" fill="#f3efe9"/><circle cx="${x}" cy="48.300" r="2.200" fill="#33261d"/><path d="M${x - 5.400} 48.400c2.700-3.300 8-3.300 10.800 0" stroke="#2a211b" stroke-width="1.300" fill="none"/>`;
+        return { back, hatId, front: `
+          <path d="M26.500 46c-4-1.500-5.500 2-4.500 7 .8 4.500 3 7.500 6 7zM73.500 46c4-1.500 5.500 2 4.500 7-.8 4.500-3 7.500-6 7z" fill="${sd}"/>
+          <path d="${FACE}" fill="${skin}"/>
+          <path d="M50 12c15 0 24 9 23.500 30l-1 14c-1.500 13-10.500 28.500-22.500 30 8-8 13-20 13-34 0-16-5-32-13-40z" fill="${sdd}" opacity=".16"/>
+          <path d="M30 47c5-3.500 12-3.500 17 0M53 47c5-3.500 12-3.500 17 0" stroke="${sdd}" stroke-width="3" fill="none" opacity=".14"/>
+          ${BEARD[look.beard] || ''}
+          ${eye(39.500)}${eye(60.500)}
+          <path d="M32.500 42.500c3-3 8-3.500 13-1.300M67.500 42.500c-3-3-8-3.500-13-1.300" stroke="${shade(hc, look.hairC > 4 && look.hairC < 7 ? -.35 : 0)}" stroke-width="2.500" fill="none" stroke-linecap="round"/>
+          <path d="M51 47c1 6 3.500 10 4 13-.5 2.500-3 3-5 3s-4-.5-4.700-2.500" stroke="${sdd}" stroke-width="1.300" fill="none" stroke-linecap="round" opacity=".75"/>
+          <path d="M41.500 71c4.500 3.400 12.500 3.400 17 0" stroke="${dk ? '#5a2f29' : shade(skin, -.52)}" stroke-width="1.700" fill="none" stroke-linecap="round"/>
+          ${dk || look.beard === 'mo' ? '' : `<path d="M45.500 76c3 1 6 1 9 0" stroke="${sdd}" stroke-width="1.200" fill="none" opacity=".4" stroke-linecap="round"/>`}
+          ${front}
+          ${GLASS[look.glasses] || ''}
+          ${HATS[hatId]()}` };
+      }
+
+      /* ── The figure, in a 150 × 330 box: about seven and a half heads tall ── */
+      const TORSO = 'M56 60c-11 3-20 6-22 14l5 34 4 50h64l4-50 5-34c-2-8-11-11-22-14l-8-2H64z';
+      const TOPS = {
+        tee: c => ({ body: `<path d="${TORSO}" fill="${c}"/><path d="M62 58c3 8 23 8 26 0" stroke="${shade(c, -.3)}" stroke-width="2" fill="none"/>`, half: true, c }),
+        work: c => ({ body: `<path d="${TORSO}" fill="${c}"/><path d="M63 56l12 13 12-13 5 4-8 15-9-7-9 7-8-15z" fill="${shade(c, .14)}"/><path d="M75 69v88" stroke="${shade(c, -.32)}" stroke-width="1.400"/>${lines(5, i => `<circle cx="75" cy="${80 + i * 16}" r="1.100" fill="#d9d4c7"/>`)}<path d="M50 88h17v15l-8.500 3-8.500-3zM83 88h17v15l-8.500 3-8.500-3z" fill="none" stroke="${shade(c, -.32)}" stroke-width="1.300"/><rect x="51" y="81" width="15" height="5" rx=".8" fill="#e8e4da"/><path d="M53 83.500h11" stroke="#5a3a35" stroke-width="1.200"/>`, half: false, c }),
+        vest: c => ({ body: `<path d="${TORSO}" fill="${c}"/><path d="M58 59c-9 3-14 5-17 8l3 42 1 48h27V92zM92 59c9 3 14 5 17 8l-3 42-1 48H78V92z" fill="#c8622a"/><path d="M53 61l6-2 9 26v72h-7V92zM97 61l-6-2-9 26v72h7V92z" fill="#cfcf8a"/><path d="M44 122h28v7H44zM78 122h28v7H78z" fill="#cfcf8a"/><path d="M44 124.300h28v2.400H44zM78 124.300h28v2.400H78zM55.500 60l9 27v70h-2V91zM94.500 60l-9 27v70h2V91z" fill="#dfe3e6"/>`, half: false, c }),
+        hoodie: c => ({ body: `<path d="M52 62c4-10 42-10 46 0l-6 12H58z" fill="${shade(c, -.32)}"/><path d="${TORSO}" fill="${c}"/><path d="M56 59c5 13 33 13 38 0l5 3c-3 18-45 18-48 0z" fill="${shade(c, -.18)}"/><path d="M68 72v17M82 72v17" stroke="#c9ccce" stroke-width="1.400"/><path d="M54 128h42l5 24H49z" fill="${shade(c, -.14)}"/><path d="M43 152h64v6H43z" fill="${shade(c, -.25)}"/>`, half: false, c }),
+        coveralls: c => ({ body: `<path d="${TORSO}" fill="${c}"/><path d="M63 57l12 11 12-11 5 4-7 13-10-6-10 6-7-13z" fill="${shade(c, -.2)}"/><path d="M75 68v110" stroke="#b7bec5" stroke-width="1.500"/><path d="M50 88h17v15H50zM83 88h17v15H83z" fill="none" stroke="${shade(c, -.32)}" stroke-width="1.300"/><path d="M42 147h66v7H42z" fill="${shade(c, -.24)}"/><rect x="51" y="81" width="15" height="5" rx=".8" fill="#e8e4da"/>`, half: false, c, legs: c }),
+        jacket: () => ({ body: `<path d="M56 59c-12 3-22 6-24 15l4 36 3 54h72l3-54 4-36c-2-9-12-12-24-15z" fill="#9a7549"/><path d="M60 56c4 8 26 8 30 0l6 6c-2 12-12 14-21 14s-19-2-21-14z" fill="#4a3626"/><path d="M75 75v89" stroke="#5e452b" stroke-width="2"/><path d="M47 92h20v3H47zM83 92h20v3H83zM46 130l19-8v26H46zM104 130l-19-8v26h19z" fill="#7e5e39"/><path d="M39 156h72v8H39z" fill="#7e5e39"/>`, half: false, c: '#9a7549', thick: 2 }),
+        shell: () => ({ body: `<path d="M57 59c-12 3-21 6-23 14l4 36 4 53h66l4-53 4-36c-2-8-11-11-23-14z" fill="#1f2328"/><path d="M61 54c4 6 24 6 28 0l4 8c-4 9-10 11-18 11s-14-2-18-11z" fill="#2e343a"/><path d="M75 73v89" stroke="#a9853f" stroke-width="1.500"/><path d="M38 84c12 6 24 8 37 8s25-2 37-8" stroke="#3a4047" stroke-width="1.600" fill="none"/><path d="M50 128l14 6M100 128l-14 6" stroke="#4a5159" stroke-width="1.600"/><path d="M88 98l4.500 2.500v5L88 108l-4.500-2.500v-5z" fill="none" stroke="#c39b4c" stroke-width="1.400"/>`, half: false, c: '#1f2328', thick: 1 })
+      };
+      function avatar(look) {
+        const skin = SKIN[look.skin] || SKIN[1], sd = shade(skin, -.2), shirt = SHIRT[look.shirt] || SHIRT[0];
+        const H = head(look), top = (TOPS[look.top] || TOPS.tee)(shirt), sl = top.c, sld = shade(sl, -.22), w = top.thick || 0;
+        const legs = top.legs || '#3f4650', ld = shade(legs, -.25);
+        const armL = `<path d="M35 72c-6 4-8 12-9 22l-4 34-1 30h11l3-28 8-34z" fill="${top.half ? skin : sl}"${w ? ` stroke="${sl}" stroke-width="${w * 2}" stroke-linejoin="round"` : ''}/>${top.half ? `<path d="M36 71c-7 4-9 12-10 21l-1.500 14 14.500 2 5-14z" fill="${sl}"/>` : `<path d="M20.500 151h12.500l-.7 7H20.500z" fill="${sld}"/>`}<path d="M21 158h11c2 7 1.500 14-1 18-3 3.500-7 3-9-1-2-5-2.500-11-1-17z" fill="${skin}"/>`;
+        const armR = `<path d="M115 72c6 4 8 12 9 22l2 28c-2 6-11 8-15 3l-7-30z" fill="${top.half ? skin : sl}"${w ? ` stroke="${sl}" stroke-width="${w * 2}" stroke-linejoin="round"` : ''}/><path d="M111 115c-1 6 2 11 7 11 4 0 7-2 9-6l13-24-9-6z" fill="${top.half ? skin : sl}"/><path d="M111 115c-1 6 2 11 7 11 4 0 7-2 9-6l13-24-3-2-14 21c-3 4-8 4-12 0z" fill="#000" opacity=".12"/>${top.half ? `<path d="M114 71c7 4 9 12 10 21l1 12-15 3-6-14z" fill="${sl}"/>` : `<path d="M137.500 100l3.500-7-9-5-4 6z" fill="${sld}"/>`}`;
+        const handR = `<path d="M130 91c0-5 3-9 7-10 4 0 6.500 3 6 7-.5 4-2 7-4 8.500z" fill="${skin}"/><path d="M133 86h8M132 89h8" stroke="${sd}" stroke-width=".9"/>`;
+        const belt = look.belt ? `<path d="M42 151h66v9H42z" fill="#5c4028"/><rect x="69" y="150" width="12" height="11" rx="1" fill="#8d99a6"/><path d="M38 158h20l1 26c-6 4-14 4-20 0zM93 158h19l-1 24c-6 3-12 3-17 0z" fill="#6f4e31"/><path d="M38 166h20.500M93.500 166h18" stroke="#4a321f" stroke-width="1.400"/><path d="M43 158v-9M49 158v-11" stroke="#b5403c" stroke-width="2.600"/><path d="M102 158v-10" stroke="#aeb9c4" stroke-width="3"/>` : top.legs || w ? '' : `<path d="M42.500 153h65v6h-65z" fill="#2b2622"/><rect x="70" y="152" width="10" height="8" rx="1" fill="#7d8893"/>`;
+        return `<g>
+          <ellipse cx="75" cy="319" rx="46" ry="5" fill="#000" opacity=".3"/>
+          <path d="M43 156h64l3 34-6 112H83l-7-96h-2l-7 96H46l-6-112z" fill="${legs}"/>
+          <path d="M76 170l1 36 7 96h20l6-112-3-34H92c2 40-4 66-16 50z" fill="#000" opacity=".12"/>
+          <path d="M75 160v44M48 168c5 3 10 4 15 3M102 168c-5 3-10 4-15 3" stroke="${ld}" stroke-width="1.500" fill="none"/><path d="M45 226h19l1 24H46zM105 226H86l-1 24h19z" fill="${ld}" opacity=".5"/>
+          <path d="M45 292h24l1 18H34c-1-7 4-11 10-13zM105 292H81l-1 18h36c1-7-4-11-10-13z" fill="#6b4a2f"/><path d="M33 309h37v6H33zM80 309h37v6H80z" fill="#25201c"/><path d="M50 297h13M49 301h13M87 297h13M88 301h13" stroke="#c9b48e" stroke-width="1.100"/>
+          <g transform="translate(47.500 1) scale(.55)">${H.back}</g>
+          ${armL}
+          <path d="M66 42h18v19c-4 6-14 6-18 0z" fill="${sd}"/>
+          ${top.body}
+          <path d="M92 58c11 3 22 7 24 15l-5 35-4 50H86c8-30 12-64 6-100z" fill="#000" opacity=".13"/>
+          ${belt}
+          <g transform="translate(47.500 1) scale(.55)">${H.front}</g>
+          ${armR}${look.hold && G[look.hold] ? at(look.hold, 108, 36, 54) : ''}${handR}
+        </g>`;
+      }
+      // Head and shoulders, for the small round picture
+      function portrait(look, cls) {
+        const skin = SKIN[look.skin] || SKIN[1], shirt = SHIRT[look.shirt] || SHIRT[0], H = head(look), top = (TOPS[look.top] || TOPS.tee)(shirt);
+        return `<svg viewBox="-6 -12 112 140" class="${cls || 'gm-portrait'}" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${H.back}<path d="M35 70h30v36c-8 9-22 9-30 0z" fill="${shade(skin, -.2)}"/><g transform="translate(-86.400 -4.800) scale(1.818)">${top.body}</g>${H.front}</svg>`;
+      }
+      const figure = (look, cls) => `<svg viewBox="8 -10 152 336" class="${cls || 'gm-figure'}" aria-hidden="true">${avatar(look)}</svg>`;
+
+      /* ── Vehicles, in a 220 × 100 box, facing right, wheels on y 97 ── */
+      const wheel = (x, r) => `<circle cx="${x}" cy="${97 - r}" r="${r + 3.500}" fill="#14171b"/><circle cx="${x}" cy="${97 - r}" r="${r}" fill="#22262b"/><circle cx="${x}" cy="${97 - r}" r="${(r * .64).toFixed(1)}" fill="#8f989f"/><circle cx="${x}" cy="${97 - r}" r="${(r * .5).toFixed(1)}" fill="#6d767e"/>${lines(5, i => { const a = i * 1.2566 - 1.57; return `<circle cx="${(x + Math.cos(a) * r * .34).toFixed(1)}" cy="${(97 - r + Math.sin(a) * r * .34).toFixed(1)}" r="${(r * .1).toFixed(1)}" fill="#2b3036"/>`; })}<circle cx="${x}" cy="${97 - r}" r="${(r * .15).toFixed(1)}" fill="#aab2b9"/>`;
+      const signText = (t, x, y, w, max, fill, extra) => { const s = String(t || '').trim() || 'HVAC'; const fs = Math.min(max, w / (s.length * .62)); return `<text x="${x}" y="${(y + fs * .35).toFixed(1)}" font-size="${fs.toFixed(1)}" font-weight="700" text-anchor="middle" fill="${fill}" letter-spacing=".3" font-family="system-ui,-apple-system,Segoe UI,sans-serif"${extra || ''}>${esc(s)}</text>`; };
+      const GLASS_FILL = '#27313b';
+      const trim = 'M12 79h197v7H12z';
+      const RIDES = {
+        hatch: { roof: [84, 128, 30], arch: [46, 172, 12], body: 'M12 82V64c0-5 3-8 10-9l30-4 24-16c5-3 10-5 17-5h31c8 0 14 2 20 7l18 14 34 6c9 2 13 6 13 13v12z',
+          glass: 'M61 50l19-13c3-2 6-2.500 10-2.500h15V50zM109 34.500h14c7 0 11 1.500 16 6l11 9.500h-41z', detail: 'M107 34v44M62 52c-1 10 0 18 3 26M154 52c1 8 0 18-3 26', handle: [[93, 57], [141, 57]], front: 'M192 60l12 3 3 6-13-1z', rear: 'M12 60h6v8h-6z', extra: '<path d="M27 70c3-6 7-8 12-9-3 3-6 6-7 10z" fill="#6b4630" opacity=".6"/>' },
+        pickup: { roof: [104, 146, 22], arch: [48, 172, 13.500], text: [56, 63, 72, 11], body: 'M12 82V50h86l3-22c.6-4 3-6 8-6h28c7 0 11 2 15 7l15 21 31 5c8 2 11 6 11 14v13z',
+          glass: 'M107 27.500h18V48h-20.500zM129 27.500h8c4 0 7 1.500 10 5.500L157 48h-28z', detail: 'M98 50v32M127 27v53M160 50c1 10 0 20-3 30M12 54h86', handle: [[113, 55], [136, 55]], front: 'M194 58l11 3 3 7-13-1z', rear: 'M12 56h4v11h-4z', extra: '<path d="M78 41h19v9H78z" fill="#4a5159"/><path d="M78 41h19v2.500H78z" fill="#6d767e"/>' },
+        van: { roof: [22, 138, 22], arch: [48, 172, 13.500], text: [80, 48, 104, 16], body: 'M12 82V33c0-7 4-11 12-11h114c12 0 19 3 25 11l14 19 22 7c7 2 10 7 10 14v9z',
+          glass: 'M146 29c6 0 10 2 14 8l10 15h-26V31c0-1.300.7-2 2-2z', detail: 'M141 26v54M96 26v54M14 57h124M172 53c1 9 0 18-4 27', handle: [[101, 60], [147, 60]], front: 'M196 62l10 3 2 6-13-1z', rear: 'M12 40h3.600v18H12z', extra: '' },
+        high: { roof: [22, 130, 3], arch: [48, 172, 13.500], text: [80, 40, 104, 18], body: 'M12 82V14C12 7 16 3 24 3h106c13 0 20 5 25 15l22 34 22 7c7 2 10 7 10 14v9z',
+          glass: 'M146 29c6 0 10 2 14 8l10 15h-26V31c0-1.300.7-2 2-2z', detail: 'M141 10v70M96 8v72M14 57h124M16 22h118M172 53c1 9 0 18-4 27', handle: [[101, 60], [147, 60]], front: 'M196 62l10 3 2 6-13-1z', rear: 'M12 40h3.600v18H12z', extra: '' },
+        box: { roof: [14, 140, 2], arch: [42, 172, 13.500], text: [77, 36, 116, 20], box: true, body: 'M150 82V34c0-6 3-9 9-9h17c7 0 11 2 14 8l10 21c6 2 9 6 9 12v16z',
+          glass: 'M160 31h15c5 0 7 1.500 9 6l7 16h-31z', detail: 'M157 30v50', handle: [[162, 58]], front: 'M198 60l9 3 1 7-11-1z', rear: 'M10 68h4v8h-4z', extra: '' }
+      };
+      function vehicle(look) {
+        const V = RIDES[look.ride] || RIDES.hatch, pid = PAINT[look.paint] ? look.paint : 'white', p = PAINT[pid], id = 'gmv' + (++uid), lightP = pid === 'white' || pid === 'silver', [x0, x1, y] = V.roof;
+        const seam = lightP ? '#7d868f' : shade(p, -.45), two = pid === 'navy' ? '#8f99a3' : lightP ? '#2d4058' : '#d5dade';
+        const BOX = 'M10 5c0-1.700 1.300-3 3-3h129c1.700 0 3 1.300 3 3v71H10z';
+        let s = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${shade(p, .16)}"/><stop offset=".5" stop-color="${p}"/><stop offset="1" stop-color="${shade(p, -.24)}"/></linearGradient></defs><ellipse cx="110" cy="97" rx="104" ry="4" fill="#000" opacity=".35"/>`;
+        if (look.rack) s += `<path d="M${x0 + 6} ${y + 1}v-6M${(x0 + x1) / 2} ${y + 1}v-6M${x1 - 6} ${y + 1}v-6" stroke="#3c4249" stroke-width="2.200"/><path d="M${x0} ${y - 5}h${x1 - x0}" stroke="#5d6874" stroke-width="2"/><path d="M${x0 - 2} ${y - 7.500}h${x1 - x0 + 4}M${x0 - 2} ${y - 11}h${x1 - x0 + 4}" stroke="#aeb6bd" stroke-width="1.500"/><path d="${lines(9, i => `M${(x0 + (x1 - x0) * (i + .5) / 9).toFixed(1)} ${y - 11}v3.500`)}" stroke="#aeb6bd" stroke-width="1.200"/>`;
+        if (look.lightbar) { const bx = V.box ? 160 : x1 - 20, by = V.box ? 25 : y; s += `<rect x="${bx}" y="${by - 4}" width="20" height="4.500" rx="1.800" fill="#d98a2b"/><path d="M${bx + 2} ${by - 2.800}h16" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>`; }
+        if (V.box) s += `<path d="M10 76h199v9H10z" fill="#22262b"/><path d="${BOX}" fill="url(#${id})"/>${look.stripe ? `<path d="M10 58h135v18H10z" fill="${two}"/><path d="M10 57h135" stroke="#a9853f" stroke-width="1.200"/>` : ''}<path d="M10 8h135M10 72h135M14 3v72M141 3v72" stroke="${seam}" stroke-width="1" opacity=".7"/>`;
+        s += `<path d="${V.body}" fill="url(#${id})"/>`;
+        if (look.stripe && !V.box) s += `<path d="M12 66h193c2.500 1.500 4 4 4 7v7H12z" fill="${two}"/><path d="M12 65.300h192" stroke="#a9853f" stroke-width="1.200"/>`;
+        s += `<path d="${V.glass}" fill="${GLASS_FILL}"/><path d="${V.glass}" fill="#9fb4c4" opacity=".22"/>`;
+        s += `<path d="${V.detail}" stroke="${seam}" stroke-width="1" fill="none" opacity=".75"/>${V.handle.map(([x, hy]) => `<rect x="${x}" y="${hy}" width="7" height="2" rx="1" fill="${seam}"/>`).join('')}`;
+        s += V.extra + `<path d="${V.box ? 'M150 78h59v7h-59z' : trim}" fill="#23272c"/><path d="${V.front}" fill="#f0ead8"/><path d="${V.rear}" fill="#8c2f2b"/>`;
+        s += wheel(V.arch[0], V.arch[2]) + wheel(V.arch[1], V.arch[2]);
+        if (look.letters) { const t = V.text || [130, 65, 34, 7]; s += signText(look.sign, t[0], t[1], t[2], t[3], lightP ? '#22344b' : '#f1f3f5'); }
+        return s;
+      }
+
+      /* ── Shops: the building around the open bay (x 222–392, y 78–186) ── */
+      const SHOPS = {
+        shed: { wall: '#7a6248', board: '#a88b68', floor: '#6d655b', out: 'M200 71 306 38l106 33v119H200z', sign: s => `${signText(s, 306, 64.500, 80, 10, '#d9c9ac')}`, art: () => `<path d="M208 68 306 42l98 26v120H208z" fill="#6e5b48"/><path d="${lines(17, i => `M${212 + i * 12} ${(i < 8 ? 68 - i * 3.200 : 43 + (i - 8) * 3).toFixed(1)}v142`)}" stroke="#574636" stroke-width="1.300"/><path d="M200 71 306 38l106 33v6L306 45l-106 32z" fill="#3b4148"/><rect x="262" y="57" width="88" height="15" fill="#3f3226"/>` },
+        garage: { wall: '#c4c9cd', board: '#b1b8bf', floor: '#878e95', out: 'M196 63 306 20l110 43v127H196z', sign: s => `${signText(s, 306, 50.500, 80, 10, '#e9edf0')}`, art: () => `<rect x="206" y="60" width="200" height="130" fill="#97a1a9"/><path d="${lines(15, i => `M206 ${64 + i * 9}h200`)}" stroke="#848e96" stroke-width="1.100"/><path d="M196 63 306 20l110 43v6H196z" fill="#343a41"/><path d="M216 61 306 26l90 35z" fill="#97a1a9"/><path d="${lines(4, i => `M${236 - i * -20} ${54 - i * 8}h${140 - i * 40}`)}" stroke="#848e96" stroke-width="1.100"/><rect x="262" y="43" width="88" height="15" fill="#262c33"/><path d="M216 70h182v9H216z" fill="#e3e6e8"/><path d="M211 92h6v9h-6z" fill="#262c33"/><path d="M212 95h4v5h-4z" fill="#f4e2b6"/>` },
+        bay: { wall: '#ccd1d5', board: '#b1b8bf', floor: '#8a9198', out: 'M198 28h210v162H198z', sign: s => `${signText(s, 316, 53, 116, 14, '#22344b')}`, art: () => `<rect x="200" y="32" width="206" height="158" fill="#4d5964"/><path d="${lines(34, i => `M${203 + i * 6} 32v158`)}" stroke="#414c56" stroke-width="1.500"/><rect x="198" y="28" width="210" height="6" fill="#2c333a"/><rect x="252" y="42" width="128" height="22" fill="#e6e9ec"/><text x="228" y="59" font-size="17" font-weight="700" text-anchor="middle" fill="#cfd5da" font-family="system-ui,sans-serif">07</text><rect x="216" y="70" width="182" height="8" fill="#2c333a"/><rect x="398" y="60" width="6" height="8" fill="#2c333a"/>` },
+        own: { wall: '#d6d9dc', board: '#b1b8bf', floor: '#949ba2', out: 'M194 19h216v171H194z', sign: s => `${signText(s, 306, 47, 152, 17, '#f4ead4')}`, art: () => `<rect x="198" y="24" width="208" height="166" fill="#6b4238"/><path d="${lines(28, i => `M198 ${30 + i * 6}h208`)}${lines(28, i => lines(13, j => `M${204 + j * 16 + (i % 2) * 8} ${24 + i * 6}v6`))}" stroke="#573229" stroke-width=".9"/><rect x="194" y="19" width="216" height="7" fill="#2c333a"/><rect x="222" y="34" width="168" height="26" fill="#1b2026"/><rect x="222" y="34" width="168" height="26" fill="none" stroke="#a9853f" stroke-width="1"/><path d="M208 66h196v7H208z" fill="#23282e"/><path d="M212 66l-6-10M400 66l6-10" stroke="#23282e" stroke-width="1.600"/><path d="M234 73h20v2h-20zM296 73h20v2h-20zM358 73h20v2h-20z" fill="#fff3d6"/>` },
+        hq: { wall: '#dfe2e5', board: '#b1b8bf', floor: '#a0a7ae', out: 'M194 10h214v180H194z', sign: s => `${signText(s, 306, 58, 176, 20, '#f6f3ea')}`, art: () => `<rect x="226" y="-4" width="52" height="17" fill="#9aa3ab"/><path d="M230 0h20M230 3.500h20M230 7h20" stroke="#7d868f" stroke-width="1.200"/><circle cx="265" cy="4.500" r="6.500" fill="#2c333a"/><path d="M265-1v11M259.500 4.500h11" stroke="#7d868f" stroke-width="1.600" class="gm-fan"/><rect x="194" y="12" width="214" height="178" fill="#2f363e"/><path d="${lines(9, i => `M${194 + i * 27} 12v178`)}M194 44h214" stroke="#262c33" stroke-width="1.200"/><path d="M200 18h202v20H200z" fill="#5d7486"/><path d="${lines(8, i => `M${200 + i * 26} 18v20`)}" stroke="#2f363e" stroke-width="2"/><path d="M226 18h26v20h-26zM330 18h52v20h-52z" fill="#e9d8ac" opacity=".8"/><path d="M194 10h214v4H194z" fill="#a9853f"/><path d="M208 71h196v7H208z" fill="#23282e"/><path d="M230 78h24v1.600h-24zM294 78h24v1.600h-24zM358 78h24v1.600h-24z" fill="#fff3d6"/>` }
+      };
+
+      /* ── The whole picture: shop, tools, van and you ── */
+      const PEG = ['screwdriver', 'tape', 'wrench', 'pliers', 'flashlight', 'snips', 'level', 'cutter', 'pipewrench', 'seamers', 'drill', 'torch'];
+      const BENCH = ['multimeter', 'gauges', 'scale', 'sniffer', 'analyser', 'thermal'];
+      function skyOf(date) { const H = date.getHours() + date.getMinutes() / 60; return H < 5 || H >= 21 ? 'night' : H < 8 ? 'dawn' : H < 17 ? 'day' : 'dusk'; }
+      function scene(look, owned, opts) {
+        opts = opts || {};
+        const now = opts.now || new Date(), sky = skyOf(now), winter = now.getMonth() === 11 || now.getMonth() < 2, dark = sky === 'night' || sky === 'dusk';
+        const has = id => !!owned[id], SH = SHOPS[look.shop] || SHOPS.shed, id = 'gms' + (++uid);
+        const fresh = k => (opts.fresh === k ? 'gm-fresh' : '');
+        const far = { day: '#8fa3ad', dawn: '#7d8698', dusk: '#3d3f50', night: '#1a2432' }[sky], near = { day: '#5f7568', dawn: '#525f66', dusk: '#2b2f3a', night: '#121a25' }[sky];
+        const ground = winter ? (dark ? '#8693a1' : '#cbd3da') : look.shop === 'shed' ? '#6a6a58' : '#4a5057';
+        const stars = sky === 'night' ? `<g fill="#fff" opacity=".6">${[[20, 12], [48, 30], [84, 9], [120, 24], [150, 8], [176, 34], [64, 50]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".8"/>`).join('')}</g>` : '';
+        const back = `<path d="M0 150c20-14 34-8 52-16s36 2 54-4 40-6 58 0 30-4 44 2v60H0z" fill="${far}"/><path d="M0 170l6-16 5 14 6-22 6 24 7-14 6 16 8-26 7 24 7-14 7 16 9-22 7 20 8-12 8 14 7-24 8 22 8-14 7 16 8-22 7 20 8-14 7 16 10-20 8 18v30H0z" fill="${near}"/>`;
+        const peg = `<rect x="228" y="84" width="124" height="47" fill="${SH.board}"/><g fill="#000" opacity=".2">${lines(5, r => lines(17, c => `<circle cx="${232 + c * 7.300}" cy="${88 + r * 9.800}" r=".7"/>`))}</g>`
+          + PEG.map((k, i) => has(k) && look.hold !== k ? at(k, 230 + (i % 6) * 20.300, i < 6 ? 85 : 108.500, 19.500, fresh(k)) : '').join('');
+        const bench = `<path d="M230 156v30M334 156v30M230 172h104" stroke="#3c4249" stroke-width="3"/><rect x="226" y="152" width="113" height="4.500" fill="#8f6f4c"/><path d="M226 152h113" stroke="#b08d64" stroke-width="1"/>`
+          + BENCH.map((k, i) => has(k) && look.hold !== k ? at(k, 227 + i * 18.200, 133.500, 18.500, fresh(k)) : '').join('');
+        const under = (has('chest') ? at('chest', 234, 157.500, 30, fresh('chest')) : '') + (has('vacpump') ? at('vacpump', 266, 160, 27, fresh('vacpump')) : '') + (has('recovery') ? at('recovery', 297, 157.500, 30, fresh('recovery')) : '');
+        const right = (has('licence') ? at('licence', 359, 82, 28, fresh('licence')) : '')
+          + (has('radio') || has('coffee') ? '<rect x="355" y="127" width="36" height="2.200" fill="#8f6f4c"/>' : '')
+          + (has('radio') ? at('radio', 355, 110.500, 18, fresh('radio')) : '') + (has('coffee') ? at('coffee', 374, 110.800, 17.500, fresh('coffee')) : '')
+          + (has('neon') ? `<g class="${fresh('neon')}"><rect x="358" y="132" width="30" height="11" fill="#15181d"/><rect x="359" y="133" width="28" height="9" fill="none" stroke="#e7c98a" stroke-width=".6"/><text x="373" y="140.300" font-size="7.500" font-weight="700" text-anchor="middle" fill="#ffe9c2" font-family="system-ui,sans-serif" letter-spacing=".5">OPEN</text></g>` : '')
+          + (has('welder') ? at('welder', 346, 141, 42, fresh('welder')) : '');
+        const ladder = has('ladder') ? `<g class="${fresh('ladder')}"><path d="M202 192 211 66M212 192l9-126" stroke="#aeb6bd" stroke-width="2.200" stroke-linecap="round"/><path d="${lines(11, i => `M${(203 + i * .8).toFixed(1)} ${184 - i * 11}h10`)}" stroke="#8d969e" stroke-width="1.600"/></g>` : '';
+        const front = (has('brake') ? at('brake', 350, 174, 46, fresh('brake')) : '') + (has('threader') ? at('threader', 306, 180, 38, fresh('threader')) : '')
+          + (has('nitrogen') ? at('nitrogen', 284, 178, 36, fresh('nitrogen')) : '') + (has('dog') ? at('dog', 240, 178, 42, fresh('dog')) : '');
+        const snow = winter ? `<g fill="#fff" class="gm-snow">${lines(14, i => `<circle cx="${(i * 53 + 17) % 400}" cy="${(i * 37) % 200}" r="${.8 + (i % 3) * .3}" style="animation-delay:-${(i * .7).toFixed(1)}s"/>`)}</g>` : '';
+        return `<svg viewBox="0 -14 400 246" class="gm-scene-svg sky-${sky}" role="img" aria-label="Your technician, vehicle and shop">
+          <defs><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".5" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
+          ${stars}${sky === 'night' ? '<circle cx="62" cy="26" r="8" fill="#d9dde0" opacity=".85"/>' : ''}
+          ${back}
+          <g>${SH.art()}${dark ? `<path d="${SH.out}" fill="#0b1018" opacity=".36"/>` : ''}${SH.sign(look.sign)}</g>
+          <rect x="222" y="78" width="170" height="108" fill="${SH.wall}"/><path d="M222 176h170v12H222z" fill="${SH.floor}"/><rect x="222" y="78" width="170" height="110" fill="url(#${id}w)"/>
+          <path d="M252 79h110v2.200H252z" fill="#fffdf4"/>
+          ${peg}${bench}${under}${right}
+          <rect x="0" y="187" width="400" height="46" fill="${ground}"/><rect x="0" y="187" width="400" height="46" fill="url(#${id}g)"/>
+          <path d="M222 188h170l26 45H190z" fill="#fff4d8" opacity="${dark ? .2 : .07}"/>
+          ${ladder}
+          <svg x="-6" y="110" width="186" height="96" viewBox="0 -12 220 114" class="${fresh('ride')}">${vehicle(look)}</svg>
+          ${front}
+          <svg x="152" y="82" width="68" height="148" viewBox="0 0 150 326" overflow="visible" class="${fresh('avatar')}">${avatar(look)}</svg>
+          ${snow}</svg>`;
+      }
+      const ridePreview = look => `<svg viewBox="4 -16 212 118" class="gm-art gm-art-wide" aria-hidden="true">${vehicle(look)}</svg>`;
+      const shopPreview = id => { const S = SHOPS[id]; return `<svg viewBox="188 -10 228 202" class="gm-art gm-art-wide" aria-hidden="true">${S.art()}${S.sign('HVAC')}<rect x="222" y="78" width="170" height="110" fill="${S.wall}"/><path d="M222 176h170v12H222z" fill="${S.floor}"/><path d="M252 79h110v2.200H252z" fill="#fffdf4"/><rect x="228" y="86" width="124" height="44" fill="${S.board}"/><path d="M230 156v30M334 156v30" stroke="#3c4249" stroke-width="3"/><rect x="226" y="152" width="113" height="4.500" fill="#8f6f4c"/></svg>`; };
+
+      window.GameArt = { SKIN, HAIRC, SHIRT, PAINT, icon, portrait, figure, vehicle, scene, ridePreview, shopPreview, PEG, BENCH, HAIR: Object.keys(HAIR) };
+    })();
+    </script>
+    <script type="text/x-after-store">
+    /* ═══ Beta game: a trade career, credits, a shop to build, daily goals and badges ═══
+       Reads the app's own saved data and never changes it. XP and credits
+       come from the jobs, invoices and logs already saved, so they come back with
+       a backup. Its own state (betaGame) only holds what can't be worked out:
+       badges earned, goals met, what was bought, the avatar and settings. */
     (function () {
       'use strict';
       const $ = id => document.getElementById(id);
@@ -22834,6 +23107,7 @@
       const ymd = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
       const parseYmd = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
       const hm = s => { const m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+      const ART = window.GameArt;
       const h = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const num = n => Math.round(n || 0).toLocaleString();
       const money = n => '$' + Math.round(n || 0).toLocaleString();
@@ -22846,11 +23120,22 @@
       const roman = n => { let s = ''; if (n >= 40) return String(n); ROMAN.forEach(([v, r]) => { while (n >= v) { s += r; n -= v; } }); return s; };
 
       // ── State ───────────────────────────────────────────────────────────
-      const DEFAULTS = { v: 1, on: true, sound: false, goal: 40, last: null, xpLast: 0, earned: {}, questXp: 0, sweeps: 0, best: 0, day: null, welcomed: false };
+      const LOOK = { skin: 1, hair: 'side', hairC: 1, beard: 'none', glasses: 'none', shirt: 0, hat: 'none', top: 'tee', hold: '',
+        ride: 'hatch', paint: 'white', shop: 'shed', sign: '', off: {} };
+      const DEFAULTS = { v: 2, on: true, sound: false, goal: 40, prior: 0, last: null, xpLast: 0, earned: {}, qDone: 0, sweeps: 0, best: 0, day: null,
+        owned: {}, spent: 0, look: null, welcomed: false, shopSeen: false };
       function loadState() {
-        const s = readJson(KEY, null);
-        const st = Object.assign({}, DEFAULTS, s && typeof s === 'object' ? s : {});
-        if (!st.earned || typeof st.earned !== 'object') st.earned = {};
+        const s = readJson(KEY, null), old = s && typeof s === 'object' ? s : null;
+        const st = Object.assign({}, DEFAULTS, old || {});
+        ['earned', 'owned'].forEach(k => { if (!st[k] || typeof st[k] !== 'object') st[k] = {}; });
+        st.look = Object.assign({}, LOOK, st.look && typeof st.look === 'object' ? st.look : {});
+        if (!st.look.off || typeof st.look.off !== 'object') st.look.off = {};
+        if (old && (old.v || 1) < 2) {
+          // Version 1 kept quest points at 50 each (100 for all three): count the quests instead
+          st.qDone = Math.max(0, Math.round(((old.questXp || 0) - 100 * (old.sweeps || 0)) / 50));
+          delete st.questXp;
+          st.v = 2; st.moved = true;
+        }
         return st;
       }
       let S = loadState();
@@ -22861,85 +23146,205 @@
         try { const raw = KV().getItem(KEY); if (raw && lastSaved !== null && raw !== lastSaved) { S = loadState(); lastSaved = raw; } } catch (e) {}
       }
 
-      // ── Levels and ranks ────────────────────────────────────────────────
-      // Level n needs 100·(n−1)² XP: quick at first, slower later.
-      const xpFor = lv => 100 * (lv - 1) * (lv - 1);
-      const levelOf = xp => Math.max(1, Math.floor(1 + Math.sqrt(Math.max(0, xp) / 100)));
-      const RANKS = ['Rookie', 'Apprentice', 'Journeyman', 'Service Tech', 'Senior Tech', 'Lead Tech', 'Master Tech', 'Field Legend', 'Hall of Fame'];
+      // ── Career: levels and ranks ────────────────────────────────────────
+      // An hour on the clock is 10 XP. An apprenticeship is 9,000 hours, so
+      // 90,000 XP makes Journeyman: five years of 1,800 hours. Levels come
+      // quickly in the first year, then every 180 hours' worth.
+      const HOUR_XP = 10, YEAR_XP = 1800 * HOUR_XP;
+      const RANKS = [
+        { lv: 1, name: '1st Year Apprentice' }, { lv: 20, name: '2nd Year Apprentice' }, { lv: 30, name: '3rd Year Apprentice' },
+        { lv: 40, name: '4th Year Apprentice' }, { lv: 50, name: '5th Year Apprentice' }, { lv: 60, name: 'Journeyman' },
+        { lv: 80, name: 'Lead Tech' }, { lv: 100, name: 'Master Tech' }, { lv: 120, name: 'Contractor' }, { lv: 140, name: 'Industry Veteran' }];
+      const JOURNEYMAN = 5;
+      const STEPS = [[60, 90000, 3000], [80, 150000, 5000], [100, 250000, 7500], [120, 400000, 10000], [140, 600000, 10000]];   // from level, XP there, XP per level
+      function xpFor(lv) {
+        if (lv <= 1) return 0;
+        if (lv <= 20) return Math.round(YEAR_XP * Math.pow((lv - 1) / 19, 1.95));
+        if (lv < 60) return YEAR_XP + (lv - 20) * YEAR_XP / 10;
+        let s = STEPS[0]; STEPS.forEach(x => { if (lv >= x[0]) s = x; });
+        return s[1] + (lv - s[0]) * s[2];
+      }
+      function levelOf(xp) { let lv = 1; while (lv < 9999 && xpFor(lv + 1) <= xp) lv++; return lv; }
       function rankOf(lv) {
-        const i = Math.min(RANKS.length - 1, Math.floor((lv - 1) / 3));
-        const tier = i === RANKS.length - 1 ? lv - 24 : (lv - 1) % 3 + 1;
-        return { i, name: RANKS[i], tier, title: RANKS[i] + ' ' + roman(tier) };
+        let i = 0; RANKS.forEach((r, n) => { if (lv >= r.lv) i = n; });
+        return { i, name: RANKS[i].name, title: RANKS[i].name };
       }
       function levelInfo(xp) {
         const lv = levelOf(xp), cur = xpFor(lv), next = xpFor(lv + 1), rank = rankOf(lv);
-        const nextRankLv = rank.i < RANKS.length - 1 ? (rank.i + 1) * 3 + 1 : null;
-        return { xp, lv, cur, next, rank, pct: Math.max(0, Math.min(100, (xp - cur) / (next - cur) * 100)), toNext: next - xp,
-          nextRank: nextRankLv ? { lv: nextRankLv, name: RANKS[rank.i + 1] } : null };
+        const nx = RANKS[rank.i + 1];
+        return { xp, lv, cur, next, rank, pct: Math.max(0, Math.min(100, (xp - cur) / (next - cur) * 100)), toNext: Math.ceil(next - xp),
+          nextRank: nx ? { lv: nx.lv, name: nx.name, xp: xpFor(nx.lv) } : null };
       }
       const emblem = (lv, cls) => `<span class="gm-emblem r${rankOf(lv).i}${cls ? ' ' + cls : ''}"><b>${lv}</b></span>`;
 
-      // ── XP: worked out from what is saved ───────────────────────────────
-      const XP_EACH = { jobs: 25, days: 20, desc: 5, sent: 40, payments: 30, quotes: 20, won: 60, signed: 15,
-        refrig: 30, redTags: 30, units: 20, reminders: 10, plenums: 40, pipes: 40 };
-      function baseXp(c) {
-        if (!c) return 0;
-        let x = Math.floor((c.min || 0) / 6) + Math.floor((c.invoiced || 0) / 25) + Math.floor((c.collected || 0) / 25);
-        Object.keys(XP_EACH).forEach(k => { x += (c[k] || 0) * XP_EACH[k]; });
-        return x;
+      // ── XP and credits: worked out from what is saved ─────────────────────
+      // XP is mostly hours, so a career takes real time. Everything else
+      // speeds it up a little and pays in credits.
+      const XP_EACH = { jobs: 3, days: 5, desc: 1, sent: 3, payments: 3, quotes: 2, won: 8, signed: 2,
+        refrig: 3, redTags: 3, units: 2, reminders: 1, plenums: 4, pipes: 4 };
+      const COIN_EACH = { jobs: 10, days: 10, desc: 5, sent: 15, payments: 20, quotes: 10, won: 40, signed: 10,
+        refrig: 10, redTags: 10, units: 5, reminders: 5, plenums: 15, pipes: 15 };
+      const sumEach = (c, T) => Object.keys(T).reduce((x, k) => x + (c[k] || 0) * T[k], 0);
+      const baseXp = c => (c ? Math.floor((c.min || 0) * HOUR_XP / 60) + sumEach(c, XP_EACH) : 0);
+      const baseCoins = c => (c ? Math.floor((c.min || 0) / 30) + Math.floor((c.invoiced || 0) / 50) + Math.floor((c.collected || 0) / 50) + sumEach(c, COIN_EACH) : 0);
+      const QUEST_XP = 5, SWEEP_XP = 10, QUEST_COINS = 25, SWEEP_COINS = 50;
+      const TIER = { 1: { name: 'Bronze', xp: 20, coins: 100 }, 2: { name: 'Silver', xp: 60, coins: 250 }, 3: { name: 'Gold', xp: 150, coins: 600 }, 4: { name: 'Platinum', xp: 400, coins: 1500 } };
+      const badgeSum = k => BADGES.reduce((s, b) => s + (S.earned[b.id] ? TIER[b.tier][k] : 0), 0);
+      const priorXp = () => Math.max(0, S.prior || 0) * HOUR_XP;
+      const appXp = c => baseXp(c) + badgeSum('xp') + (S.qDone || 0) * QUEST_XP + (S.sweeps || 0) * SWEEP_XP;
+      const totalXp = c => appXp(c) + priorXp();
+      // Credits for reaching a level; a new rank pays extra
+      function levelUpCoins(lv) {
+        const i = RANKS.findIndex(r => r.lv === lv);
+        return 50 + 5 * Math.min(lv, 60) + (i > 0 ? 500 * i : 0);
       }
-      const TIER = { 1: { name: 'Bronze', xp: 50 }, 2: { name: 'Silver', xp: 150 }, 3: { name: 'Gold', xp: 400 }, 4: { name: 'Platinum', xp: 1000 } };
-      const badgeXp = () => BADGES.reduce((s, b) => s + (S.earned[b.id] ? TIER[b.tier].xp : 0), 0);
-      const totalXp = c => baseXp(c) + badgeXp() + (S.questXp || 0);
+      function levelCoins(lv) { let s = 0; for (let n = 2; n <= lv; n++) s += levelUpCoins(n); return s; }
+      const coinsEarned = c => baseCoins(c) + badgeSum('coins') + (S.qDone || 0) * QUEST_COINS + (S.sweeps || 0) * SWEEP_COINS + levelCoins(levelOf(appXp(c)));
+      const balance = () => Math.max(0, coinsEarned(S.last) - (S.spent || 0));
+      const cr = n => `<span class="gm-c">${num(n)}<small>CR</small></span>`;
+
+      // ── Things to buy ───────────────────────────────────────────────────
+      // kind: tool (goes on display; hold: can be held), one (wear or drive one at a time, in slot), extra (on or off)
+      const STORE = [
+        { id: 'tools', name: 'Hand tools', icon: 'fa-screwdriver-wrench', kind: 'tool', hold: true, items: [
+          { id: 'screwdriver', name: '11-in-1 screwdriver', price: 40 }, { id: 'tape', name: 'Tape measure', price: 60 },
+          { id: 'wrench', name: 'Adjustable wrench', price: 90 }, { id: 'pliers', name: 'Slip-joint pliers', price: 110 },
+          { id: 'flashlight', name: 'Flashlight', price: 130 }, { id: 'snips', name: 'Tin snips', price: 160 },
+          { id: 'level', name: 'Torpedo level', price: 190 }, { id: 'cutter', name: 'Tubing cutter', price: 230 },
+          { id: 'seamers', name: 'Hand seamers', price: 260 }, { id: 'pipewrench', name: 'Pipe wrench', price: 300 },
+          { id: 'drill', name: 'Cordless drill', price: 550 }, { id: 'torch', name: 'Torch', price: 700 }] },
+        { id: 'test', name: 'Test gear', icon: 'fa-gauge-high', kind: 'tool', items: [
+          { id: 'multimeter', name: 'Multimeter', price: 400, hold: true }, { id: 'gauges', name: 'Manifold gauges', price: 600, lv: 5 },
+          { id: 'scale', name: 'Refrigerant scale', price: 900, lv: 8 }, { id: 'sniffer', name: 'Leak detector', price: 1400, lv: 12, hold: true },
+          { id: 'analyser', name: 'Combustion analyser', price: 2400, lv: 16, hold: true }, { id: 'thermal', name: 'Thermal camera', price: 3800, lv: 22, hold: true }] },
+        { id: 'equip', name: 'Equipment', icon: 'fa-dolly', kind: 'tool', items: [
+          { id: 'ladder', name: 'Ladder', price: 450 }, { id: 'nitrogen', name: 'Nitrogen tank', price: 900, lv: 6 },
+          { id: 'vacpump', name: 'Vacuum pump', price: 1500, lv: 9 }, { id: 'chest', name: 'Rolling tool chest', price: 2200, lv: 12 },
+          { id: 'recovery', name: 'Recovery machine', price: 3200, lv: 18 }, { id: 'threader', name: 'Pipe threader', price: 5500, lv: 26 },
+          { id: 'brake', name: 'Sheet metal brake', price: 9000, lv: 34 }] },
+        { id: 'van', name: 'Van', icon: 'fa-truck', groups: [
+          { name: 'Vehicle', kind: 'one', slot: 'ride', wide: true, items: [
+            { id: 'hatch', name: 'Old sedan', price: 0 }, { id: 'pickup', name: 'Used pickup', price: 2000, lv: 4 },
+            { id: 'van', name: 'Cargo van', price: 7500, lv: 15 }, { id: 'high', name: 'High-roof van', price: 18000, lv: 35 },
+            { id: 'box', name: 'Box truck', price: 38000, lv: 60 }] },
+          { name: 'Paint', kind: 'one', slot: 'paint', items: [
+            { id: 'white', name: 'White', price: 0 }, { id: 'silver', name: 'Silver', price: 250 }, { id: 'navy', name: 'Navy', price: 350 },
+            { id: 'burgundy', name: 'Burgundy', price: 350 }, { id: 'forest', name: 'Forest', price: 350 }, { id: 'graphite', name: 'Graphite', price: 600 },
+            { id: 'bronze', name: 'Satin bronze', price: 15000, lv: 70 }] },
+          { name: 'Add-ons', kind: 'extra', items: [
+            { id: 'letters', name: 'Shop lettering', price: 500 }, { id: 'rack', name: 'Ladder rack', price: 800 },
+            { id: 'lightbar', name: 'Amber light bar', price: 900 }, { id: 'stripe', name: 'Two-tone wrap', price: 1600 }] }] },
+        { id: 'shop', name: 'Shop', icon: 'fa-shop', groups: [
+          { name: 'Building', kind: 'one', slot: 'shop', wide: true, items: [
+            { id: 'shed', name: 'Backyard shed', price: 0 }, { id: 'garage', name: 'Home garage', price: 3500, lv: 8 },
+            { id: 'bay', name: 'Rented bay', price: 14000, lv: 25 }, { id: 'own', name: 'Your own shop', price: 35000, lv: 45 },
+            { id: 'hq', name: 'Headquarters', price: 80000, lv: 80 }] },
+          { name: 'Extras', kind: 'extra', items: [
+            { id: 'radio', name: 'Shop radio', price: 300 }, { id: 'coffee', name: 'Coffee maker', price: 500 },
+            { id: 'neon', name: 'Open sign', price: 900, lv: 5 }, { id: 'dog', name: 'Shop dog', price: 4000, lv: 10 },
+            { id: 'welder', name: 'Welding station', price: 12000, lv: 40 }, { id: 'licence', name: 'Framed licence', price: 5000, lv: 60 }] }] },
+        { id: 'wear', name: 'Clothes', icon: 'fa-shirt', groups: [
+          { name: 'Hats', kind: 'one', slot: 'hat', items: [
+            { id: 'none', name: 'No hat', price: 0 }, { id: 'cap', name: 'Work cap', price: 120 }, { id: 'toque', name: 'Toque', price: 160 },
+            { id: 'hardhat', name: 'Hard hat', price: 220 }, { id: 'headlamp', name: 'Headlamp', price: 320 },
+            { id: 'welding', name: 'Welding hood', price: 1500, lv: 10 }, { id: 'master', name: 'Master Tech cap', price: 20000, lv: 100 }] },
+          { name: 'Work wear', kind: 'one', slot: 'top', items: [
+            { id: 'tee', name: 'T-shirt', price: 0 }, { id: 'work', name: 'Work shirt', price: 200 }, { id: 'vest', name: 'Hi-vis vest', price: 280 },
+            { id: 'hoodie', name: 'Hoodie', price: 320 }, { id: 'coveralls', name: 'Coveralls', price: 650 }, { id: 'jacket', name: 'Canvas jacket', price: 1100 },
+            { id: 'shell', name: 'Journeyman jacket', price: 12000, lv: 60 }] },
+          { name: 'On the belt', kind: 'extra', items: [{ id: 'belt', name: 'Tool belt', price: 380 }] }] }
+      ];
+      // Saved under "slot:id" for things worn or driven, so names can't clash
+      const ITEM = {};
+      STORE.forEach(cat => (cat.groups || [cat]).forEach(gr => gr.items.forEach(it => {
+        it.kind = gr.kind; it.slot = gr.slot || null; it.wide = !!gr.wide; it.cat = cat.id; it.hold = it.hold || !!gr.hold;
+        it.key = it.slot ? it.slot + ':' + it.id : it.id;
+        ITEM[it.key] = it;
+      })));
+      const FOR_SALE = Object.values(ITEM).filter(it => it.price > 0);
+      const owns = it => it.price === 0 || !!S.owned[it.key];
+      const catOwned = id => FOR_SALE.filter(it => it.cat === id && S.owned[it.key]).length;
+      // What the pictures need: the look, limited to what is owned
+      function lookNow(over) {
+        const L = Object.assign({}, S.look);
+        ['ride', 'paint', 'shop', 'hat', 'top'].forEach(slot => { const it = ITEM[slot + ':' + L[slot]]; if (!it || !owns(it)) L[slot] = LOOK[slot]; });
+        if (L.hold && !S.owned[L.hold]) L.hold = '';
+        ['letters', 'rack', 'lightbar', 'stripe', 'belt'].forEach(k => { L[k] = !!S.owned[k] && !S.look.off[k]; });
+        return Object.assign(L, over || {});
+      }
+      const shownItems = () => { const o = {}; Object.keys(S.owned).forEach(k => { if (!S.look.off[k]) o[k] = 1; }); return o; };
 
       // ── Badges ──────────────────────────────────────────────────────────
       // k/n: earned when stat k reaches n. unit: how progress reads.
       const BADGES = [
-        { g: 'Work', id: 'job1', name: 'Clocked In', icon: 'fa-play', tier: 1, desc: 'Log your first job', k: 'jobs', n: 1 },
-        { g: 'Work', id: 'job10', name: 'Warmed Up', icon: 'fa-fire-flame-curved', tier: 1, desc: 'Log 10 jobs', k: 'jobs', n: 10 },
-        { g: 'Work', id: 'job100', name: 'Century', icon: 'fa-medal', tier: 2, desc: 'Log 100 jobs', k: 'jobs', n: 100 },
-        { g: 'Work', id: 'job500', name: 'Workhorse', icon: 'fa-helmet-safety', tier: 3, desc: 'Log 500 jobs', k: 'jobs', n: 500 },
-        { g: 'Work', id: 'job1000', name: 'Van Legend', icon: 'fa-truck-fast', tier: 4, desc: 'Log 1,000 jobs', k: 'jobs', n: 1000 },
+        { g: 'Work', id: 'job1', name: 'First Job', icon: 'fa-play', tier: 1, desc: 'Log your first job', k: 'jobs', n: 1 },
+        { g: 'Work', id: 'job10', name: 'Ten Jobs', icon: 'fa-briefcase', tier: 1, desc: 'Log 10 jobs', k: 'jobs', n: 10 },
+        { g: 'Work', id: 'job100', name: 'Hundred Jobs', icon: 'fa-medal', tier: 2, desc: 'Log 100 jobs', k: 'jobs', n: 100 },
+        { g: 'Work', id: 'job500', name: 'Five Hundred Jobs', icon: 'fa-helmet-safety', tier: 3, desc: 'Log 500 jobs', k: 'jobs', n: 500 },
+        { g: 'Work', id: 'job1000', name: 'Thousand Jobs', icon: 'fa-truck', tier: 4, desc: 'Log 1,000 jobs', k: 'jobs', n: 1000 },
+        { g: 'Work', id: 'job5000', name: 'Five Thousand Jobs', icon: 'fa-layer-group', tier: 4, desc: 'Log 5,000 jobs', k: 'jobs', n: 5000 },
         { g: 'Work', id: 'hr100', name: 'Hundred Hours', icon: 'fa-clock', tier: 1, desc: 'Put 100 hours on the clock', k: 'min', n: 6000, unit: 'h' },
-        { g: 'Work', id: 'hr500', name: 'Overtime Hero', icon: 'fa-hourglass-half', tier: 2, desc: 'Put 500 hours on the clock', k: 'min', n: 30000, unit: 'h' },
+        { g: 'Work', id: 'hr500', name: 'Five Hundred Hours', icon: 'fa-hourglass-half', tier: 2, desc: 'Put 500 hours on the clock', k: 'min', n: 30000, unit: 'h' },
         { g: 'Work', id: 'hr2000', name: 'Year on the Tools', icon: 'fa-toolbox', tier: 3, desc: 'Put 2,000 hours on the clock', k: 'min', n: 120000, unit: 'h' },
+        { g: 'Work', id: 'hr4500', name: 'Halfway There', icon: 'fa-road', tier: 3, desc: 'Put 4,500 hours on the clock', k: 'min', n: 270000, unit: 'h' },
+        { g: 'Work', id: 'hr9000', name: 'Nine Thousand Hours', icon: 'fa-certificate', tier: 4, desc: 'Put 9,000 hours on the clock', k: 'min', n: 540000, unit: 'h' },
+        { g: 'Work', id: 'hr20000', name: 'Twenty Thousand', icon: 'fa-business-time', tier: 4, desc: 'Put 20,000 hours on the clock', k: 'min', n: 1200000, unit: 'h' },
         { g: 'Work', id: 'day30', name: 'Regular', icon: 'fa-calendar-check', tier: 2, desc: 'Work 30 days', k: 'days', n: 30 },
         { g: 'Work', id: 'day250', name: 'Full Season', icon: 'fa-calendar-days', tier: 3, desc: 'Work 250 days', k: 'days', n: 250 },
-        { g: 'Work', id: 'hat3', name: 'Hat Trick', icon: 'fa-bolt', tier: 1, desc: 'Log 3 jobs in one day', k: 'maxDayJobs', n: 3 },
-        { g: 'Work', id: 'five5', name: 'Five-Alarm Day', icon: 'fa-fire', tier: 2, desc: 'Log 5 jobs in one day', k: 'maxDayJobs', n: 5 },
+        { g: 'Work', id: 'day1000', name: 'Thousand Days', icon: 'fa-star', tier: 4, desc: 'Work 1,000 days', k: 'days', n: 1000 },
+        { g: 'Work', id: 'hat3', name: 'Three-Job Day', icon: 'fa-bolt', tier: 1, desc: 'Log 3 jobs in one day', k: 'maxDayJobs', n: 3 },
+        { g: 'Work', id: 'five5', name: 'Five-Job Day', icon: 'fa-gauge-high', tier: 2, desc: 'Log 5 jobs in one day', k: 'maxDayJobs', n: 5 },
         { g: 'Work', id: 'long10', name: 'Long Haul', icon: 'fa-mountain', tier: 2, desc: 'Work 10 hours in one day', k: 'maxDayMin', n: 600, unit: 'h' },
         { g: 'Work', id: 'early', name: 'Early Bird', icon: 'fa-sun', tier: 1, desc: 'Start a job before 7 AM', k: 'early', n: 1 },
         { g: 'Work', id: 'late', name: 'Night Shift', icon: 'fa-moon', tier: 1, desc: 'Work past 9 PM', k: 'late', n: 1 },
-        { g: 'Work', id: 'weekend', name: 'Weekend Warrior', icon: 'fa-mug-hot', tier: 1, desc: 'Work on a Saturday or Sunday', k: 'weekend', n: 1 },
-        { g: 'Streaks', id: 'str5', name: 'On a Roll', icon: 'fa-fire', tier: 1, desc: 'Work 5 weekdays in a row', k: 'best', n: 5 },
-        { g: 'Streaks', id: 'str10', name: 'Two-Week Fire', icon: 'fa-fire-flame-curved', tier: 2, desc: 'Work 10 weekdays in a row', k: 'best', n: 10 },
-        { g: 'Streaks', id: 'str20', name: 'Month on Fire', icon: 'fa-fire-flame-simple', tier: 3, desc: 'Work 20 weekdays in a row', k: 'best', n: 20 },
-        { g: 'Streaks', id: 'str60', name: 'Unstoppable', icon: 'fa-infinity', tier: 4, desc: 'Work 60 weekdays in a row', k: 'best', n: 60 },
-        { g: 'Paperwork and money', id: 'desc25', name: 'Storyteller', icon: 'fa-feather-pointed', tier: 1, desc: 'Write a full description (40+ letters) on 25 jobs', k: 'desc', n: 25 },
-        { g: 'Paperwork and money', id: 'sign1', name: 'Signed, Sealed', icon: 'fa-signature', tier: 1, desc: 'Get a customer signature on an invoice', k: 'signed', n: 1 },
-        { g: 'Paperwork and money', id: 'inv1', name: 'Paper Trail', icon: 'fa-file-invoice-dollar', tier: 1, desc: 'Send your first invoice', k: 'sent', n: 1 },
-        { g: 'Paperwork and money', id: 'inv50', name: 'Billing Machine', icon: 'fa-receipt', tier: 2, desc: 'Send 50 invoices', k: 'sent', n: 50 },
+        { g: 'Work', id: 'weekend', name: 'On Call', icon: 'fa-phone', tier: 1, desc: 'Work on a Saturday or Sunday', k: 'weekend', n: 1 },
+        { g: 'Streaks', id: 'str5', name: 'Full Week', icon: 'fa-calendar-week', tier: 1, desc: 'Work 5 weekdays in a row', k: 'best', n: 5 },
+        { g: 'Streaks', id: 'str10', name: 'Two Weeks Straight', icon: 'fa-calendar-check', tier: 2, desc: 'Work 10 weekdays in a row', k: 'best', n: 10 },
+        { g: 'Streaks', id: 'str20', name: 'Full Month', icon: 'fa-calendar', tier: 3, desc: 'Work 20 weekdays in a row', k: 'best', n: 20 },
+        { g: 'Streaks', id: 'str60', name: 'Full Quarter', icon: 'fa-chart-line', tier: 4, desc: 'Work 60 weekdays in a row', k: 'best', n: 60 },
+        { g: 'Paperwork and money', id: 'desc25', name: 'Well Documented', icon: 'fa-feather-pointed', tier: 1, desc: 'Write a full description (40+ letters) on 25 jobs', k: 'desc', n: 25 },
+        { g: 'Paperwork and money', id: 'sign1', name: 'Signed Off', icon: 'fa-signature', tier: 1, desc: 'Get a customer signature on an invoice', k: 'signed', n: 1 },
+        { g: 'Paperwork and money', id: 'inv1', name: 'First Invoice', icon: 'fa-file-invoice-dollar', tier: 1, desc: 'Send your first invoice', k: 'sent', n: 1 },
+        { g: 'Paperwork and money', id: 'inv50', name: 'Fifty Invoices', icon: 'fa-receipt', tier: 2, desc: 'Send 50 invoices', k: 'sent', n: 50 },
         { g: 'Paperwork and money', id: 'amt10k', name: 'Five Figures', icon: 'fa-sack-dollar', tier: 2, desc: 'Invoice $10,000 in total', k: 'invoiced', n: 10000, unit: '$' },
-        { g: 'Paperwork and money', id: 'amt100k', name: 'Six Figures', icon: 'fa-gem', tier: 4, desc: 'Invoice $100,000 in total', k: 'invoiced', n: 100000, unit: '$' },
-        { g: 'Paperwork and money', id: 'paid1', name: 'Cha-Ching', icon: 'fa-coins', tier: 1, desc: 'Record your first payment', k: 'payments', n: 1 },
-        { g: 'Paperwork and money', id: 'col25k', name: 'Money Magnet', icon: 'fa-hand-holding-dollar', tier: 3, desc: 'Collect $25,000 in payments', k: 'collected', n: 25000, unit: '$' },
-        { g: 'Paperwork and money', id: 'square', name: 'All Square', icon: 'fa-scale-balanced', tier: 2, desc: 'Send 5 or more invoices and have nothing owing',
+        { g: 'Paperwork and money', id: 'amt100k', name: 'Six Figures', icon: 'fa-chart-column', tier: 4, desc: 'Invoice $100,000 in total', k: 'invoiced', n: 100000, unit: '$' },
+        { g: 'Paperwork and money', id: 'amt1m', name: 'Seven Figures', icon: 'fa-building-columns', tier: 4, desc: 'Invoice $1,000,000 in total', k: 'invoiced', n: 1000000, unit: '$' },
+        { g: 'Paperwork and money', id: 'paid1', name: 'First Payment', icon: 'fa-coins', tier: 1, desc: 'Record your first payment', k: 'payments', n: 1 },
+        { g: 'Paperwork and money', id: 'col25k', name: 'Cash Flow', icon: 'fa-hand-holding-dollar', tier: 3, desc: 'Collect $25,000 in payments', k: 'collected', n: 25000, unit: '$' },
+        { g: 'Paperwork and money', id: 'square', name: 'Paid in Full', icon: 'fa-scale-balanced', tier: 2, desc: 'Send 5 or more invoices and have nothing owing',
           test: c => c.sent >= 5 && c.owingN === 0, prog: c => [Math.min(c.sent, 5), 5] },
-        { g: 'Paperwork and money', id: 'won1', name: 'Closer', icon: 'fa-handshake', tier: 1, desc: 'Have a customer say yes to a quote', k: 'won', n: 1 },
-        { g: 'Paperwork and money', id: 'won10', name: 'Deal Maker', icon: 'fa-crown', tier: 3, desc: 'Win 10 quotes', k: 'won', n: 10 },
+        { g: 'Paperwork and money', id: 'won1', name: 'First Quote Won', icon: 'fa-handshake', tier: 1, desc: 'Have a customer say yes to a quote', k: 'won', n: 1 },
+        { g: 'Paperwork and money', id: 'won10', name: 'Ten Quotes Won', icon: 'fa-file-contract', tier: 3, desc: 'Win 10 quotes', k: 'won', n: 10 },
         { g: 'Tools', id: 'rl1', name: 'By the Book', icon: 'fa-snowflake', tier: 1, desc: 'Save a refrigerant record', k: 'refrig', n: 1 },
-        { g: 'Tools', id: 'rl25', name: 'Gas Guardian', icon: 'fa-shield-halved', tier: 3, desc: 'Save 25 refrigerant records', k: 'refrig', n: 25 },
+        { g: 'Tools', id: 'rl25', name: 'Compliance Record', icon: 'fa-shield-halved', tier: 3, desc: 'Save 25 refrigerant records', k: 'refrig', n: 25 },
         { g: 'Tools', id: 'tag1', name: 'Safety First', icon: 'fa-triangle-exclamation', tier: 1, desc: 'Write a red tag', k: 'redTags', n: 1 },
         { g: 'Tools', id: 'unit1', name: 'Nameplate Reader', icon: 'fa-screwdriver-wrench', tier: 1, desc: 'Save a unit in Equipment', k: 'units', n: 1 },
-        { g: 'Tools', id: 'unit25', name: 'Walking Encyclopedia', icon: 'fa-book', tier: 2, desc: 'Save 25 units in Equipment', k: 'units', n: 25 },
+        { g: 'Tools', id: 'unit25', name: 'Equipment Library', icon: 'fa-book', tier: 2, desc: 'Save 25 units in Equipment', k: 'units', n: 25 },
         { g: 'Tools', id: 'rem1', name: 'Call Ahead', icon: 'fa-bell', tier: 1, desc: 'Set a service reminder on a unit', k: 'reminders', n: 1 },
-        { g: 'Tools', id: 'plen1', name: 'Tin Knocker', icon: 'fa-cube', tier: 1, desc: 'Save a plenum layout', k: 'plenums', n: 1 },
-        { g: 'Tools', id: 'pipe1', name: 'Pipe Dreams', icon: 'fa-route', tier: 1, desc: 'Save a pipe layout', k: 'pipes', n: 1 },
-        { g: 'Tools', id: 'backup', name: 'Safe and Sound', icon: 'fa-cloud-arrow-up', tier: 1, desc: 'Back up your data', k: 'backedUp', n: 1 },
-        { g: 'Quests', id: 'sweep1', name: 'Clean Sweep', icon: 'fa-broom', tier: 1, desc: 'Finish all three daily quests', k: 'sweeps', n: 1 },
-        { g: 'Quests', id: 'sweep10', name: 'Quest Master', icon: 'fa-hat-wizard', tier: 2, desc: 'Get 10 clean sweeps', k: 'sweeps', n: 10 },
-        { g: 'Quests', id: 'sweep50', name: 'Quest Legend', icon: 'fa-dragon', tier: 4, desc: 'Get 50 clean sweeps', k: 'sweeps', n: 50 }
+        { g: 'Tools', id: 'plen1', name: 'Sheet Metal', icon: 'fa-cube', tier: 1, desc: 'Save a plenum layout', k: 'plenums', n: 1 },
+        { g: 'Tools', id: 'pipe1', name: 'Pipe Fitter', icon: 'fa-route', tier: 1, desc: 'Save a pipe layout', k: 'pipes', n: 1 },
+        { g: 'Tools', id: 'backup', name: 'Backed Up', icon: 'fa-cloud-arrow-up', tier: 1, desc: 'Back up your data', k: 'backedUp', n: 1 },
+        { g: 'Daily goals', id: 'sweep1', name: 'Three for Three', icon: 'fa-list-check', tier: 1, desc: 'Meet all three daily goals', k: 'sweeps', n: 1 },
+        { g: 'Daily goals', id: 'sweep10', name: 'Consistent', icon: 'fa-clipboard-check', tier: 2, desc: 'Meet all three goals on 10 days', k: 'sweeps', n: 10 },
+        { g: 'Daily goals', id: 'sweep50', name: 'Disciplined', icon: 'fa-award', tier: 4, desc: 'Meet all three goals on 50 days', k: 'sweeps', n: 50 },
+        { g: 'Your shop', id: 'buy1', name: 'First Purchase', icon: 'fa-bag-shopping', tier: 1, desc: 'Buy something from the shop', k: 'items', n: 1 },
+        { g: 'Your shop', id: 'ride1', name: 'New Wheels', icon: 'fa-truck-pickup', tier: 1, desc: 'Buy a truck or a van', k: 'rides', n: 1 },
+        { g: 'Your shop', id: 'peg12', name: 'Full Pegboard', icon: 'fa-screwdriver', tier: 2, desc: 'Own every hand tool', k: 'nTools', n: 12 },
+        { g: 'Your shop', id: 'item25', name: 'Collector', icon: 'fa-boxes-stacked', tier: 2, desc: 'Own 25 things', k: 'items', n: 25 },
+        { g: 'Your shop', id: 'test6', name: 'Diagnostician', icon: 'fa-gauge-high', tier: 3, desc: 'Own all the test gear', k: 'nTest', n: 6 },
+        { g: 'Your shop', id: 'equip7', name: 'Fully Loaded', icon: 'fa-dolly', tier: 3, desc: 'Own all the equipment', k: 'nEquip', n: 7 },
+        { g: 'Your shop', id: 'shop1', name: 'Keys to the Shop', icon: 'fa-key', tier: 3, desc: 'Buy your own shop', k: 'ownShop', n: 1 },
+        { g: 'Your shop', id: 'itemall', name: 'Fully Equipped', icon: 'fa-warehouse', tier: 4, desc: 'Own everything in the shop', k: 'items', n: FOR_SALE.length }
       ];
+      // The parts of the stats that come from the game itself
+      function addOwn(c) {
+        c.best = S.best || 0; c.sweeps = S.sweeps || 0;
+        c.items = FOR_SALE.filter(it => S.owned[it.key]).length;
+        c.nTools = catOwned('tools'); c.nTest = catOwned('test'); c.nEquip = catOwned('equip');
+        c.rides = FOR_SALE.filter(it => it.slot === 'ride' && S.owned[it.key]).length;
+        c.ownShop = S.owned['shop:own'] || S.owned['shop:hq'] ? 1 : 0;
+        return c;
+      }
       const qualifies = (b, c) => b.test ? !!b.test(c) : (c[b.k] || 0) >= b.n;
       function badgeProgress(b, c) {
         if (b.prog) return b.prog(c);
@@ -22947,7 +23352,7 @@
       }
       const fmtUnit = (v, unit) => unit === 'h' ? num(Math.floor(v / 60)) + ' h' : unit === '$' ? money(v) : num(v);
 
-      // ── Daily quests: three a day, one of each kind ─────────────────────
+      // ── Daily goals: three a day, one of each kind ──────────────────────
       const QUESTS = {
         work: [
           { id: 'w3jobs', title: 'Log 3 jobs', icon: 'fa-list-check', goal: 3, val: q => q.t.jobs },
@@ -22972,7 +23377,6 @@
       };
       const QUEST_BY_ID = {};
       Object.values(QUESTS).forEach(list => list.forEach(Q => { QUEST_BY_ID[Q.id] = Q; }));
-      const QUEST_XP = 50, SWEEP_XP = 100;
       function seeded(str) {
         let x = 2166136261;
         for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619); }
@@ -23107,11 +23511,11 @@
         return actx;
       }
       const SFX = {
-        xp: [[880, .07, 'triangle', .07], [1320, .12, 'triangle', .07]],
-        quest: [[660, .08, 'triangle', .09], [990, .18, 'triangle', .09]],
-        coin: [[988, .06, 'square', .045], [1319, .32, 'square', .045]],
-        badge: [[784, .09, 'triangle', .1], [988, .09, 'triangle', .1], [1175, .3, 'triangle', .1]],
-        level: [[523, .11, 'sawtooth', .05], [659, .11, 'sawtooth', .05], [784, .11, 'sawtooth', .05], [1047, .42, 'triangle', .1]]
+        xp: [[660, .1, 'sine', .07]],
+        quest: [[587, .09, 'sine', .08], [880, .2, 'sine', .08]],
+        coin: [[784, .08, 'sine', .07], [1047, .24, 'sine', .07]],
+        badge: [[523, .1, 'sine', .09], [784, .3, 'sine', .09]],
+        level: [[392, .14, 'sine', .09], [523, .14, 'sine', .09], [659, .4, 'sine', .09]]
       };
       function sfx(name, force) {
         if (!force && (!S.sound || !S.on)) return;
@@ -23132,64 +23536,13 @@
       }
       const buzz = p => { try { if (S.on && navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
 
-      // ── Confetti and coins ──────────────────────────────────────────────
-      let fxRaf = 0, parts = [];
-      function burst(kind) {
-        if (reduceMotion || !S.on) return;
-        const cv = $('gmFx'); if (!cv || !cv.getContext) return;
-        const dpr = Math.min(2, window.devicePixelRatio || 1), W = window.innerWidth, H = window.innerHeight;
-        if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
-        const acc = getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#2169e0';
-        const colors = kind === 'flame' ? ['#ff8a3d', '#ffb347', '#ff5b22', '#ffd166']
-          : [acc, '#ffd166', '#ff6b7d', '#3fd0a8', '#5aa2ff', '#b07cff', '#ffffff'];
-        const n = kind === 'big' ? 170 : kind === 'coins' ? 46 : 80;
-        for (let i = 0; i < n; i++) {
-          const fromTop = kind === 'coins';
-          parts.push({
-            x: fromTop ? Math.random() * W : W / 2 + (Math.random() - .5) * W * .25,
-            y: fromTop ? -20 - Math.random() * H * .4 : H * .32,
-            vx: fromTop ? (Math.random() - .5) * 1.2 : (Math.random() - .5) * (kind === 'big' ? 15 : 10),
-            vy: fromTop ? 2 + Math.random() * 3 : -4 - Math.random() * (kind === 'big' ? 11 : 8),
-            r: Math.random() * Math.PI, vr: (Math.random() - .5) * .3,
-            s: fromTop ? 9 + Math.random() * 5 : 4 + Math.random() * 5,
-            c: colors[i % colors.length], coin: fromTop, life: 0, max: 150 + Math.random() * 60
-          });
-        }
-        cv.classList.add('on');
-        if (!fxRaf) fxRaf = requestAnimationFrame(step);
-      }
-      function step() {
-        const cv = $('gmFx'), ctx = cv.getContext('2d'), dpr = cv.width / window.innerWidth;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, cv.width, cv.height);
-        parts = parts.filter(p => p.life < p.max && p.y < window.innerHeight + 40);
-        parts.forEach(p => {
-          p.life++; p.vy += p.coin ? .06 : .22; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
-          const fade = Math.min(1, (p.max - p.life) / 30);
-          ctx.globalAlpha = fade;
-          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
-          if (p.coin) {
-            ctx.scale(Math.abs(Math.cos(p.life / 9)) * .8 + .2, 1);
-            ctx.fillStyle = '#f6c445'; ctx.beginPath(); ctx.arc(0, 0, p.s, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#b9841a'; ctx.font = `bold ${p.s * 1.2}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillText('$', 0, 1);
-          } else {
-            ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
-          }
-          ctx.restore();
-        });
-        ctx.globalAlpha = 1;
-        if (parts.length) fxRaf = requestAnimationFrame(step);
-        else { fxRaf = 0; ctx.clearRect(0, 0, cv.width, cv.height); cv.classList.remove('on'); }
-      }
-
-      // ── Little "+XP" pills and the big banners ──────────────────────────
-      function pill(xp, text, icon) {
+      // ── Small "+XP" notes and the larger banners ──────────────────────────
+      function pill(xp, text, icon, coins) {
         if (!S.on) return;
         const box = $('gmToasts'); if (!box) return;
         const el = document.createElement('div');
         el.className = 'gm-toast';
-        el.innerHTML = `<i class="fas ${icon || 'fa-star'}"></i>${xp ? `<b>+${num(xp)} XP</b>` : ''}<span>${h(text)}</span>`;
+        el.innerHTML = `<i class="fas ${icon || 'fa-check'}"></i>${xp ? `<b>+${num(xp)} XP</b>` : ''}${coins ? `<b class="gm-c">+${num(coins)} CR</b>` : ''}<span>${h(text)}</span>`;
         box.appendChild(el);
         while (box.children.length > 3) box.firstChild.remove();
         setTimeout(() => el.classList.add('out'), 2300);
@@ -23210,7 +23563,6 @@
         void box.offsetWidth;
         box.classList.add('show');
         document.documentElement.style.setProperty('--gm-bn-h', ((box.firstElementChild || box).offsetHeight + 8) + 'px');
-        if (it.fx) burst(it.fx);
         if (it.sound) sfx(it.sound);
         if (it.buzz) buzz(it.buzz);
         clearTimeout(bannerTimer);
@@ -23223,7 +23575,7 @@
       let lastQ = null, lastStreak = 0;
       function ensureDay(q, xp) {
         if (S.day && S.day.date === q.today && Array.isArray(S.day.quests)) return;
-        S.day = { date: q.today, quests: pickQuests(q.today, q), done: {}, swept: false, ev: {}, xp0: xp, streakSeen: 0 };
+        S.day = { date: q.today, quests: pickQuests(q.today, q), done: {}, swept: false, ev: {}, xp0: xp, app0: Math.max(0, xp - priorXp()), coin0: coinsEarned(S.last || q.c), streakSeen: 0 };
       }
       function reasonFor(d) {
         if (d('payments') > 0) return ['Payment recorded', 'fa-coins'];
@@ -23239,7 +23591,7 @@
         if (d('plenums') > 0 || d('pipes') > 0) return ['Layout saved', 'fa-cube'];
         if (d('desc') > 0) return ['Good description', 'fa-feather-pointed'];
         if (d('min') > 0) return ['Hours added', 'fa-clock'];
-        return ['Nice work', 'fa-star'];
+        return ['Saved', 'fa-check'];
       }
 
       function run(opts) {
@@ -23250,9 +23602,14 @@
         const { c, t } = q;
         const streak = streakOf(q.dates, q.today);
         S.best = Math.max(S.best || 0, streak);
-        c.best = S.best;
-        c.sweeps = S.sweeps || 0;
-        const quiet = opts.silent || !S.on;
+        addOwn(c);
+        const moved = !!S.moved;   // first run after the update: settle in quietly, with one notice
+        if (moved) {   // points from the first version, on the new scale
+          S.xpLast = totalXp(S.last || c);
+          if (S.day) { S.day.xp0 = S.xpLast; }
+          delete S.moved;
+        }
+        const quiet = opts.silent || !S.on || moved;
 
         if (!S.last) {
           // First run: what's already done counts, without fanfare
@@ -23266,12 +23623,11 @@
           save();
           run({ silent: true });   // ticks quests already done today, quietly
           if (!S.welcomed && S.on) {
-            S.welcomed = true; save();
-            const L = levelInfo(S.xpLast), nb = Object.keys(S.earned).length;
-            setTimeout(() => banner({ kind: 'welcome', art: emblem(L.lv, 'gm-emblem-lg'), kicker: 'New: levels and badges',
+            S.welcomed = S.shopSeen = true; save();
+            const L = levelInfo(S.xpLast), bal = balance();
+            setTimeout(() => banner({ kind: 'welcome', art: emblem(L.lv, 'gm-emblem-lg'), kicker: 'New: your career', open: bal ? 'shop' : 'today',
               title: `Level ${L.lv} · ${L.rank.title}`,
-              sub: S.xpLast ? `Your work so far earned ${num(S.xpLast)} XP and ${nb} badge${nb === 1 ? '' : 's'}. Tap to look.` : 'Every job you log earns XP. Tap to look.',
-              fx: S.xpLast ? 'small' : '', ms: 5200 }), 1400);
+              sub: bal ? `Your work so far has earned ${num(bal)} credits for tools, a van and a shop.` : 'Every job you log builds your career.', ms: 5600 }), 1400);
           }
           return;
         }
@@ -23281,27 +23637,27 @@
         ensureDay(q, xpBefore);
         const day = S.day;
         ['sent', 'quotes', 'signed', 'units', 'reminders'].forEach(k => { const v = d(k); if (v > 0) day.ev[k] = (day.ev[k] || 0) + v; });
-        const baseGain = baseXp(c) - baseXp(last);
-        const bulk = d('jobs') > 15 || baseGain > 4000;
+        const baseGain = baseXp(c) - baseXp(last), coinGain = Math.max(0, baseCoins(c) - baseCoins(last));
+        const bulk = d('jobs') > 15 || baseGain > 1200;
         const shows = [];
 
-        if (baseGain > 0 && !quiet) {
+        if ((baseGain > 0 || coinGain > 0) && !quiet) {
           const [why, icon] = bulk ? ['Work added', 'fa-briefcase'] : reasonFor(d);
-          pill(baseGain, why, icon);
-          if (!bulk && baseGain >= 10) sfx(d('payments') > 0 ? 'coin' : 'xp');
+          pill(Math.max(0, baseGain), why, icon, coinGain);
+          if (!bulk && (baseGain >= 5 || coinGain >= 10)) sfx(d('payments') > 0 ? 'coin' : 'xp');
         }
         if (!bulk && d('payments') > 0) {
-          shows.push({ kind: 'paid', art: '<span class="gm-coin">$</span>', kicker: 'Cha-ching!', title: `${cents(c.collected - last.collected)} collected`,
-            sub: c.owingN ? `${cents(c.owing)} still owing on ${c.owingN} invoice${c.owingN === 1 ? '' : 's'}` : 'Nothing else owing. All square!', fx: 'coins', sound: 'coin', buzz: [20, 40, 20] });
+          shows.push({ kind: 'paid', art: '<span class="gm-bn-ico"><i class="fas fa-circle-dollar-to-slot"></i></span>', kicker: 'Payment recorded', title: `${cents(c.collected - last.collected)} collected`,
+            sub: c.owingN ? `${cents(c.owing)} still owing on ${c.owingN} invoice${c.owingN === 1 ? '' : 's'}` : 'Nothing else owing.', sound: 'coin', buzz: [20, 40, 20] });
         }
         if (!bulk && d('archDays') === 1 && t.lastDay) {
           const today = Math.max(0, totalXp(c) - (day.xp0 || 0));
-          shows.push({ kind: 'day', art: '<span class="gm-bn-ico"><i class="fas fa-flag-checkered"></i></span>', kicker: 'Day wrapped',
-            title: `${hrs(t.lastDay.min)} · ${t.lastDay.jobs} job${t.lastDay.jobs === 1 ? '' : 's'}`, sub: today ? `+${num(today)} XP today. See you tomorrow!` : 'Nice work today.', fx: 'small', sound: 'quest' });
+          shows.push({ kind: 'day', art: '<span class="gm-bn-ico"><i class="fas fa-clipboard-check"></i></span>', kicker: 'Day closed',
+            title: `${hrs(t.lastDay.min)} · ${t.lastDay.jobs} job${t.lastDay.jobs === 1 ? '' : 's'}`, sub: today ? `+${num(today)} XP today` : 'Saved to the archive.', sound: 'quest' });
         }
-        if (streak > (day.streakSeen || 0) && streak >= 2 && t.jobs > 0 && !bulk) {
-          shows.push({ kind: 'streak', art: '<span class="gm-bn-ico gm-flame"><i class="fas fa-fire"></i></span>', kicker: 'Streak',
-            title: `${streak}-day streak`, sub: streak >= S.best && streak > 2 ? 'Your best yet. Keep it going tomorrow!' : 'Keep it going tomorrow!', fx: 'flame', sound: 'xp', buzz: [15] });
+        if (streak > (day.streakSeen || 0) && streak >= 5 && streak % 5 === 0 && t.jobs > 0 && !bulk) {
+          shows.push({ kind: 'streak', art: '<span class="gm-bn-ico"><i class="fas fa-calendar-check"></i></span>', kicker: 'Streak',
+            title: `${streak} workdays in a row`, sub: streak >= S.best && streak > 2 ? 'Your longest run so far.' : `Your longest is ${num(S.best)}.`, sound: 'xp', buzz: [15] });
         }
         day.streakSeen = Math.max(day.streakSeen || 0, streak);
 
@@ -23311,14 +23667,14 @@
           const Q = QUEST_BY_ID[id];
           if (!Q || day.done[id]) return;
           if (questVal(Q, q) >= Q.goal) {
-            day.done[id] = true; S.questXp = (S.questXp || 0) + QUEST_XP; questsDone++;
-            if (!quiet) { pill(QUEST_XP, 'Quest done: ' + Q.title, 'fa-circle-check'); sfx('quest'); buzz([12]); }
+            day.done[id] = true; S.qDone = (S.qDone || 0) + 1; questsDone++;
+            if (!quiet) { pill(QUEST_XP, 'Goal met: ' + Q.title, 'fa-circle-check', QUEST_COINS); sfx('quest'); buzz([12]); }
           }
         });
         if (questsDone && !day.swept && day.quests.every(id => day.done[id])) {
-          day.swept = true; S.sweeps = (S.sweeps || 0) + 1; S.questXp += SWEEP_XP; c.sweeps = S.sweeps;
-          shows.push({ kind: 'sweep', art: '<span class="gm-bn-ico"><i class="fas fa-broom"></i></span>', kicker: 'Clean sweep!',
-            title: 'All 3 quests done', sub: `+${SWEEP_XP} XP bonus. New quests tomorrow.`, fx: 'big', sound: 'badge', buzz: [20, 30, 20] });
+          day.swept = true; S.sweeps = (S.sweeps || 0) + 1; c.sweeps = S.sweeps;
+          shows.push({ kind: 'sweep', art: '<span class="gm-bn-ico"><i class="fas fa-list-check"></i></span>', kicker: 'Daily goals',
+            title: 'All three met', sub: `+${SWEEP_COINS} credits · +${SWEEP_XP} XP`, sound: 'badge', buzz: [20, 30, 20] });
         }
 
         // Badges (kept once earned)
@@ -23327,22 +23683,34 @@
         if (fresh.length > 2) {
           shows.push({ kind: 'badge', art: medal(fresh[fresh.length - 1]), kicker: `${fresh.length} badges earned`,
             title: fresh.map(b => b.name).slice(0, 3).join(', ') + (fresh.length > 3 ? '…' : ''),
-            sub: `+${num(fresh.reduce((s, b) => s + TIER[b.tier].xp, 0))} XP`, fx: 'big', sound: 'badge', buzz: [20, 30, 20] });
+            sub: `+${num(fresh.reduce((s, b) => s + TIER[b.tier].coins, 0))} credits · +${num(fresh.reduce((s, b) => s + TIER[b.tier].xp, 0))} XP`, sound: 'badge', buzz: [20, 30, 20] });
         } else {
           fresh.forEach(b => shows.push({ kind: 'badge', art: medal(b), kicker: `Badge earned · ${TIER[b.tier].name}`, title: b.name,
-            sub: `${b.desc}. +${TIER[b.tier].xp} XP`, fx: b.tier >= 3 ? 'big' : 'small', sound: 'badge', buzz: [20, 30, 20] }));
+            sub: `${b.desc}. +${TIER[b.tier].coins} credits · +${TIER[b.tier].xp} XP`, open: 'badges', sound: 'badge', buzz: [20, 30, 20] }));
         }
 
         const xpNow = totalXp(c), lvB = levelOf(xpBefore), lvA = levelOf(xpNow);
         if (lvA > lvB) {
           const R = rankOf(lvA), newRank = R.i > rankOf(lvB).i;
-          shows.unshift({ kind: 'level', art: emblem(lvA, 'gm-emblem-lg'), kicker: newRank ? 'New rank!' : 'Level up!', title: `Level ${lvA}`,
-            sub: newRank ? `You're now a ${R.title}` : R.title, fx: 'big', sound: 'level', buzz: [30, 40, 30, 40, 60], ms: 4200 });
+          const pay = levelCoins(levelOf(appXp(c))) - levelCoins(levelOf(Math.max(0, xpBefore - priorXp())));
+          const opened = FOR_SALE.filter(it => it.lv > lvB && it.lv <= lvA && !S.owned[it.key]).map(it => it.name);
+          shows.unshift({ kind: 'level', art: emblem(lvA, 'gm-emblem-lg'), kicker: newRank ? 'Promoted' : 'Level reached', title: newRank ? R.title : `Level ${lvA}`,
+            open: opened.length ? 'shop' : 'today',
+            sub: [newRank ? `Level ${lvA}` : R.title, pay > 0 ? `+${num(pay)} credits` : '', opened.length ? `Now available: ${opened.slice(0, 2).join(', ')}${opened.length > 2 ? ' and more' : ''}` : ''].filter(Boolean).join(' · '), sound: 'level', buzz: [30, 40, 30, 40, 60], ms: 4200 });
         }
         S.last = c; S.xpLast = xpNow;
+        if (moved) { day.xp0 = day.app0 = xpNow; day.coin0 = coinsEarned(c); }
+        let hello = null;
+        if (!S.shopSeen && S.on && S.welcomed) {
+          S.shopSeen = true;
+          const L = levelInfo(xpNow);
+          hello = { kind: 'welcome', art: `<span class="gm-bn-face">${ART.portrait(lookNow())}</span>`, kicker: 'New: your tech, van and shop', open: 'shop',
+            title: `${num(balance())} credits to spend`, sub: `Your career now runs on 9,000 hours. You're Level ${L.lv}, ${L.rank.title}.`, ms: 6500 };
+        }
         lastQ = q; lastStreak = streak;
         save();
         render(lvA > lvB);
+        if (hello) setTimeout(() => banner(hello), moved ? 1200 : 0);
         if (!quiet) shows.forEach(banner);
       }
       let runTimer = 0;
@@ -23362,142 +23730,281 @@
         const chip = $('gmChip');
         if (chip) {
           chip.className = 'gm-chip r' + L.rank.i + (lastStreak ? ' lit' : '') + (pop ? ' pop' : '');
-          chip.setAttribute('aria-label', `Level ${L.lv}, ${L.rank.title}. ${lastStreak}-day streak. Open the trophy room`);
+          chip.setAttribute('aria-label', `Level ${L.lv}, ${L.rank.title}. ${lastStreak}-day streak. Open your career`);
         }
         const sn = $('gmChipStreakN'); if (sn) sn.textContent = lastStreak;
         // Timesheet card
         const card = $('gmCard');
         if (card) {
-          card.innerHTML = `${emblem(L.lv)}
+          const bal = balance();
+          card.innerHTML = `<span class="gm-face">${ART.portrait(lookNow())}<b>${L.lv}</b></span>
             <span class="gm-card-mid">
-              <span class="gm-card-top"><b>${h(L.rank.title)}</b>${todayXp ? `<span class="gm-today">+${num(todayXp)} XP today</span>` : ''}</span>
+              <span class="gm-card-top"><b>${h(L.rank.title)}</b>${cr(bal)}</span>
               <span class="gm-bar"><i style="width:${L.pct.toFixed(1)}%"></i></span>
-              <small>${num(L.toNext)} XP to Level ${L.lv + 1}</small>
-            </span>
-            <span class="gm-card-q"><span class="gm-dots">${day.quests.map(id => `<i class="${day.done[id] ? 'on' : ''}"></i>`).join('')}</span><small>${doneN}/3 quests</small></span>`;
-          card.setAttribute('aria-label', `Level ${L.lv}, ${L.rank.title}. ${doneN} of 3 daily quests done. Open the trophy room`);
+              <span class="gm-card-top"><small>${num(L.toNext)} XP to Level ${L.lv + 1}${todayXp ? ` · +${num(todayXp)} today` : ''}</small><small>${doneN}/3 goals</small></span>
+            </span>`;
+          card.setAttribute('aria-label', `${L.rank.title}, Level ${L.lv}. ${num(bal)} credits. ${doneN} of 3 daily goals met. Open your career`);
         }
         // More
         const me = $('gmMoreEmblem');
         if (me) { me.className = `${me.dataset.base ? me.dataset.base + ' ' : ''}gm-emblem r${L.rank.i}`; me.innerHTML = `<b>${L.lv}</b>`; }
         const ms = $('gmMoreSub');
-        if (ms) ms.textContent = `${L.rank.title} · ${Object.keys(S.earned).length} of ${BADGES.length} badges · ${lastStreak}-day streak`;
+        if (ms) ms.textContent = `${L.rank.title} · ${num(balance())} credits`;
         // Settings
         const on = $('gmOnToggle'); if (on) on.checked = !!S.on;
         const so = $('gmSoundToggle'); if (so) so.checked = !!S.sound;
         const gl = $('gmGoal'); if (gl && document.activeElement !== gl) gl.value = S.goal || 40;
-        if ($('gameModal') && $('gameModal').classList.contains('show')) renderRoom();
+        const pr = $('gmPrior'); if (pr && document.activeElement !== pr) pr.value = S.prior || '';
+        if ($('gameModal') && $('gameModal').classList.contains('show') && !(document.activeElement && document.activeElement.id === 'gmSign')) renderRoom();   // not while typing
       }
 
       let pickedBadge = null;
       function badgeInfoHtml(b) {
         const c = (S.last || {}), got = S.earned[b.id];
-        const [v, n] = badgeProgress(b, Object.assign({}, c, { best: S.best || 0, sweeps: S.sweeps || 0 }));
+        const [v, n] = badgeProgress(b, addOwn(Object.assign({}, c)));
         const when = got ? parseYmd(got) : null;
-        return `${medal(b)}<span><b>${h(b.name)}</b> <em class="gm-tier t${b.tier}">${TIER[b.tier].name} · +${TIER[b.tier].xp} XP</em>
+        return `${medal(b)}<span><b>${h(b.name)}</b> <em class="gm-tier t${b.tier}">${TIER[b.tier].name} · ${TIER[b.tier].coins} CR</em>
           <span class="gm-dim">${h(b.desc)}.</span>
           ${got ? `<span class="gm-got"><i class="fas fa-check"></i> Earned${when ? ' ' + when.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : ''}</span>`
             : `<span class="gm-bar sm"><i style="width:${Math.min(100, v / n * 100).toFixed(1)}%"></i></span><span class="gm-dim">${fmtUnit(v, b.unit)} of ${fmtUnit(n, b.unit)}</span>`}</span>`;
       }
-      function renderRoom() {
-        const room = $('gmRoom'); if (!room || !lastQ) return;
-        const q = lastQ, c = S.last || q.c, t = q.t, L = levelInfo(S.xpLast || 0), day = S.day || { quests: [], done: {}, ev: {} };
-        const todayXp = Math.max(0, (S.xpLast || 0) - (day.xp0 || 0));
-        // Week strip
+      let tab = 'today', cat = 'tools', confirmKey = '', confirmTimer = 0, freshKey = '';
+      const TABS = [['today', 'Today'], ['shop', 'Shop'], ['you', 'You'], ['badges', 'Badges'], ['career', 'Career']];
+      const hoursOf = xp => Math.floor(xp / HOUR_XP);
+
+      function sceneHtml() { const s = ART.scene(lookNow(), shownItems(), { fresh: freshKey }); freshKey = ''; return s; }
+      function topHtml(L) {
+        return `<div class="gm-scene" id="gmScene">${sceneHtml()}</div>
+          <div class="gm-id">
+            ${emblem(L.lv, 'gm-emblem-lg')}
+            <div class="gm-id-mid">
+              <h4>${h(L.rank.title)}</h4>
+              <span class="gm-bar"><i style="width:${L.pct.toFixed(1)}%"></i></span>
+              <small>Level ${L.lv} · ${num(L.toNext)} XP to Level ${L.lv + 1}</small>
+            </div>
+            <div class="gm-bal" aria-label="${num(balance())} credits">${cr(balance())}<small>credits</small></div>
+          </div>`;
+      }
+
+      function todayHtml(q, c, t, day, L) {
+        const todayXp = Math.max(0, (S.xpLast || 0) - (day.xp0 || 0)), todayCr = Math.max(0, coinsEarned(c) - (day.coin0 == null ? coinsEarned(c) : day.coin0));
         const mon = parseYmd(q.weekStart), set = new Set(q.dates), names = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
         const week = names.map((nm, i) => {
           const d = new Date(mon); d.setDate(mon.getDate() + i);
           const k = ymd(d), on = set.has(k), isToday = k === q.today;
-          return `<span class="gm-wd${on ? ' on' : ''}${isToday ? ' today' : ''}${i > 4 ? ' wknd' : ''}"><i class="fas ${on ? 'fa-fire' : 'fa-circle'}"></i><small>${nm}</small></span>`;
+          return `<span class="gm-wd${on ? ' on' : ''}${isToday ? ' today' : ''}${i > 4 ? ' wknd' : ''}"><i class="fas ${on ? 'fa-check' : ''}"></i><small>${nm}</small></span>`;
         }).join('');
-        const goalMin = (S.goal || 40) * 60, wk = Math.min(1, t.weekMin / goalMin), R = 42, CIRC = 2 * Math.PI * R;
-        const quests = day.quests.map(id => {
+        const goalMin = (S.goal || 40) * 60, wk = Math.min(1, t.weekMin / goalMin);
+        const goals = day.quests.map(id => {
           const Q = QUEST_BY_ID[id]; if (!Q) return '';
           const v = questVal(Q, q), done = !!day.done[id];
           return `<div class="gm-quest${done ? ' done' : ''}"><span class="gm-q-ico"><i class="fas ${done ? 'fa-check' : Q.icon}"></i></span>
             <span class="gm-q-text"><b>${h(Q.title)}</b><span class="gm-bar sm"><i style="width:${done ? 100 : Math.min(100, v / Q.goal * 100).toFixed(1)}%"></i></span>
-            <small>${done ? 'Done' : questText(Q, v)}</small></span><span class="gm-q-xp">+${QUEST_XP}</span></div>`;
+            <small>${done ? 'Done' : questText(Q, v)}</small></span><span class="gm-q-xp">${QUEST_COINS} CR</span></div>`;
         }).join('');
-        const groups = [];
-        BADGES.forEach(b => { let g = groups.find(x => x.g === b.g); if (!g) groups.push(g = { g: b.g, list: [] }); g.list.push(b); });
-        const nGot = Object.keys(S.earned).filter(id => BADGES.some(b => b.id === id)).length;
-        const badges = groups.map(g => `<div class="gm-bgroup"><h6>${h(g.g)}</h6><div class="gm-badges">${g.list.map(b =>
-          `<button type="button" class="gm-badge${S.earned[b.id] ? ' got' : ''}${pickedBadge === b.id ? ' picked' : ''}" data-badge="${b.id}" aria-label="${h(b.name)}${S.earned[b.id] ? ', earned' : ', not earned yet'}">
-            ${medal(b)}<small>${h(b.name)}</small></button>`).join('')}</div></div>`).join('');
-        const picked = BADGES.find(b => b.id === pickedBadge);
-        const stats = [
-          ['fa-briefcase', num(c.jobs), 'jobs'], ['fa-clock', num(Math.floor((c.min || 0) / 60)), 'hours'], ['fa-calendar-check', num(c.days), 'days worked'],
-          ['fa-fire', num(S.best), 'best streak'], ['fa-file-invoice-dollar', num(c.sent), 'invoices sent'], ['fa-sack-dollar', money(c.invoiced), 'invoiced'],
-          ['fa-coins', money(c.collected), 'collected'], ['fa-handshake', num(c.won), 'quotes won'], ['fa-snowflake', num(c.refrig), 'refrigerant records'],
-          ['fa-screwdriver-wrench', num(c.units), 'units saved'], ['fa-triangle-exclamation', num(c.redTags), 'red tags'], ['fa-cube', num((c.plenums || 0) + (c.pipes || 0)), 'layouts']
-        ].map(([ic, v, l]) => `<div class="gm-stat"><i class="fas ${ic}"></i><b>${v}</b><small>${l}</small></div>`).join('');
-        const ranks = RANKS.map((name, i) => {
-          const from = i * 3 + 1, cls = i < L.rank.i ? 'past' : i === L.rank.i ? 'now' : 'next';
-          return `<li class="${cls}">${emblem(from)}<span><b>${name}</b><small>${i === RANKS.length - 1 ? `Level ${from} and up` : `Levels ${from}–${from + 2}`} · ${num(xpFor(from))} XP</small></span>${cls === 'now' ? '<em>You</em>' : cls === 'past' ? '<i class="fas fa-check"></i>' : '<i class="fas fa-lock"></i>'}</li>`;
-        }).join('');
-        room.innerHTML = `
-          <section class="gm-hero r${L.rank.i}">
-            ${emblem(L.lv, 'gm-emblem-xl')}
-            <div class="gm-hero-text">
-              <small>Level ${L.lv}</small>
-              <h4>${h(L.rank.title)}</h4>
-              <span class="gm-bar"><i style="width:${L.pct.toFixed(1)}%"></i></span>
-              <p>${num(L.xp - L.cur)} / ${num(L.next - L.cur)} XP · <b>${num(L.toNext)}</b> to Level ${L.lv + 1}</p>
-              <p class="gm-dim">${L.nextRank ? `${h(L.nextRank.name)} at Level ${L.nextRank.lv}` : 'The top rank. Every 3 levels adds a star to your title.'} · ${num(L.xp)} XP in all</p>
-            </div>
+        return `<section class="gm-sec">
+            <div class="gm-sec-h"><h5>Daily goals</h5>${todayXp || todayCr ? `<span class="gm-today">Today: +${num(todayXp)} XP · +${num(todayCr)} CR</span>` : ''}</div>
+            ${goals}
+            <p class="gm-dim">${day.swept ? 'All three met. New goals tomorrow.' : `Meet all three for another ${SWEEP_COINS} credits.`}</p>
           </section>
-          <section class="gm-sec gm-streak-sec">
-            <div class="gm-streak-big${lastStreak ? ' lit' : ''}"><i class="fas fa-fire"></i><b>${lastStreak}</b><span>day streak<small>Best ${num(S.best)}</small></span></div>
+          <section class="gm-sec">
+            <div class="gm-sec-h"><h5>This week</h5><span class="gm-dim">${t.weekJobs} job${t.weekJobs === 1 ? '' : 's'}</span></div>
+            <div class="gm-wk"><b class="gm-wk-big">${hrs(t.weekMin)}</b><span class="gm-dim">of your ${S.goal || 40} h goal</span></div>
+            <span class="gm-bar"><i style="width:${(wk * 100).toFixed(1)}%"></i></span>
             <div class="gm-week">${week}</div>
-            <p class="gm-dim">Log a job every weekday to keep the fire going. Weekends never break it.</p>
-          </section>
-          <section class="gm-sec">
-            <div class="gm-sec-h"><h5>Today's quests</h5>${todayXp ? `<span class="gm-today">+${num(todayXp)} XP today</span>` : ''}</div>
-            ${quests}
-            <p class="gm-dim">${day.swept ? '<i class="fas fa-broom"></i> Clean sweep! New quests tomorrow.' : `Finish all three for a +${SWEEP_XP} XP clean sweep. New quests every day.`}</p>
-          </section>
-          <section class="gm-sec gm-week-sec">
-            <svg class="gm-wring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" class="bg"/><circle cx="50" cy="50" r="${R}" class="fg" style="stroke-dasharray:${CIRC.toFixed(1)};stroke-dashoffset:${(CIRC * (1 - wk)).toFixed(1)}"/></svg>
-            <div><h5>This week</h5><b class="gm-wk-big">${hrs(t.weekMin)}</b><span class="gm-dim"> of your ${S.goal || 40} h goal · ${t.weekJobs} job${t.weekJobs === 1 ? '' : 's'}</span>
-              <p class="gm-dim">${wk >= 1 ? '<i class="fas fa-trophy"></i> Goal reached!' : `${hrs(Math.max(0, goalMin - t.weekMin))} to go. Change the goal in Settings → Game.`}</p></div>
-          </section>
-          <section class="gm-sec">
-            <div class="gm-sec-h"><h5>Badges</h5><span class="gm-dim">${nGot} of ${BADGES.length}</span></div>
-            <div class="gm-badge-info" id="gmBadgeInfo">${picked ? badgeInfoHtml(picked) : '<span class="gm-dim">Tap a badge to see how to earn it.</span>'}</div>
-            ${badges}
-          </section>
-          <section class="gm-sec"><h5>Career</h5><div class="gm-stats">${stats}</div></section>
-          <section class="gm-sec"><h5>Ranks</h5><ol class="gm-ranks">${ranks}</ol></section>
-          <section class="gm-sec"><h5>How to earn XP</h5>
-            <ul class="gm-rules">
-              <li><span>Each job you log</span><b>+25</b></li>
-              <li><span>Each hour on the clock</span><b>+10</b></li>
-              <li><span>Each day you work</span><b>+20</b></li>
-              <li><span>A full description (40+ letters)</span><b>+5</b></li>
-              <li><span>Invoice sent, plus 1 for every $25</span><b>+40</b></li>
-              <li><span>Payment recorded, plus 1 for every $25</span><b>+30</b></li>
-              <li><span>Quote sent · customer says yes</span><b>+20 · +60</b></li>
-              <li><span>Customer signature</span><b>+15</b></li>
-              <li><span>Refrigerant record or red tag</span><b>+30</b></li>
-              <li><span>Unit saved · service reminder set</span><b>+20 · +10</b></li>
-              <li><span>Plenum or pipe layout saved</span><b>+40</b></li>
-              <li><span>Daily quest · all three</span><b>+50 · +100</b></li>
-              <li><span>Badges</span><b>+50 to +1,000</b></li>
-            </ul>
-            <p class="gm-dim">Points come from what is saved in the app, so they come back with a backup. Delete a job and its points go too.</p>
-          </section>
-          <div class="gm-room-foot">
-            <button type="button" class="btn2" id="gmRoomSound"><i class="fas ${S.sound ? 'fa-volume-high' : 'fa-volume-xmark'}"></i> Sound effects: ${S.sound ? 'On' : 'Off'}</button>
-          </div>`;
+            <p class="gm-dim"><b class="gm-strong">${lastStreak} workday${lastStreak === 1 ? '' : 's'} in a row.</b> Longest ${num(S.best)}. Weekends never break it.</p>
+          </section>`;
       }
 
-      function openRoom() {
+      // One item's picture
+      function itemArt(it) {
+        if (it.slot === 'ride') return ART.ridePreview(lookNow({ ride: it.id }));
+        if (it.slot === 'paint') return ART.ridePreview(lookNow({ paint: it.id, letters: false, stripe: false }));
+        if (it.slot === 'shop') return ART.shopPreview(it.id);
+        if (it.slot === 'hat') return ART.portrait(lookNow({ hat: it.id }), 'gm-art gm-art-face');
+        if (it.slot === 'top') return ART.portrait(lookNow({ top: it.id, hat: 'none' }), 'gm-art gm-art-face');
+        if (it.id === 'belt') return ART.figure(lookNow({ belt: true, hold: '' }), 'gm-art gm-art-belt');
+        return ART.icon(it.id);
+      }
+      const inUse = it => (it.slot ? lookNow()[it.slot] === it.id : it.hold ? S.look.hold === it.id : !S.look.off[it.id]);
+      function itemHtml(it, bal, lv) {
+        const got = owns(it), used = got && inUse(it), low = (it.lv || 1) > lv, can = !got && !low && bal >= it.price;
+        let act;
+        if (got) {
+          if (it.kind === 'tool' && !it.hold) act = '<span class="gm-have"><i class="fas fa-check"></i> Owned</span>';
+          else {
+            const word = it.kind === 'one' ? (used ? 'In use' : 'Use') : it.kind === 'tool' ? (used ? 'In hand' : 'Hold') : (used ? 'On' : 'Off');
+            act = `<button type="button" class="gm-buy own${used ? ' used' : ''}" data-use="${it.key}" aria-pressed="${used}"${it.kind === 'one' && used ? ' disabled' : ''} aria-label="${h(it.name)}: ${word}">${word}</button>`;
+          }
+        } else if (low) act = `<span class="gm-lock"><i class="fas fa-lock"></i> Level ${it.lv}</span>`;
+        else if (can) act = `<button type="button" class="gm-buy${confirmKey === it.key ? ' sure' : ''}" data-buy="${it.key}" aria-label="Buy ${h(it.name)} for ${num(it.price)} credits">${confirmKey === it.key ? 'Confirm' : 'Buy'}</button>`;
+        else act = `<span class="gm-short"><span class="gm-bar sm"><i style="width:${Math.min(100, bal / it.price * 100).toFixed(1)}%"></i></span></span>`;
+        return `<div class="gm-item${got ? ' got' : ''}${low && !got ? ' locked' : ''}${it.wide ? ' wide' : ''}">
+          <span class="gm-item-art">${itemArt(it)}</span><b>${h(it.name)}</b>
+          <span class="gm-price">${got ? (it.price ? '' : 'Included') : cr(it.price)}</span>${act}</div>`;
+      }
+      function shopHtml(L) {
+        const bal = balance(), C = STORE.find(x => x.id === cat) || STORE[0];
+        const chips = STORE.map(x => { const all = FOR_SALE.filter(it => it.cat === x.id).length;
+          return `<button type="button" class="gm-cat${x.id === C.id ? ' on' : ''}" data-cat="${x.id}" aria-pressed="${x.id === C.id}"><i class="fas ${x.icon}"></i> ${x.name} <small>${catOwned(x.id)}/${all}</small></button>`; }).join('');
+        const groups = (C.groups || [C]).map(gr => `${C.groups ? `<h6>${h(gr.name)}</h6>` : ''}<div class="gm-items${gr.wide ? ' wide' : ''}">${gr.items.map(it => itemHtml(it, bal, L.lv)).join('')}</div>`).join('');
+        return `<section class="gm-sec"><div class="gm-cats">${chips}</div>${groups}
+          <p class="gm-dim">Credits come from the work you log: jobs, invoices, payments, daily goals, badges and new levels. They're only for this shop.</p></section>`;
+      }
+
+      function youHtml() {
+        const L = S.look, wrap = L.hair === 'hijab' || L.hair === 'turban';
+        const sw = (key, list, names) => `<div class="gm-sws">${list.map((c, i) => (key === 'hairC' && i === 7 && !wrap ? '' : `<button type="button" class="gm-sw${L[key] === i ? ' on' : ''}" style="background:${c}" data-look="${key}:${i}" aria-label="${names} ${i + 1}" aria-pressed="${L[key] === i}"></button>`)).join('')}</div>`;
+        const faces = (key, list) => `<div class="gm-faces">${list.map(([id, name]) => `<button type="button" class="gm-fc${L[key] === id ? ' on' : ''}" data-look="${key}:${id}" aria-label="${name}" aria-pressed="${L[key] === id}">${ART.portrait(lookNow(Object.assign({ hat: 'none' }, key === 'hair' ? { glasses: 'none' } : {}, { [key]: id })), 'gm-fc-art')}</button>`).join('')}</div>`;
+        const HAIRN = { bald: 'Shaved', buzz: 'Buzz cut', side: 'Side part', crop: 'Crop', slick: 'Slicked back', curly: 'Curly', long: 'Long', tied: 'Tied back', hijab: 'Hijab', turban: 'Turban' };
+        const opts = (label, list) => (list.length > 1 ? `<h6>${label}</h6><div class="gm-opts">${list.map(([k, name, on]) => `<button type="button" class="gm-opt${on ? ' on' : ''}" data-use="${k}" aria-pressed="${on}">${h(name)}</button>`).join('')}</div>` : '');
+        const slotOpts = slot => Object.values(ITEM).filter(it => it.slot === slot && owns(it)).map(it => [it.key, it.name, inUse(it)]);
+        const holds = Object.values(ITEM).filter(it => it.hold && S.owned[it.key]).map(it => [it.key, it.name, L.hold === it.id]);
+        if (holds.length) holds.unshift(['hold:', 'Nothing', !L.hold]);
+        const wear = opts('Hat', slotOpts('hat')) + opts('Work wear', slotOpts('top')) + opts('In hand', holds);
+        return `<section class="gm-sec gm-you"><div class="gm-you-fig">${ART.figure(lookNow())}</div><div class="gm-you-opts">
+            <h6><label for="gmSign">Company name</label></h6><input type="text" id="gmSign" class="gm-sign" maxlength="18" autocomplete="off" placeholder="HVAC" value="${h(L.sign)}">
+            <p class="gm-dim">Goes on your shop sign, and on your vehicle with Shop lettering.</p>
+            <h6>Skin</h6>${sw('skin', ART.SKIN, 'Skin tone')}
+            <h6>Hair</h6>${faces('hair', ART.HAIR.map(id => [id, HAIRN[id] || id]))}
+            <h6>${wrap ? 'Fabric' : 'Hair colour'}</h6>${sw('hairC', ART.HAIRC, wrap ? 'Fabric colour' : 'Hair colour')}
+            <h6>Facial hair</h6>${faces('beard', [['none', 'None'], ['stubble', 'Stubble'], ['mo', 'Moustache'], ['goatee', 'Goatee'], ['short', 'Short beard'], ['full', 'Full beard']])}
+            <h6>Eyewear</h6>${faces('glasses', [['none', 'None'], ['clear', 'Glasses'], ['safety', 'Safety glasses'], ['dark', 'Dark glasses']])}
+            <h6>Shirt colour</h6>${sw('shirt', ART.SHIRT, 'Shirt colour')}
+            ${wear || '<p class="gm-dim">Hats, work wear and tools to hold are in the Shop.</p>'}
+          </div></section>`;
+      }
+
+      function badgesHtml() {
+        const groups = [];
+        BADGES.forEach(b => { let g = groups.find(x => x.g === b.g); if (!g) groups.push(g = { g: b.g, list: [] }); g.list.push(b); });
+        const nGot = BADGES.filter(b => S.earned[b.id]).length, picked = BADGES.find(b => b.id === pickedBadge);
+        return `<section class="gm-sec">
+            <div class="gm-sec-h"><h5>Badges</h5><span class="gm-dim">${nGot} of ${BADGES.length}</span></div>
+            <div class="gm-badge-info" id="gmBadgeInfo">${picked ? badgeInfoHtml(picked) : '<span class="gm-dim">Tap a badge to see how to earn it.</span>'}</div>
+            ${groups.map(g => `<div class="gm-bgroup"><h6>${h(g.g)}</h6><div class="gm-badges">${g.list.map(b =>
+              `<button type="button" class="gm-badge${S.earned[b.id] ? ' got' : ''}${pickedBadge === b.id ? ' picked' : ''}" data-badge="${b.id}" aria-label="${h(b.name)}${S.earned[b.id] ? ', earned' : ', not earned yet'}">
+                ${medal(b)}<small>${h(b.name)}</small></button>`).join('')}</div></div>`).join('')}
+          </section>`;
+      }
+
+      function careerHtml(c, L) {
+        const xp = S.xpLast || 0, jXp = xpFor(RANKS[JOURNEYMAN].lv), logged = Math.floor((c.min || 0) / 60), prior = Math.round(S.prior || 0);
+        const extra = Math.max(0, hoursOf(xp) - logged - prior), done = xp >= jXp;
+        const segs = [0, 1, 2, 3, 4].map(i => `<span class="gm-seg"><span class="gm-bar"><i style="width:${Math.max(0, Math.min(100, (xp - i * YEAR_XP) / YEAR_XP * 100)).toFixed(1)}%"></i></span><small>Year ${i + 1}</small></span>`).join('');
+        const nx = L.nextRank, from = xpFor(RANKS[L.rank.i].lv);
+        const stats = [
+          ['fa-briefcase', num(c.jobs), 'jobs'], ['fa-clock', num(logged), 'hours logged'], ['fa-calendar-check', num(c.days), 'days worked'],
+          ['fa-chart-line', num(S.best), 'longest streak'], ['fa-file-invoice-dollar', num(c.sent), 'invoices sent'], ['fa-sack-dollar', money(c.invoiced), 'invoiced'],
+          ['fa-money-bill-wave', money(c.collected), 'collected'], ['fa-handshake', num(c.won), 'quotes won'], ['fa-snowflake', num(c.refrig), 'refrigerant records'],
+          ['fa-screwdriver-wrench', num(c.units), 'units saved'], ['fa-triangle-exclamation', num(c.redTags), 'red tags'], ['fa-cube', num((c.plenums || 0) + (c.pipes || 0)), 'layouts']
+        ].map(([ic, v, l]) => `<div class="gm-stat"><i class="fas ${ic}"></i><b>${v}</b><small>${l}</small></div>`).join('');
+        const ranks = RANKS.map((r, i) => {
+          const cls = i < L.rank.i ? 'past' : i === L.rank.i ? 'now' : 'next';
+          return `<li class="${cls}">${emblem(r.lv)}<span><b>${r.name}</b><small>Level ${r.lv} · ${num(hoursOf(xpFor(r.lv)))} hours</small></span>${cls === 'now' ? '<em>You</em>' : cls === 'past' ? '<i class="fas fa-check"></i>' : '<i class="fas fa-lock"></i>'}</li>`;
+        }).join('');
+        return `<section class="gm-sec">
+            <div class="gm-sec-h"><h5>${done ? 'Apprenticeship complete' : 'Apprenticeship'}</h5><span class="gm-dim">9,000 hours</span></div>
+            <div class="gm-wk"><b class="gm-wk-big">${num(Math.min(hoursOf(xp), 9000))}</b><span class="gm-dim">of 9,000 hours</span></div>
+            <div class="gm-segs">${segs}</div>
+            ${done && nx ? `<div class="gm-nextrank"><span>${h(nx.name)}</span><span class="gm-bar"><i style="width:${Math.min(100, (xp - from) / (nx.xp - from) * 100).toFixed(1)}%"></i></span><small class="gm-dim">${num(hoursOf(xp))} of ${num(hoursOf(nx.xp))} hours</small></div>` : ''}
+            <ul class="gm-rules">
+              <li><span>Hours logged in this app</span><b>${num(logged)} h</b></li>
+              <li><span>Hours from before the app</span><b>${num(prior)} h</b></li>
+              <li><span>Extra credit for jobs, paperwork, goals and badges</span><b>${num(extra)} h</b></li>
+            </ul>
+            <p class="gm-dim">Already part way through your trade? Add those hours in Settings → Career and shop. This is a score for the app, not your official record of hours.</p>
+          </section>
+          <section class="gm-sec"><h5>Ranks</h5><ol class="gm-ranks">${ranks}</ol></section>
+          <section class="gm-sec"><h5>Totals</h5><div class="gm-stats">${stats}</div></section>
+          <section class="gm-sec"><h5>What you earn</h5>
+            <table class="gm-earn"><thead><tr><th>For</th><th>XP</th><th>Credits</th></tr></thead><tbody>
+              ${[['Each hour on the clock', HOUR_XP, 2], ['Each job', XP_EACH.jobs, COIN_EACH.jobs], ['Each day worked', XP_EACH.days, COIN_EACH.days], ['Full description (40+ letters)', XP_EACH.desc, COIN_EACH.desc],
+                ['Invoice sent, plus 1 credit per $50', XP_EACH.sent, COIN_EACH.sent], ['Payment recorded, plus 1 credit per $50', XP_EACH.payments, COIN_EACH.payments], ['Quote sent', XP_EACH.quotes, COIN_EACH.quotes], ['Quote won', XP_EACH.won, COIN_EACH.won],
+                ['Customer signature', XP_EACH.signed, COIN_EACH.signed], ['Refrigerant record or red tag', XP_EACH.refrig, COIN_EACH.refrig], ['Unit saved', XP_EACH.units, COIN_EACH.units], ['Service reminder', XP_EACH.reminders, COIN_EACH.reminders],
+                ['Plenum or pipe layout', XP_EACH.plenums, COIN_EACH.plenums], ['Daily goal', QUEST_XP, QUEST_COINS], ['All three goals', SWEEP_XP, SWEEP_COINS], ['Badge', '20–400', '100–1,500'], ['New level', '', '60 and up']
+              ].map(([a, x, k]) => `<tr><td>${a}</td><td>${x}</td><td>${k}</td></tr>`).join('')}</tbody></table>
+            <p class="gm-dim">Worked out from what is saved in the app, so it comes back with a backup. Delete a job and its points go too.</p>
+          </section>`;
+      }
+
+      function paneHtml() {
+        const q = lastQ, c = S.last || q.c, L = levelInfo(S.xpLast || 0), day = S.day || { quests: [], done: {}, ev: {} };
+        return tab === 'shop' ? shopHtml(L) : tab === 'you' ? youHtml() : tab === 'badges' ? badgesHtml() : tab === 'career' ? careerHtml(c, L) : todayHtml(q, c, q.t, day, L);
+      }
+      function renderRoom() {
+        const room = $('gmRoom'); if (!room || !lastQ) return;
+        const L = levelInfo(S.xpLast || 0), cats = room.querySelector('.gm-cats'), keep = cats ? cats.scrollLeft : 0;
+        const act = document.activeElement, sel = act && room.contains(act) ? ['data-buy', 'data-use', 'data-look', 'data-cat', 'data-tab', 'data-badge'].map(a => (act.hasAttribute(a) ? [a, act.getAttribute(a)] : null)).find(Boolean) : null;
+        room.innerHTML = `${topHtml(L)}
+          <div class="gm-tabs" role="tablist">${TABS.map(([id, name]) => `<button type="button" role="tab" class="gm-tab${tab === id ? ' on' : ''}" data-tab="${id}" aria-selected="${tab === id}">${name}</button>`).join('')}</div>
+          <div class="gm-pane" id="gmPane" role="tabpanel">${paneHtml()}</div>`;
+        const c2 = room.querySelector('.gm-cats');
+        if (c2) {
+          c2.scrollLeft = keep;
+          const onEl = c2.querySelector('.on'), a = onEl.offsetLeft - c2.offsetLeft;
+          if (a < c2.scrollLeft + 16 || a + onEl.offsetWidth > c2.scrollLeft + c2.clientWidth - 16) c2.scrollLeft = a - (c2.clientWidth - onEl.offsetWidth) / 2;
+        }
+        if (sel) {
+          const same = (a, v) => [...room.querySelectorAll(`[${a}]`)].find(el => el.getAttribute(a) === v && !el.disabled);
+          const el = same(sel[0], sel[1]) || same('data-use', sel[1]) || room.querySelector('.gm-tab.on');
+          if (el) { try { el.focus({ preventScroll: true }); } catch (e) {} }
+        }
+      }
+      function showTab(id) {
+        tab = TABS.some(x => x[0] === id) ? id : 'today'; confirmKey = '';
+        renderRoom();
+        const body = $('gmRoom'), tabs = body && body.querySelector('.gm-tabs');
+        // Back to the top of the new tab, without hiding the picture if it was showing
+        if (tabs && body.scrollTop > tabs.offsetTop) body.scrollTop = tabs.offsetTop;
+      }
+
+      // ── Buying and using ────────────────────────────────────────────────
+      function wear(it) {
+        if (it.slot) S.look[it.slot] = it.id;
+        else if (it.kind === 'extra') delete S.look.off[it.id];
+        else if (it.hold && !S.look.hold) S.look.hold = it.id;
+      }
+      function buy(key) {
+        const it = ITEM[key]; if (!it || owns(it)) return;
+        if (levelInfo(S.xpLast || 0).lv < (it.lv || 1) || balance() < it.price) { renderRoom(); return; }
+        if (confirmKey !== key) {   // first tap asks, second tap buys
+          confirmKey = key; clearTimeout(confirmTimer);
+          confirmTimer = setTimeout(() => { confirmKey = ''; renderRoom(); }, 4000);
+          renderRoom(); return;
+        }
+        clearTimeout(confirmTimer); confirmKey = '';
+        S.owned[key] = ymd(new Date()); S.spent = (S.spent || 0) + it.price;
+        wear(it); freshKey = it.slot === 'ride' || it.slot === 'paint' || it.cat === 'van' ? 'ride' : it.cat === 'wear' ? 'avatar' : it.id;
+        save(); sfx('coin'); buzz([15]);
+        run();
+      }
+      function use(key) {
+        if (key === 'hold:') S.look.hold = '';
+        else {
+          const it = ITEM[key]; if (!it || !owns(it)) return;
+          if (it.slot) S.look[it.slot] = it.id;
+          else if (it.hold) S.look.hold = S.look.hold === it.id ? '' : it.id;
+          else if (S.look.off[it.id]) delete S.look.off[it.id]; else S.look.off[it.id] = 1;
+        }
+        save(); render();
+      }
+      function setLook(pair) {
+        const i = pair.indexOf(':'), k = pair.slice(0, i), v = pair.slice(i + 1);
+        S.look[k] = ['skin', 'hairC', 'shirt'].includes(k) ? +v : v;
+        if (S.look.hairC === 7 && S.look.hair !== 'hijab' && S.look.hair !== 'turban') S.look.hairC = 0;
+        save(); render();
+      }
+
+      function openRoom(which) {
         clearBanners();
         const m = $('gameModal'); if (!m) return;
         if (window.closeMoreSheet) { try { window.closeMoreSheet(); } catch (e) {} }
         const sd = $('settingsDrawer');
         if (sd && sd.classList.contains('show')) { const cb = $('closeSettingsBtn'); if (cb) cb.click(); }
         roomOpener = document.activeElement;
+        if (typeof which === 'string') tab = which;
+        confirmKey = '';
         renderRoom();
         m.classList.add('show'); m.setAttribute('aria-hidden', 'false');
         const cb = $('gmCloseBtn'); if (cb) { try { cb.focus({ preventScroll: true }); } catch (e) {} }
@@ -23510,7 +24017,7 @@
         roomOpener = null;
       }
       let roomOpener = null;
-      window.openTrophyRoom = openRoom;
+      window.openCareer = openRoom;
 
       // ── Wiring ──────────────────────────────────────────────────────────
       // Every save the app makes also goes to localStorage: watch those.
@@ -23521,11 +24028,12 @@
       } catch (e) {}
 
       function wire() {
-        ['gmChip', 'gmCard', 'gmMore', 'gmOpenRoom'].forEach(id => { const el = $(id); if (el) el.addEventListener('click', openRoom); });
+        ['gmChip', 'gmCard', 'gmMore', 'gmOpenRoom'].forEach(id => { const el = $(id); if (el) el.addEventListener('click', () => openRoom()); });
         const cl = $('gmCloseBtn'); if (cl) cl.addEventListener('click', closeRoom);
         const m = $('gameModal');
         if (m) m.addEventListener('click', e => {
           if (e.target === m) { closeRoom(); return; }
+          const ae = document.activeElement; if (ae && ae.id === 'gmSign' && e.target !== ae) ae.blur();   // phones keep the box focused
           const b = e.target.closest && e.target.closest('[data-badge]');
           if (b) {
             pickedBadge = b.dataset.badge;
@@ -23535,15 +24043,26 @@
             if (info && B) { info.innerHTML = badgeInfoHtml(B); info.classList.remove('flash'); void info.offsetWidth; info.classList.add('flash'); }
             return;
           }
-          if (e.target.closest && e.target.closest('#gmRoomSound')) { setSound(!S.sound); renderRoom(); }
+          const hit = a => { const el = e.target.closest && e.target.closest(`[${a}]`); return el && !el.disabled ? el.getAttribute(a) : null; };
+          let v;
+          if ((v = hit('data-tab')) !== null) showTab(v);
+          else if ((v = hit('data-cat')) !== null) { cat = v; confirmKey = ''; renderRoom(); }
+          else if ((v = hit('data-buy')) !== null) buy(v);
+          else if ((v = hit('data-use')) !== null) use(v);
+          else if ((v = hit('data-look')) !== null) setLook(v);
         });
-        const bn = $('gmBanner'); if (bn) bn.addEventListener('click', openRoom);
+        if (m) {
+          // The company name: the sign follows as you type
+          m.addEventListener('input', e => { if (e.target.id !== 'gmSign') return; S.look.sign = e.target.value; const sc = $('gmScene'); if (sc) sc.innerHTML = sceneHtml(); });
+          m.addEventListener('change', e => { if (e.target.id === 'gmSign') { S.look.sign = e.target.value.trim(); save(); } });
+        }
+        const bn = $('gmBanner'); if (bn) bn.addEventListener('click', () => openRoom(showing && showing.open));
         const on = $('gmOnToggle');
         if (on) on.addEventListener('change', () => {
           S.on = on.checked; save();
           if (!S.on) { clearBanners(); const tb = $('gmToasts'); if (tb) tb.innerHTML = ''; }
           render();
-          if (S.on && window.showToast) window.showToast('Levels and badges are on. Have fun!', 'success');
+          if (S.on && window.showToast) window.showToast('Career and shop are on', 'success');
         });
         const so = $('gmSoundToggle'); if (so) so.addEventListener('change', () => setSound(so.checked));
         const gl = $('gmGoal');
@@ -23551,7 +24070,16 @@
           const v = Math.round(+gl.value);
           S.goal = v >= 1 && v <= 100 ? v : 40; gl.value = S.goal; save(); render();
         });
-        // Escape closes the trophy room (each window in the app closes itself)
+        const pr = $('gmPrior');
+        if (pr) pr.addEventListener('change', () => {
+          const v = Math.max(0, Math.min(100000, Math.round(+pr.value || 0)));
+          S.prior = v; pr.value = v || '';
+          if (S.last) { addOwn(S.last); S.xpLast = totalXp(S.last); if (S.day) S.day.xp0 = Math.max(0, S.xpLast - Math.max(0, appXp(S.last) - (S.day.app0 == null ? appXp(S.last) : S.day.app0))); }
+          save(); render();
+          const L = levelInfo(S.xpLast || 0);
+          if (window.showToast) window.showToast(`Level ${L.lv}, ${L.rank.title}`, 'success');
+        });
+        // Escape closes the career window (each window in the app closes itself)
         document.addEventListener('keydown', e => {
           if (e.key !== 'Escape') return;
           const gm = $('gameModal');
