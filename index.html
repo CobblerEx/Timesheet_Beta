@@ -3241,6 +3241,315 @@ html[data-theme="daylight"] .rt-card.cool { border-left-color: #0b7285; }
 .pp-help { font-size:.84rem; color:var(--ink2); line-height:1.45; }
 .pp-help p { margin:.35rem 0; }
 .pp-help b { color:var(--ink); }
+
+/* ════════════════════════ GAME ════════════════════════ */
+/* Rank colours: Rookie steel → Apprentice bronze → Journeyman silver → Service Tech gold →
+   Senior emerald → Lead sapphire → Master amethyst → Field Legend ruby → Hall of Fame */
+.r0 { --rk1: #9aa4b6; --rk2: #586172; }
+.r1 { --rk1: #e09a5a; --rk2: #8f5426; }
+.r2 { --rk1: #dfe6ee; --rk2: #7d8896; }
+.r3 { --rk1: #ffd257; --rk2: #b9841a; }
+.r4 { --rk1: #4fe0b8; --rk2: #158a6b; }
+.r5 { --rk1: #6eb0ff; --rk2: #2257c9; }
+.r6 { --rk1: #c191ff; --rk2: #6b37c9; }
+.r7 { --rk1: #ff7d8e; --rk2: #b9253a; }
+.r8 { --rk1: #ffe27a; --rk2: #e0447c; }
+.t1 { --tc: #d99357; --tc-tx: #e8a56b; }
+.t2 { --tc: #c4ced9; --tc-tx: #d5dde6; }
+.t3 { --tc: #f5c242; --tc-tx: #ffd257; }
+.t4 { --tc: #8fe3f0; --tc-tx: #9feefa; }
+html[data-theme="daylight"] .t1 { --tc-tx: #9a5a22; }
+html[data-theme="daylight"] .t2 { --tc: #9aa6b3; --tc-tx: #56616e; }
+html[data-theme="daylight"] .t3 { --tc: #e0a91f; --tc-tx: #8a6200; }
+html[data-theme="daylight"] .t4 { --tc: #3fb8cc; --tc-tx: #0e6f80; }
+
+/* Level emblem: a hexagon in the rank's colours */
+.gm-emblem {
+  position: relative; flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 44px;
+  clip-path: polygon(50% 0, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
+  background: linear-gradient(160deg, var(--rk1), var(--rk2));
+  color: #fff; font-weight: 800; font-size: .95rem; letter-spacing: -.02em;
+}
+.gm-emblem::before {
+  content: ""; position: absolute; inset: 3px;
+  clip-path: polygon(50% 0, 96% 25%, 96% 75%, 50% 100%, 4% 75%, 4% 25%);
+  background: linear-gradient(160deg, rgba(255,255,255,.28), rgba(0,0,0,.18) 60%);
+}
+.gm-emblem b { position: relative; text-shadow: 0 1px 2px rgba(0,0,0,.45); font-variant-numeric: tabular-nums; }
+.gm-emblem.r8 { background: linear-gradient(135deg, #ffe27a, #ff9f43 35%, #ff5b8a 65%, #8f6bff); }
+.gm-emblem-lg { width: 54px; height: 60px; font-size: 1.25rem; }
+.gm-emblem-xl { width: 84px; height: 94px; font-size: 2rem; }
+
+.gm-bar { position: relative; display: block; height: 8px; border-radius: 999px; background: var(--sf3); overflow: hidden; }
+.gm-bar > i {
+  position: absolute; inset: 0 auto 0 0; border-radius: inherit;
+  background: linear-gradient(90deg, var(--acc), #ffd257);
+  transition: width .8s cubic-bezier(.2,.9,.3,1);
+}
+.gm-bar.sm { height: 6px; }
+.gm-dim { color: var(--mute); font-size: .8rem; }
+.gm-today { color: #e0a400; font-weight: 750; font-size: .78rem; white-space: nowrap; }
+html[data-theme="daylight"] .gm-today { color: #8a6200; }
+
+/* ── Header chip: level ring + streak ── */
+.gm-chip {
+  grid-column: 1; grid-row: 1; justify-self: start;
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 3px 9px 3px 3px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--sf); color: var(--ink);
+  font: inherit; cursor: pointer;
+}
+.gm-chip:active { transform: scale(.95); }
+#navBackBtn:not([hidden]) + .gm-chip { display: none; }
+.gm-ring { position: relative; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; }
+.gm-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.gm-ring circle { fill: none; stroke-width: 3.4; }
+.gm-ring-bg { stroke: var(--sf3); }
+.gm-ring-fg { stroke: var(--rk1, var(--acc)); stroke-linecap: round; stroke-dasharray: 97.4; stroke-dashoffset: 97.4; transition: stroke-dashoffset .9s cubic-bezier(.2,.9,.3,1); }
+.gm-ring b { font-size: .8rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.gm-streak { display: inline-flex; align-items: center; gap: 3px; font-size: .85rem; font-weight: 750; color: var(--mute); }
+.gm-chip.lit .gm-streak { color: var(--ink); }
+.gm-chip.lit .gm-streak i { color: #ff8a3d; filter: drop-shadow(0 0 4px rgba(255,138,61,.55)); animation: gmFlicker 2.4s ease-in-out infinite; }
+.gm-chip.pop { animation: gmPop .6s cubic-bezier(.2,1.6,.4,1); }
+@keyframes gmFlicker { 0%, 100% { transform: scale(1) rotate(0); } 40% { transform: scale(1.12) rotate(-4deg); } 70% { transform: scale(.96) rotate(3deg); } }
+@keyframes gmPop { 0% { transform: scale(1); } 40% { transform: scale(1.22); } 100% { transform: scale(1); } }
+
+/* ── Strip at the foot of the Timesheet day card ── */
+.gm-card {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  margin: 14px 0 0; padding: 12px 2px 0;
+  border: 0; border-top: 1px solid var(--line); border-radius: 0;
+  background: none; color: var(--ink); text-align: left; font: inherit; cursor: pointer;
+}
+.gm-card:active { opacity: .75; }
+.gm-card .gm-emblem { width: 36px; height: 40px; font-size: .9rem; }
+.gm-card-mid { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.gm-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.gm-card-top b { font-size: .9rem; font-weight: 750; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gm-card-mid small, .gm-card-q small { color: var(--mute); font-size: .74rem; }
+.gm-card-q { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 5px; padding-left: 4px; }
+.gm-dots { display: flex; gap: 4px; }
+.gm-dots i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--line2); }
+.gm-dots i.on { background: #3fd0a8; border-color: #3fd0a8; box-shadow: 0 0 6px rgba(63,208,168,.6); }
+
+/* ── More: trophy room row ── */
+.gm-more .gm-emblem.li-ico { width: 38px; height: 42px; border-radius: 0; }
+.gm-more .gm-emblem.li-ico b { font-size: .9rem; }
+
+/* ── Settings ── */
+.gm-set-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 16px; border-bottom: 1px solid var(--line); }
+.gm-set-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gm-set-text b { font-size: .95rem; font-weight: 650; color: var(--ink); }
+.gm-set-text small { font-size: .8rem; color: var(--mute); }
+.gm-set-row .archive-switch { margin: 0; }
+.gm-goal { width: 76px !important; flex: 0 0 76px; text-align: center; min-height: 40px; }
+.settings-btn-icon.gm-set-ico { color: #e0a400; background: rgba(255,200,60,.14); }
+
+/* ── XP pills (never in the way: they can't be tapped) ── */
+#gmToasts {
+  position: fixed; z-index: 2600; left: 50%; transform: translateX(-50%);
+  top: calc(var(--safe-t) + var(--header-h) + 8px);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  pointer-events: none; width: max-content; max-width: calc(100vw - 24px);
+  transition: top .35s cubic-bezier(.2,1,.35,1);
+}
+/* Below a banner while one is showing */
+#gmBanner.show + #gmToasts { top: calc(var(--safe-t) + var(--header-h) + 8px + var(--gm-bn-h, 96px)); }
+.gm-toast {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 13px 7px 11px; border-radius: 999px;
+  background: var(--sf); border: 1px solid var(--line2); box-shadow: var(--shadow-lg);
+  color: var(--ink); font-size: .85rem; font-weight: 600;
+  animation: gmToastIn .35s cubic-bezier(.2,1.4,.4,1);
+  max-width: 100%;
+}
+.gm-toast span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gm-toast i { color: #ffc23d; }
+.gm-toast b { color: #e0a400; font-weight: 800; white-space: nowrap; }
+html[data-theme="daylight"] .gm-toast b, html[data-theme="daylight"] .gm-toast i { color: #9a6c00; }
+.gm-toast.out { opacity: 0; transform: translateY(-8px); transition: opacity .35s, transform .35s; }
+@keyframes gmToastIn { from { opacity: 0; transform: translateY(-10px) scale(.85); } to { opacity: 1; transform: none; } }
+
+/* ── Banners: level up, badge, streak, quests ── */
+#gmBanner {
+  position: fixed; z-index: 2650; left: 50%;
+  top: calc(var(--safe-t) + var(--header-h) + 8px);
+  width: min(440px, calc(100vw - 20px));
+  transform: translate(-50%, -140%); opacity: 0;
+  transition: transform .45s cubic-bezier(.2,1.25,.35,1), opacity .3s;
+  pointer-events: none; cursor: pointer;
+}
+#gmBanner.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.gm-bn {
+  display: flex; align-items: center; gap: 14px;
+  padding: 13px 16px; border-radius: 18px;
+  background: linear-gradient(var(--sf), var(--sf)) padding-box,
+              linear-gradient(120deg, #ffd257, var(--acc), #ff6b7d, #3fd0a8) border-box;
+  border: 2px solid transparent;
+  box-shadow: 0 14px 40px rgba(0,0,0,.45);
+}
+.gm-bn-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.gm-bn-text small { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #e0a400; }
+html[data-theme="daylight"] .gm-bn-text small { color: #8a6200; }
+.gm-bn-text b { font-size: 1.12rem; font-weight: 800; color: var(--ink); line-height: 1.2; }
+.gm-bn-text span { font-size: .84rem; color: var(--ink2); }
+.gm-bn-art { flex: 0 0 auto; display: inline-flex; animation: gmArt .7s cubic-bezier(.2,1.6,.4,1) .1s both; }
+@keyframes gmArt { from { transform: scale(.3) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.gm-bn-ico, .gm-coin {
+  width: 50px; height: 50px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; color: #fff;
+  background: linear-gradient(160deg, var(--acc), var(--acc-dk, var(--acc)));
+}
+.gm-flame { background: linear-gradient(160deg, #ffb347, #ff5b22); }
+.gm-coin { background: radial-gradient(circle at 35% 30%, #ffe58a, #f6c445 55%, #b9841a); color: #8a5c00; font-weight: 900; font-size: 1.6rem; }
+.gm-bn-level .gm-bn-art .gm-emblem, .gm-bn-welcome .gm-bn-art .gm-emblem { filter: drop-shadow(0 0 10px rgba(255,210,87,.5)); }
+
+/* ── Badge medal ── */
+.gm-medal {
+  position: relative; flex: 0 0 auto;
+  width: 50px; height: 50px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 3px solid var(--tc);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--tc) 38%, transparent), color-mix(in srgb, var(--tc) 10%, transparent) 70%);
+  color: var(--tc-tx); font-size: 1.15rem;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 18%, transparent);
+}
+.gm-medal.t4::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 50%;
+  background: linear-gradient(120deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%);
+  background-size: 250% 100%; animation: gmShine 3s linear infinite;
+}
+@keyframes gmShine { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+
+/* ── Trophy room ── */
+#gameModal .saved-materials-body { padding-top: 0; }
+.gm-hd { color: #e0a400; }
+.gm-hero {
+  display: flex; align-items: center; gap: 18px;
+  margin: 0 -16px 4px; padding: 22px 18px 20px;
+  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--rk1) 26%, transparent), transparent 60%), var(--bg1);
+  border-bottom: 1px solid var(--line);
+}
+.gm-hero .gm-emblem-xl { filter: drop-shadow(0 6px 18px color-mix(in srgb, var(--rk1) 45%, transparent)); }
+.gm-hero-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.gm-hero-text small { font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.gm-hero-text h4 { margin: 0; font-size: 1.4rem; font-weight: 850; letter-spacing: -.02em; color: var(--ink); }
+.gm-hero-text p { margin: 0; font-size: .84rem; color: var(--ink2); }
+.gm-hero .gm-bar { height: 10px; }
+.gm-sec { padding: 16px 2px; border-bottom: 1px solid var(--line); }
+.gm-sec:last-of-type { border-bottom: 0; }
+.gm-sec h5 { margin: 0 0 10px; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+.gm-sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.gm-sec p { margin: 8px 0 0; }
+
+.gm-streak-sec { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 16px; }
+.gm-streak-sec p { grid-column: 1 / -1; }
+.gm-streak-big { display: flex; align-items: center; gap: 8px; }
+.gm-streak-big i { font-size: 2rem; color: var(--line2); }
+.gm-streak-big.lit i { color: #ff8a3d; filter: drop-shadow(0 0 8px rgba(255,138,61,.6)); animation: gmFlicker 2.4s ease-in-out infinite; }
+.gm-streak-big b { font-size: 2rem; font-weight: 850; line-height: 1; font-variant-numeric: tabular-nums; }
+.gm-streak-big span { display: flex; flex-direction: column; font-size: .85rem; font-weight: 650; color: var(--ink2); line-height: 1.2; }
+.gm-streak-big span small { color: var(--mute); font-weight: 500; }
+.gm-week { display: flex; justify-content: flex-end; gap: 6px; }
+.gm-wd { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 28px; }
+.gm-wd i { font-size: .95rem; color: var(--sf3); }
+.gm-wd.on i { color: #ff8a3d; }
+.gm-wd small { font-size: .7rem; font-weight: 700; color: var(--mute); }
+.gm-wd.today small { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.gm-wd.wknd:not(.on) i { opacity: .5; }
+
+.gm-quest { display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 8px; border-radius: 14px; background: var(--sf); border: 1px solid var(--line); }
+.gm-q-ico { flex: 0 0 36px; height: 36px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; background: var(--sf3); color: var(--ink2); }
+.gm-q-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.gm-q-text b { font-size: .9rem; font-weight: 650; color: var(--ink); }
+.gm-q-text small { font-size: .74rem; color: var(--mute); }
+.gm-q-xp { flex: 0 0 auto; font-weight: 800; font-size: .82rem; color: #e0a400; }
+html[data-theme="daylight"] .gm-q-xp { color: #8a6200; }
+.gm-quest.done { border-color: rgba(63,208,168,.45); background: color-mix(in srgb, #3fd0a8 8%, var(--sf)); }
+.gm-quest.done .gm-q-ico { background: #3fd0a8; color: #06281f; }
+.gm-quest.done .gm-bar > i { background: #3fd0a8; }
+.gm-quest.done .gm-q-xp { color: var(--mute); text-decoration: line-through; }
+
+.gm-week-sec { display: flex; align-items: center; gap: 16px; }
+.gm-wring { flex: 0 0 86px; width: 86px; height: 86px; transform: rotate(-90deg); }
+.gm-wring circle { fill: none; stroke-width: 10; }
+.gm-wring .bg { stroke: var(--sf3); }
+.gm-wring .fg { stroke: var(--acc); stroke-linecap: round; transition: stroke-dashoffset .9s cubic-bezier(.2,.9,.3,1); }
+.gm-week-sec h5 { margin-bottom: 4px; }
+.gm-wk-big { font-size: 1.5rem; font-weight: 850; color: var(--ink); }
+
+.gm-badge-info {
+  display: flex; align-items: center; gap: 12px; min-height: 64px;
+  padding: 10px 12px; margin-bottom: 12px; border-radius: 14px;
+  background: var(--sf); border: 1px solid var(--line);
+}
+.gm-badge-info > span:not(.gm-medal) { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 auto; }
+.gm-badge-info b { color: var(--ink); }
+.gm-badge-info .gm-bar { max-width: 220px; }
+.gm-badge-info.flash { animation: gmFlash .4s ease; }
+@keyframes gmFlash { from { transform: scale(.97); opacity: .6; } to { transform: none; opacity: 1; } }
+.gm-tier { font-style: normal; font-size: .74rem; font-weight: 750; color: var(--tc-tx); margin-left: 4px; }
+.gm-got { color: #3fd0a8; font-size: .8rem; font-weight: 700; }
+html[data-theme="daylight"] .gm-got { color: #0f7a5c; }
+.gm-bgroup h6 { margin: 12px 0 8px; font-size: .8rem; font-weight: 700; color: var(--ink2); }
+.gm-badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+.gm-badge {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  min-height: 0; padding: 10px 4px 8px; border-radius: 14px;
+  background: transparent; border: 1px solid transparent; color: var(--ink);
+  font: inherit; cursor: pointer;
+}
+.gm-badge small { font-size: .72rem; font-weight: 650; text-align: center; line-height: 1.2; color: var(--ink2); }
+.gm-badge:not(.got) .gm-medal { filter: grayscale(1); opacity: .35; border-style: dashed; box-shadow: none; }
+.gm-badge:not(.got) small { color: var(--mute); }
+.gm-badge.got small { color: var(--ink); }
+.gm-badge.picked { background: var(--sf); border-color: var(--line2); }
+.gm-badge:active { transform: scale(.94); }
+
+.gm-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gm-stat { display: flex; flex-direction: column; gap: 2px; padding: 11px 12px; border-radius: 13px; background: var(--sf); border: 1px solid var(--line); min-width: 0; }
+.gm-stat i { color: var(--acc-tx, var(--acc)); font-size: .9rem; }
+.gm-stat b { font-size: 1.12rem; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.gm-stat small { font-size: .72rem; color: var(--mute); }
+
+.gm-ranks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.gm-ranks li { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 13px; border: 1px solid transparent; }
+.gm-ranks li .gm-emblem { width: 30px; height: 34px; font-size: .75rem; }
+.gm-ranks li > span:not(.gm-emblem) { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+.gm-ranks li b { font-size: .92rem; color: var(--ink); }
+.gm-ranks li small { font-size: .74rem; color: var(--mute); }
+.gm-ranks li.now { background: var(--sf); border-color: var(--line2); }
+.gm-ranks li.now em { font-style: normal; font-size: .72rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--acc); color: var(--on-acc); }
+.gm-ranks li.next { opacity: .55; }
+.gm-ranks li.next .gm-emblem { filter: grayscale(.85); }
+.gm-ranks li > i { color: var(--mute); }
+.gm-ranks li.past > i { color: #3fd0a8; }
+
+.gm-rules { list-style: none; margin: 0; padding: 0; }
+.gm-rules li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: .88rem; color: var(--ink2); }
+.gm-rules li b { color: #e0a400; white-space: nowrap; }
+html[data-theme="daylight"] .gm-rules li b { color: #8a6200; }
+.gm-room-foot { display: flex; justify-content: center; padding: 6px 0 4px; }
+
+/* Confetti */
+#gmFx { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2700; pointer-events: none; display: none; }
+#gmFx.on { display: block; }
+
+/* Game turned off: none of it shows */
+body.game-off #gmChip, body.game-off #gmCard, body.game-off .gm-more, body.game-off #gmToasts,
+body.game-off #gmBanner, body.game-off #gmFx, body.game-off #gmOpenRoom { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-chip.pop, .gm-bn-art, .gm-toast, .gm-medal.t4::after, .gm-streak-big.lit i, .gm-chip.lit .gm-streak i { animation: none !important; }
+  #gmBanner { transition: opacity .2s; transform: translate(-50%, 0); }
+}
+@media (min-width: 700px) {
+  .gm-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
     </style>
   </head>
   <body>
@@ -3289,6 +3598,10 @@ html[data-theme="daylight"] .rt-card.cool { border-left-color: #0b7285; }
     <!-- ═══ App bar ═══ -->
     <header id="appHeader">
       <button type="button" id="navBackBtn" class="ah-btn ah-back" aria-label="Back" hidden><i class="fas fa-chevron-left"></i><span id="navBackLabel">Back</span></button>
+      <button type="button" id="gmChip" class="gm-chip" aria-label="Your level and streak. Open the trophy room">
+        <span class="gm-ring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="gm-ring-bg" cx="18" cy="18" r="15.5"/><circle class="gm-ring-fg" id="gmRingFg" cx="18" cy="18" r="15.5"/></svg><b id="gmChipLv">1</b></span>
+        <span class="gm-streak"><i class="fas fa-fire"></i><b id="gmChipStreakN">0</b></span>
+      </button>
       <div class="ah-title">
         <span class="ah-name" id="screenTitle">Timesheet</span>
         <span class="ah-sub" id="screenSub"></span>
@@ -3365,6 +3678,32 @@ html[data-theme="daylight"] .rt-card.cool { border-left-color: #0b7285; }
                 <button type="button" id="qtiAiDelBtn" class="btn btn-ghost btn-sm"><i class="fas fa-trash-can"></i> Remove key</button>
               </div>
             </div>
+          </div>
+        </div>
+
+        <div class="set-group" id="gmSettings">
+          <div class="set-label">Game</div>
+          <div class="set-card">
+            <div class="gm-set-row">
+              <span class="gm-set-text"><b>Levels, streaks and badges</b><small>Earn XP for the work you log. Turn off to hide all of it.</small></span>
+              <label class="archive-switch" aria-label="Levels, streaks and badges"><input type="checkbox" id="gmOnToggle"><span class="archive-slider"></span></label>
+            </div>
+            <div class="gm-set-row">
+              <span class="gm-set-text"><b>Sound effects</b><small>Short sounds for XP, payments and level-ups</small></span>
+              <label class="archive-switch" aria-label="Sound effects"><input type="checkbox" id="gmSoundToggle"><span class="archive-slider"></span></label>
+            </div>
+            <div class="gm-set-row">
+              <span class="gm-set-text"><b>Weekly hours goal</b><small>Fills the ring in the trophy room</small></span>
+              <input type="number" id="gmGoal" class="gm-goal" min="1" max="100" step="1" inputmode="numeric" aria-label="Weekly hours goal">
+            </div>
+            <button type="button" class="settings-btn" id="gmOpenRoom">
+              <span class="settings-btn-icon gm-set-ico"><i class="fas fa-trophy"></i></span>
+              <span class="settings-btn-text">
+                <span class="settings-btn-title">Trophy room</span>
+                <span class="settings-btn-desc">Level, streak, quests, badges and career stats</span>
+              </span>
+              <span class="settings-btn-arrow"><i class="fas fa-chevron-right"></i></span>
+            </button>
           </div>
         </div>
 
@@ -4007,6 +4346,20 @@ html[data-theme="daylight"] .rt-card.cool { border-left-color: #0b7285; }
     </div>
 
 
+    <!-- ═══ Game: trophy room and celebrations ═══ -->
+    <div id="gameModal" class="saved-materials-modal" aria-hidden="true" role="dialog" aria-labelledby="gmTitle">
+      <div class="saved-materials-panel">
+        <div class="saved-materials-header">
+          <h3><i class="fas fa-trophy gm-hd"></i> <span id="gmTitle">Trophy room</span></h3>
+          <button type="button" id="gmCloseBtn" class="sheet-close" aria-label="Close"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div class="saved-materials-body" id="gmRoom"></div>
+      </div>
+    </div>
+    <canvas id="gmFx" aria-hidden="true"></canvas>
+    <div id="gmBanner" role="status" aria-live="polite" title="Open the trophy room"></div>
+    <div id="gmToasts" aria-live="polite"></div>
+
     <main id="screens">
 
 
@@ -4033,6 +4386,7 @@ html[data-theme="daylight"] .rt-card.cool { border-left-color: #0b7285; }
           <div id="totalTime"><span class="tt-label">Total time</span><span class="tt-val">0.00 hrs</span></div>
           <div class="hero-stats" id="heroStats"></div>
         </div>
+        <button type="button" id="gmCard" class="gm-card" aria-label="Your level and daily quests. Open the trophy room"></button>
       </div>
 
       <div id="jobTimerBox" class="card timer-card">
@@ -4721,6 +5075,13 @@ html[data-theme="daylight"] .rt-card.cool { border-left-color: #0b7285; }
 
     <!-- ═══════════════════════ MORE ═══════════════════════ -->
     <div id="moreTab" class="tab-panel" data-title="More">
+      <div class="card list-card gm-more">
+        <button type="button" class="list-item" id="gmMore">
+          <span class="li-ico gm-emblem r0" id="gmMoreEmblem"><b>1</b></span>
+          <span class="li-text"><b>Trophy room</b><small id="gmMoreSub">Your level, streak, quests and badges</small></span>
+          <i class="fas fa-chevron-right li-chev"></i>
+        </button>
+      </div>
       <div class="ms-label">Follow up</div>
       <div class="card list-card">
         <button type="button" class="list-item" id="moreMoney">
@@ -16379,7 +16740,7 @@ html[data-theme="daylight"] .rt-card.cool { border-left-color: #0b7285; }
       // file doesn't have these, so restoring one must leave them alone.
       const APP_STORAGE_KEYS_V2 = ['materialsTemplates_v1', 'jobChecklistsSaved', 'savedEmployeeName', 'defaultServiceCharge', 'pipeLayoutLabels',
         'invoiceSession', 'jobFormDraft', 'jobChecklistDraft', 'plenumDraft', 'pipeLayoutDraft'];
-      const APP_STORAGE_KEYS_V3 = ['refrigerantLog', 'refrigerantPrefs'];
+      const APP_STORAGE_KEYS_V3 = ['refrigerantLog', 'refrigerantPrefs', 'betaGame'];
       const ALL_BACKUP_KEYS = APP_STORAGE_KEYS.concat(APP_STORAGE_KEYS_V2, APP_STORAGE_KEYS_V3);
       // The file lists the keys it knows (payload.keys), so restoring it leaves
       // anything added to the app later alone. New keys: add them to a list above.
@@ -23557,6 +23918,751 @@ html[data-theme="daylight"] .rt-card.cool { border-left-color: #0b7285; }
         refreshSummaries();
         afterNav(current, null);
         updateBackupNotes();
+      });
+    })();
+    </script>
+
+    <!-- ═══ Beta game: levels, ranks, streaks, daily quests and badges ═══ -->
+    <script type="text/x-after-store">
+    /* ═══ Beta game: levels, ranks, streaks, daily quests and badges ═══
+       Reads the app's own saved data and never changes it. Points come from
+       the jobs, invoices and logs already saved, so they come back with a
+       backup. Its own state (betaGame) only holds what can't be worked out:
+       badges already earned, quest points, and its settings. */
+    (function () {
+      'use strict';
+      const $ = id => document.getElementById(id);
+      const KV = () => (window.AppStore && window.AppStore.kv) || localStorage;
+      const KEY = 'betaGame';
+      // Saves to these keys change the score
+      const WATCH = new Set(['timesheetData', 'timesheetArchive', 'savedInvoices', 'refrigerantLog', 'redTagRecords',
+        'equipmentRecords', 'plenumDesigns', 'pipeLayouts', 'lastBackupDate']);
+      const pad2 = n => String(n).padStart(2, '0');
+      const ymd = d => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      const parseYmd = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+      const hm = s => { const m = /^(\d{1,2}):(\d{2})/.exec(s || ''); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+      const h = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const num = n => Math.round(n || 0).toLocaleString();
+      const money = n => '$' + Math.round(n || 0).toLocaleString();
+      const cents = n => '$' + (+n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const hrs = m => { m = Math.round(m || 0); const H = Math.floor(m / 60), M = m % 60; return H ? (M ? `${H}h ${M}m` : `${H}h`) : `${M}m`; };
+      const count = v => Array.isArray(v) ? v.length : (v && typeof v === 'object' ? Object.keys(v).length : 0);
+      const readJson = (k, d) => { try { const v = JSON.parse(KV().getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
+      const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const ROMAN = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+      const roman = n => { let s = ''; if (n >= 40) return String(n); ROMAN.forEach(([v, r]) => { while (n >= v) { s += r; n -= v; } }); return s; };
+
+      // ── State ───────────────────────────────────────────────────────────
+      const DEFAULTS = { v: 1, on: true, sound: false, goal: 40, last: null, xpLast: 0, earned: {}, questXp: 0, sweeps: 0, best: 0, day: null, welcomed: false };
+      function loadState() {
+        const s = readJson(KEY, null);
+        const st = Object.assign({}, DEFAULTS, s && typeof s === 'object' ? s : {});
+        if (!st.earned || typeof st.earned !== 'object') st.earned = {};
+        return st;
+      }
+      let S = loadState();
+      let lastSaved = null;
+      function save() { try { lastSaved = JSON.stringify(S); KV().setItem(KEY, lastSaved); } catch (e) {} }
+      // Restoring a backup writes betaGame from outside: take that one
+      function syncExternal() {
+        try { const raw = KV().getItem(KEY); if (raw && lastSaved !== null && raw !== lastSaved) { S = loadState(); lastSaved = raw; } } catch (e) {}
+      }
+
+      // ── Levels and ranks ────────────────────────────────────────────────
+      // Level n needs 100·(n−1)² XP: quick at first, slower later.
+      const xpFor = lv => 100 * (lv - 1) * (lv - 1);
+      const levelOf = xp => Math.max(1, Math.floor(1 + Math.sqrt(Math.max(0, xp) / 100)));
+      const RANKS = ['Rookie', 'Apprentice', 'Journeyman', 'Service Tech', 'Senior Tech', 'Lead Tech', 'Master Tech', 'Field Legend', 'Hall of Fame'];
+      function rankOf(lv) {
+        const i = Math.min(RANKS.length - 1, Math.floor((lv - 1) / 3));
+        const tier = i === RANKS.length - 1 ? lv - 24 : (lv - 1) % 3 + 1;
+        return { i, name: RANKS[i], tier, title: RANKS[i] + ' ' + roman(tier) };
+      }
+      function levelInfo(xp) {
+        const lv = levelOf(xp), cur = xpFor(lv), next = xpFor(lv + 1), rank = rankOf(lv);
+        const nextRankLv = rank.i < RANKS.length - 1 ? (rank.i + 1) * 3 + 1 : null;
+        return { xp, lv, cur, next, rank, pct: Math.max(0, Math.min(100, (xp - cur) / (next - cur) * 100)), toNext: next - xp,
+          nextRank: nextRankLv ? { lv: nextRankLv, name: RANKS[rank.i + 1] } : null };
+      }
+      const emblem = (lv, cls) => `<span class="gm-emblem r${rankOf(lv).i}${cls ? ' ' + cls : ''}"><b>${lv}</b></span>`;
+
+      // ── XP: worked out from what is saved ───────────────────────────────
+      const XP_EACH = { jobs: 25, days: 20, desc: 5, sent: 40, payments: 30, quotes: 20, won: 60, signed: 15,
+        refrig: 30, redTags: 30, units: 20, reminders: 10, plenums: 40, pipes: 40 };
+      function baseXp(c) {
+        if (!c) return 0;
+        let x = Math.floor((c.min || 0) / 6) + Math.floor((c.invoiced || 0) / 25) + Math.floor((c.collected || 0) / 25);
+        Object.keys(XP_EACH).forEach(k => { x += (c[k] || 0) * XP_EACH[k]; });
+        return x;
+      }
+      const TIER = { 1: { name: 'Bronze', xp: 50 }, 2: { name: 'Silver', xp: 150 }, 3: { name: 'Gold', xp: 400 }, 4: { name: 'Platinum', xp: 1000 } };
+      const badgeXp = () => BADGES.reduce((s, b) => s + (S.earned[b.id] ? TIER[b.tier].xp : 0), 0);
+      const totalXp = c => baseXp(c) + badgeXp() + (S.questXp || 0);
+
+      // ── Badges ──────────────────────────────────────────────────────────
+      // k/n: earned when stat k reaches n. unit: how progress reads.
+      const BADGES = [
+        { g: 'Work', id: 'job1', name: 'Clocked In', icon: 'fa-play', tier: 1, desc: 'Log your first job', k: 'jobs', n: 1 },
+        { g: 'Work', id: 'job10', name: 'Warmed Up', icon: 'fa-fire-flame-curved', tier: 1, desc: 'Log 10 jobs', k: 'jobs', n: 10 },
+        { g: 'Work', id: 'job100', name: 'Century', icon: 'fa-medal', tier: 2, desc: 'Log 100 jobs', k: 'jobs', n: 100 },
+        { g: 'Work', id: 'job500', name: 'Workhorse', icon: 'fa-helmet-safety', tier: 3, desc: 'Log 500 jobs', k: 'jobs', n: 500 },
+        { g: 'Work', id: 'job1000', name: 'Van Legend', icon: 'fa-truck-fast', tier: 4, desc: 'Log 1,000 jobs', k: 'jobs', n: 1000 },
+        { g: 'Work', id: 'hr100', name: 'Hundred Hours', icon: 'fa-clock', tier: 1, desc: 'Put 100 hours on the clock', k: 'min', n: 6000, unit: 'h' },
+        { g: 'Work', id: 'hr500', name: 'Overtime Hero', icon: 'fa-hourglass-half', tier: 2, desc: 'Put 500 hours on the clock', k: 'min', n: 30000, unit: 'h' },
+        { g: 'Work', id: 'hr2000', name: 'Year on the Tools', icon: 'fa-toolbox', tier: 3, desc: 'Put 2,000 hours on the clock', k: 'min', n: 120000, unit: 'h' },
+        { g: 'Work', id: 'day30', name: 'Regular', icon: 'fa-calendar-check', tier: 2, desc: 'Work 30 days', k: 'days', n: 30 },
+        { g: 'Work', id: 'day250', name: 'Full Season', icon: 'fa-calendar-days', tier: 3, desc: 'Work 250 days', k: 'days', n: 250 },
+        { g: 'Work', id: 'hat3', name: 'Hat Trick', icon: 'fa-bolt', tier: 1, desc: 'Log 3 jobs in one day', k: 'maxDayJobs', n: 3 },
+        { g: 'Work', id: 'five5', name: 'Five-Alarm Day', icon: 'fa-fire', tier: 2, desc: 'Log 5 jobs in one day', k: 'maxDayJobs', n: 5 },
+        { g: 'Work', id: 'long10', name: 'Long Haul', icon: 'fa-mountain', tier: 2, desc: 'Work 10 hours in one day', k: 'maxDayMin', n: 600, unit: 'h' },
+        { g: 'Work', id: 'early', name: 'Early Bird', icon: 'fa-sun', tier: 1, desc: 'Start a job before 7 AM', k: 'early', n: 1 },
+        { g: 'Work', id: 'late', name: 'Night Shift', icon: 'fa-moon', tier: 1, desc: 'Work past 9 PM', k: 'late', n: 1 },
+        { g: 'Work', id: 'weekend', name: 'Weekend Warrior', icon: 'fa-mug-hot', tier: 1, desc: 'Work on a Saturday or Sunday', k: 'weekend', n: 1 },
+        { g: 'Streaks', id: 'str5', name: 'On a Roll', icon: 'fa-fire', tier: 1, desc: 'Work 5 weekdays in a row', k: 'best', n: 5 },
+        { g: 'Streaks', id: 'str10', name: 'Two-Week Fire', icon: 'fa-fire-flame-curved', tier: 2, desc: 'Work 10 weekdays in a row', k: 'best', n: 10 },
+        { g: 'Streaks', id: 'str20', name: 'Month on Fire', icon: 'fa-fire-flame-simple', tier: 3, desc: 'Work 20 weekdays in a row', k: 'best', n: 20 },
+        { g: 'Streaks', id: 'str60', name: 'Unstoppable', icon: 'fa-infinity', tier: 4, desc: 'Work 60 weekdays in a row', k: 'best', n: 60 },
+        { g: 'Paperwork and money', id: 'desc25', name: 'Storyteller', icon: 'fa-feather-pointed', tier: 1, desc: 'Write a full description (40+ letters) on 25 jobs', k: 'desc', n: 25 },
+        { g: 'Paperwork and money', id: 'sign1', name: 'Signed, Sealed', icon: 'fa-signature', tier: 1, desc: 'Get a customer signature on an invoice', k: 'signed', n: 1 },
+        { g: 'Paperwork and money', id: 'inv1', name: 'Paper Trail', icon: 'fa-file-invoice-dollar', tier: 1, desc: 'Send your first invoice', k: 'sent', n: 1 },
+        { g: 'Paperwork and money', id: 'inv50', name: 'Billing Machine', icon: 'fa-receipt', tier: 2, desc: 'Send 50 invoices', k: 'sent', n: 50 },
+        { g: 'Paperwork and money', id: 'amt10k', name: 'Five Figures', icon: 'fa-sack-dollar', tier: 2, desc: 'Invoice $10,000 in total', k: 'invoiced', n: 10000, unit: '$' },
+        { g: 'Paperwork and money', id: 'amt100k', name: 'Six Figures', icon: 'fa-gem', tier: 4, desc: 'Invoice $100,000 in total', k: 'invoiced', n: 100000, unit: '$' },
+        { g: 'Paperwork and money', id: 'paid1', name: 'Cha-Ching', icon: 'fa-coins', tier: 1, desc: 'Record your first payment', k: 'payments', n: 1 },
+        { g: 'Paperwork and money', id: 'col25k', name: 'Money Magnet', icon: 'fa-hand-holding-dollar', tier: 3, desc: 'Collect $25,000 in payments', k: 'collected', n: 25000, unit: '$' },
+        { g: 'Paperwork and money', id: 'square', name: 'All Square', icon: 'fa-scale-balanced', tier: 2, desc: 'Send 5 or more invoices and have nothing owing',
+          test: c => c.sent >= 5 && c.owingN === 0, prog: c => [Math.min(c.sent, 5), 5] },
+        { g: 'Paperwork and money', id: 'won1', name: 'Closer', icon: 'fa-handshake', tier: 1, desc: 'Have a customer say yes to a quote', k: 'won', n: 1 },
+        { g: 'Paperwork and money', id: 'won10', name: 'Deal Maker', icon: 'fa-crown', tier: 3, desc: 'Win 10 quotes', k: 'won', n: 10 },
+        { g: 'Tools', id: 'rl1', name: 'By the Book', icon: 'fa-snowflake', tier: 1, desc: 'Save a refrigerant record', k: 'refrig', n: 1 },
+        { g: 'Tools', id: 'rl25', name: 'Gas Guardian', icon: 'fa-shield-halved', tier: 3, desc: 'Save 25 refrigerant records', k: 'refrig', n: 25 },
+        { g: 'Tools', id: 'tag1', name: 'Safety First', icon: 'fa-triangle-exclamation', tier: 1, desc: 'Write a red tag', k: 'redTags', n: 1 },
+        { g: 'Tools', id: 'unit1', name: 'Nameplate Reader', icon: 'fa-screwdriver-wrench', tier: 1, desc: 'Save a unit in Equipment', k: 'units', n: 1 },
+        { g: 'Tools', id: 'unit25', name: 'Walking Encyclopedia', icon: 'fa-book', tier: 2, desc: 'Save 25 units in Equipment', k: 'units', n: 25 },
+        { g: 'Tools', id: 'rem1', name: 'Call Ahead', icon: 'fa-bell', tier: 1, desc: 'Set a service reminder on a unit', k: 'reminders', n: 1 },
+        { g: 'Tools', id: 'plen1', name: 'Tin Knocker', icon: 'fa-cube', tier: 1, desc: 'Save a plenum layout', k: 'plenums', n: 1 },
+        { g: 'Tools', id: 'pipe1', name: 'Pipe Dreams', icon: 'fa-route', tier: 1, desc: 'Save a pipe layout', k: 'pipes', n: 1 },
+        { g: 'Tools', id: 'backup', name: 'Safe and Sound', icon: 'fa-cloud-arrow-up', tier: 1, desc: 'Back up your data', k: 'backedUp', n: 1 },
+        { g: 'Quests', id: 'sweep1', name: 'Clean Sweep', icon: 'fa-broom', tier: 1, desc: 'Finish all three daily quests', k: 'sweeps', n: 1 },
+        { g: 'Quests', id: 'sweep10', name: 'Quest Master', icon: 'fa-hat-wizard', tier: 2, desc: 'Get 10 clean sweeps', k: 'sweeps', n: 10 },
+        { g: 'Quests', id: 'sweep50', name: 'Quest Legend', icon: 'fa-dragon', tier: 4, desc: 'Get 50 clean sweeps', k: 'sweeps', n: 50 }
+      ];
+      const qualifies = (b, c) => b.test ? !!b.test(c) : (c[b.k] || 0) >= b.n;
+      function badgeProgress(b, c) {
+        if (b.prog) return b.prog(c);
+        return [Math.min(c[b.k] || 0, b.n), b.n];
+      }
+      const fmtUnit = (v, unit) => unit === 'h' ? num(Math.floor(v / 60)) + ' h' : unit === '$' ? money(v) : num(v);
+
+      // ── Daily quests: three a day, one of each kind ─────────────────────
+      const QUESTS = {
+        work: [
+          { id: 'w3jobs', title: 'Log 3 jobs', icon: 'fa-list-check', goal: 3, val: q => q.t.jobs },
+          { id: 'w6h', title: 'Clock 6 hours', icon: 'fa-clock', goal: 360, val: q => q.t.min, unit: 'm' },
+          { id: 'w8h', title: 'Put in a full 8-hour day', icon: 'fa-helmet-safety', goal: 480, val: q => q.t.min, unit: 'm' },
+          { id: 'w2desc', title: 'Write up 2 jobs with descriptions', icon: 'fa-pen', goal: 2, val: q => q.t.desc },
+          { id: 'wearly', title: 'Start a job before 8 AM', icon: 'fa-sun', goal: 1, val: q => (q.t.earliest != null && q.t.earliest < 480 ? 1 : 0) }
+        ],
+        money: [
+          { id: 'msend', title: 'Send an invoice', icon: 'fa-file-invoice-dollar', goal: 1, val: q => q.ev.sent || 0 },
+          { id: 'mpaid', title: 'Record a payment', icon: 'fa-coins', goal: 1, val: q => q.t.payments, when: q => q.c.owingN > 0 },
+          { id: 'mquote', title: 'Send a customer quote', icon: 'fa-handshake', goal: 1, val: q => q.ev.quotes || 0 },
+          { id: 'msign', title: 'Get a customer signature', icon: 'fa-signature', goal: 1, val: q => q.ev.signed || 0 }
+        ],
+        care: [
+          { id: 'cbackup', title: 'Back up your data', icon: 'fa-cloud-arrow-up', goal: 1, val: q => (q.t.backup ? 1 : 0), when: q => !q.t.backup },
+          { id: 'cunit', title: 'Save a unit in Equipment', icon: 'fa-screwdriver-wrench', goal: 1, val: q => q.ev.units || 0 },
+          { id: 'crefrig', title: 'Log refrigerant', icon: 'fa-snowflake', goal: 1, val: q => q.t.refrig, when: q => q.c.refrig > 0 },
+          { id: 'crem', title: 'Set a service reminder', icon: 'fa-bell', goal: 1, val: q => q.ev.reminders || 0, when: q => q.c.units > 0 },
+          { id: 'cdescall', title: 'Describe every job you log today (2 or more)', icon: 'fa-feather-pointed', goal: 1, val: q => (q.t.jobs >= 2 && q.t.allDesc ? 1 : 0) }
+        ]
+      };
+      const QUEST_BY_ID = {};
+      Object.values(QUESTS).forEach(list => list.forEach(Q => { QUEST_BY_ID[Q.id] = Q; }));
+      const QUEST_XP = 50, SWEEP_XP = 100;
+      function seeded(str) {
+        let x = 2166136261;
+        for (let i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = Math.imul(x, 16777619); }
+        return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return ((x >>> 0) % 10000) / 10000; };
+      }
+      function pickQuests(date, q) {
+        const rnd = seeded('quests-' + date);
+        return ['work', 'money', 'care'].map(kind => {
+          const ok = QUESTS[kind].filter(Q => !Q.when || Q.when(q));
+          const list = ok.length ? ok : QUESTS[kind];
+          return list[Math.floor(rnd() * list.length)].id;
+        });
+      }
+      const questQ = q => ({ t: q.t, c: q.c, ev: (S.day && S.day.ev) || {} });
+      const questVal = (Q, q) => Math.max(0, Q.val(questQ(q)) || 0);
+      const questText = (Q, v) => Q.unit === 'm' ? `${hrs(Math.min(v, Q.goal))} of ${hrs(Q.goal)}` : `${Math.min(v, Q.goal)} of ${Q.goal}`;
+
+      // ── Stats from the saved data ───────────────────────────────────────
+      function minutesOf(e) {
+        const a = hm(e.timeIn), b = hm(e.timeOut);
+        if (a == null || b == null) return 0;
+        let d = b - a;
+        if (d < 0) d += 1440;
+        return d > 0 && d < 1440 ? d : 0;
+      }
+      function compute() {
+        const now = new Date(), today = ymd(now);
+        const mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+        const weekStart = ymd(mon), sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+        const weekEnd = ymd(sun);
+        const ts = readJson('timesheetData', {}), arch = readJson('timesheetArchive', []);
+        const days = Array.isArray(arch) ? arch : Object.values(arch || {});
+        const list = [], seen = new Set();
+        const add = (e, fallback) => {
+          if (!e || typeof e !== 'object') return;
+          const date = e.dateStr || fallback || '';
+          const k = e.id || `${date}|${e.timeIn}|${e.jobName}`;
+          if (seen.has(k)) return;
+          seen.add(k);
+          list.push({ e, date });
+        };
+        (Array.isArray(ts) ? ts : (ts && ts.entries) || []).forEach(e => add(e, ts && ts.date));
+        days.forEach(d => ((d && d.entries) || []).forEach(e => add(e, d.date)));
+
+        const c = { jobs: 0, min: 0, desc: 0, early: 0, late: 0, weekend: 0, maxDayMin: 0, maxDayJobs: 0, days: 0, archDays: days.length,
+          sent: 0, invoiced: 0, payments: 0, collected: 0, quotes: 0, won: 0, owingN: 0, owing: 0, signed: 0,
+          refrig: 0, redTags: 0, units: 0, reminders: 0, plenums: 0, pipes: 0, backedUp: 0 };
+        const t = { jobs: 0, min: 0, desc: 0, allDesc: true, earliest: null, payments: 0, refrig: 0, backup: false, weekMin: 0, weekJobs: 0, lastDay: null };
+        const perDay = new Map();
+        list.forEach(({ e, date }) => {
+          const m = minutesOf(e), d = String(e.description || '').trim();
+          if (!m && !String(e.jobName || '').trim() && !d) return;   // an empty row
+          c.jobs++; c.min += m;
+          if (d.length >= 40) c.desc++;
+          const tin = hm(e.timeIn), tout = hm(e.timeOut);
+          if (tin != null && tin < 420) c.early++;
+          if (tout != null && (tout >= 1260 || (tin != null && tout < tin))) c.late++;
+          const dt = parseYmd(date);
+          if (dt && (dt.getDay() === 0 || dt.getDay() === 6)) c.weekend++;
+          if (date) { const p = perDay.get(date) || { min: 0, jobs: 0 }; p.min += m; p.jobs++; perDay.set(date, p); }
+          if (date === today) {
+            t.jobs++; t.min += m;
+            if (d.length >= 20) t.desc++; else t.allDesc = false;
+            if (tin != null && (t.earliest == null || tin < t.earliest)) t.earliest = tin;
+          }
+          if (date >= weekStart && date <= weekEnd) { t.weekMin += m; t.weekJobs++; }
+        });
+        perDay.forEach(p => { c.maxDayMin = Math.max(c.maxDayMin, p.min); c.maxDayJobs = Math.max(c.maxDayJobs, p.jobs); });
+        c.days = perDay.size;
+        // The day most recently put in the archive (for "Day wrapped")
+        let newest = null;
+        days.forEach(d => { if (d && (!newest || String(d.archivedAt || '') > String(newest.archivedAt || ''))) newest = d; });
+        if (newest) {
+          const es = (newest.entries || []);
+          t.lastDay = { date: newest.date, jobs: es.length, min: es.reduce((s, e) => s + minutesOf(e || {}), 0) };
+        }
+
+        Object.values(readJson('savedInvoices', {}) || {}).forEach(inv => {
+          if (!inv || typeof inv !== 'object') return;
+          let paid = 0;
+          (Array.isArray(inv.payments) ? inv.payments : []).forEach(p => {
+            const a = +(p && p.amount) || 0;
+            if (a > 0) { c.payments++; c.collected += a; paid += a; if (p.date === today) t.payments++; }
+          });
+          if (inv.status === 'invoiced') {
+            c.sent++;
+            const tot = +inv.total || 0;
+            c.invoiced += tot;
+            if (inv.total != null && tot - paid > 0.005) { c.owingN++; c.owing += tot - paid; }
+          }
+          if (inv.quote) { c.quotes++; if (inv.quote.accepted) c.won++; }
+          if (inv.signature) c.signed++;
+        });
+        const rl = readJson('refrigerantLog', []);
+        if (Array.isArray(rl)) { c.refrig = rl.length; t.refrig = rl.filter(r => r && r.date === today).length; }
+        c.redTags = count(readJson('redTagRecords', []));
+        Object.values(readJson('equipmentRecords', {}) || {}).forEach(r => ((r && Array.isArray(r.units)) ? r.units : []).forEach(u => {
+          c.units++;
+          if (u && u.nextService) c.reminders++;
+        }));
+        c.plenums = count(readJson('plenumDesigns', null));
+        c.pipes = count(readJson('pipeLayouts', null));
+        const lb = KV().getItem('lastBackupDate');
+        if (lb) { c.backedUp = 1; const d = new Date(lb); t.backup = !isNaN(d) && ymd(d) === today; }
+        return { c, t, dates: [...perDay.keys()], today, weekStart };
+      }
+
+      // Weekdays in a row with work logged. Weekends never break it; today
+      // counts as soon as a job is in, and doesn't break it before it ends.
+      function streakOf(dates, today) {
+        const set = new Set(dates);
+        if (!set.size) return 0;
+        const first = dates.reduce((a, b) => (a < b ? a : b));
+        const d = parseYmd(today);
+        if (!set.has(today)) d.setDate(d.getDate() - 1);
+        let n = 0;
+        for (let i = 0; i < 4000; i++) {
+          const k = ymd(d), wd = d.getDay();
+          if (k < first) break;
+          if (set.has(k)) n++;
+          else if (wd !== 0 && wd !== 6) break;
+          d.setDate(d.getDate() - 1);
+        }
+        return n;
+      }
+
+      // ── Sound (synthesised, off unless turned on) and buzz ──────────────
+      let actx = null;
+      function audio() {
+        if (!actx) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; actx = new A(); }
+        if (actx.state === 'suspended') actx.resume().catch(() => {});
+        return actx;
+      }
+      const SFX = {
+        xp: [[880, .07, 'triangle', .07], [1320, .12, 'triangle', .07]],
+        quest: [[660, .08, 'triangle', .09], [990, .18, 'triangle', .09]],
+        coin: [[988, .06, 'square', .045], [1319, .32, 'square', .045]],
+        badge: [[784, .09, 'triangle', .1], [988, .09, 'triangle', .1], [1175, .3, 'triangle', .1]],
+        level: [[523, .11, 'sawtooth', .05], [659, .11, 'sawtooth', .05], [784, .11, 'sawtooth', .05], [1047, .42, 'triangle', .1]]
+      };
+      function sfx(name, force) {
+        if (!force && (!S.sound || !S.on)) return;
+        try {
+          const ctx = audio(); if (!ctx) return;
+          let t0 = ctx.currentTime + .02;
+          (SFX[name] || []).forEach(([f, dur, type, vol]) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = type; o.frequency.value = f;
+            g.gain.setValueAtTime(0, t0);
+            g.gain.linearRampToValueAtTime(vol, t0 + .012);
+            g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(t0); o.stop(t0 + dur + .03);
+            t0 += dur * .78;
+          });
+        } catch (e) {}
+      }
+      const buzz = p => { try { if (S.on && navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+
+      // ── Confetti and coins ──────────────────────────────────────────────
+      let fxRaf = 0, parts = [];
+      function burst(kind) {
+        if (reduceMotion || !S.on) return;
+        const cv = $('gmFx'); if (!cv || !cv.getContext) return;
+        const dpr = Math.min(2, window.devicePixelRatio || 1), W = window.innerWidth, H = window.innerHeight;
+        if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+        const acc = getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#2169e0';
+        const colors = kind === 'flame' ? ['#ff8a3d', '#ffb347', '#ff5b22', '#ffd166']
+          : [acc, '#ffd166', '#ff6b7d', '#3fd0a8', '#5aa2ff', '#b07cff', '#ffffff'];
+        const n = kind === 'big' ? 170 : kind === 'coins' ? 46 : 80;
+        for (let i = 0; i < n; i++) {
+          const fromTop = kind === 'coins';
+          parts.push({
+            x: fromTop ? Math.random() * W : W / 2 + (Math.random() - .5) * W * .25,
+            y: fromTop ? -20 - Math.random() * H * .4 : H * .32,
+            vx: fromTop ? (Math.random() - .5) * 1.2 : (Math.random() - .5) * (kind === 'big' ? 15 : 10),
+            vy: fromTop ? 2 + Math.random() * 3 : -4 - Math.random() * (kind === 'big' ? 11 : 8),
+            r: Math.random() * Math.PI, vr: (Math.random() - .5) * .3,
+            s: fromTop ? 9 + Math.random() * 5 : 4 + Math.random() * 5,
+            c: colors[i % colors.length], coin: fromTop, life: 0, max: 150 + Math.random() * 60
+          });
+        }
+        cv.classList.add('on');
+        if (!fxRaf) fxRaf = requestAnimationFrame(step);
+      }
+      function step() {
+        const cv = $('gmFx'), ctx = cv.getContext('2d'), dpr = cv.width / window.innerWidth;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        parts = parts.filter(p => p.life < p.max && p.y < window.innerHeight + 40);
+        parts.forEach(p => {
+          p.life++; p.vy += p.coin ? .06 : .22; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+          const fade = Math.min(1, (p.max - p.life) / 30);
+          ctx.globalAlpha = fade;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+          if (p.coin) {
+            ctx.scale(Math.abs(Math.cos(p.life / 9)) * .8 + .2, 1);
+            ctx.fillStyle = '#f6c445'; ctx.beginPath(); ctx.arc(0, 0, p.s, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#b9841a'; ctx.font = `bold ${p.s * 1.2}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('$', 0, 1);
+          } else {
+            ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+          }
+          ctx.restore();
+        });
+        ctx.globalAlpha = 1;
+        if (parts.length) fxRaf = requestAnimationFrame(step);
+        else { fxRaf = 0; ctx.clearRect(0, 0, cv.width, cv.height); cv.classList.remove('on'); }
+      }
+
+      // ── Little "+XP" pills and the big banners ──────────────────────────
+      function pill(xp, text, icon) {
+        if (!S.on) return;
+        const box = $('gmToasts'); if (!box) return;
+        const el = document.createElement('div');
+        el.className = 'gm-toast';
+        el.innerHTML = `<i class="fas ${icon || 'fa-star'}"></i>${xp ? `<b>+${num(xp)} XP</b>` : ''}<span>${h(text)}</span>`;
+        box.appendChild(el);
+        while (box.children.length > 3) box.firstChild.remove();
+        setTimeout(() => el.classList.add('out'), 2300);
+        setTimeout(() => el.remove(), 2700);
+      }
+      const queue = [];
+      let showing = null, bannerTimer = 0;
+      function banner(item) { if (!S.on) return; queue.push(item); if (!showing) nextBanner(); }
+      function nextBanner() {
+        const box = $('gmBanner');
+        showing = queue.shift() || null;
+        if (!box) return;
+        if (!showing) { box.classList.remove('show'); return; }
+        const it = showing;
+        box.innerHTML = `<div class="gm-bn gm-bn-${it.kind}"><span class="gm-bn-art">${it.art}</span>
+          <span class="gm-bn-text"><small>${h(it.kicker)}</small><b>${h(it.title)}</b>${it.sub ? `<span>${h(it.sub)}</span>` : ''}</span></div>`;
+        box.classList.remove('show');
+        void box.offsetWidth;
+        box.classList.add('show');
+        document.documentElement.style.setProperty('--gm-bn-h', ((box.firstElementChild || box).offsetHeight + 8) + 'px');
+        if (it.fx) burst(it.fx);
+        if (it.sound) sfx(it.sound);
+        if (it.buzz) buzz(it.buzz);
+        clearTimeout(bannerTimer);
+        bannerTimer = setTimeout(() => { box.classList.remove('show'); setTimeout(nextBanner, 320); }, it.ms || 3400);
+      }
+      function clearBanners() { queue.length = 0; clearTimeout(bannerTimer); showing = null; const b = $('gmBanner'); if (b) b.classList.remove('show'); }
+      const medal = b => `<span class="gm-medal t${b.tier}"><i class="fas ${b.icon}"></i></span>`;
+
+      // ── The main loop: work out the score, reward what changed ──────────
+      let lastQ = null, lastStreak = 0;
+      function ensureDay(q, xp) {
+        if (S.day && S.day.date === q.today && Array.isArray(S.day.quests)) return;
+        S.day = { date: q.today, quests: pickQuests(q.today, q), done: {}, swept: false, ev: {}, xp0: xp, streakSeen: 0 };
+      }
+      function reasonFor(d) {
+        if (d('payments') > 0) return ['Payment recorded', 'fa-coins'];
+        if (d('won') > 0) return ['Quote won', 'fa-handshake'];
+        if (d('sent') > 0) return [d('sent') > 1 ? d('sent') + ' invoices sent' : 'Invoice sent', 'fa-paper-plane'];
+        if (d('jobs') > 0) return [d('jobs') > 1 ? d('jobs') + ' jobs logged' : 'Job logged', 'fa-briefcase'];
+        if (d('quotes') > 0) return ['Quote sent', 'fa-file-signature'];
+        if (d('signed') > 0) return ['Customer signature', 'fa-signature'];
+        if (d('refrig') > 0) return ['Refrigerant logged', 'fa-snowflake'];
+        if (d('redTags') > 0) return ['Red tag written', 'fa-triangle-exclamation'];
+        if (d('units') > 0) return ['Unit saved', 'fa-screwdriver-wrench'];
+        if (d('reminders') > 0) return ['Service reminder set', 'fa-bell'];
+        if (d('plenums') > 0 || d('pipes') > 0) return ['Layout saved', 'fa-cube'];
+        if (d('desc') > 0) return ['Good description', 'fa-feather-pointed'];
+        if (d('min') > 0) return ['Hours added', 'fa-clock'];
+        return ['Nice work', 'fa-star'];
+      }
+
+      function run(opts) {
+        opts = opts || {};
+        syncExternal();
+        let q;
+        try { q = compute(); } catch (e) { console.warn('[Game] could not read the data', e); return; }
+        const { c, t } = q;
+        const streak = streakOf(q.dates, q.today);
+        S.best = Math.max(S.best || 0, streak);
+        c.best = S.best;
+        c.sweeps = S.sweeps || 0;
+        const quiet = opts.silent || !S.on;
+
+        if (!S.last) {
+          // First run: what's already done counts, without fanfare
+          S.earned = {};
+          BADGES.forEach(b => { if (qualifies(b, c)) S.earned[b.id] = q.today; });
+          S.last = c;
+          S.xpLast = totalXp(c);
+          ensureDay(q, S.xpLast);
+          S.day.streakSeen = streak;
+          lastQ = q; lastStreak = streak;
+          save();
+          render();
+          if (!S.welcomed && S.on) {
+            S.welcomed = true; save();
+            const L = levelInfo(S.xpLast), nb = Object.keys(S.earned).length;
+            setTimeout(() => banner({ kind: 'welcome', art: emblem(L.lv, 'gm-emblem-lg'), kicker: 'New: levels and badges',
+              title: `Level ${L.lv} · ${L.rank.title}`,
+              sub: S.xpLast ? `Your work so far earned ${num(S.xpLast)} XP and ${nb} badge${nb === 1 ? '' : 's'}. Tap to look.` : 'Every job you log earns XP. Tap to look.',
+              fx: S.xpLast ? 'small' : '', ms: 5200 }), 1400);
+          }
+          return;
+        }
+
+        const last = S.last, xpBefore = S.xpLast || 0;
+        const d = k => (c[k] || 0) - (last[k] || 0);
+        ensureDay(q, xpBefore);
+        const day = S.day;
+        ['sent', 'quotes', 'signed', 'units', 'reminders'].forEach(k => { const v = d(k); if (v > 0) day.ev[k] = (day.ev[k] || 0) + v; });
+        const baseGain = baseXp(c) - baseXp(last);
+        const bulk = d('jobs') > 15 || baseGain > 4000;
+        const shows = [];
+
+        if (baseGain > 0 && !quiet) {
+          const [why, icon] = bulk ? ['Work added', 'fa-briefcase'] : reasonFor(d);
+          pill(baseGain, why, icon);
+          if (!bulk && baseGain >= 10) sfx(d('payments') > 0 ? 'coin' : 'xp');
+        }
+        if (!bulk && d('payments') > 0) {
+          shows.push({ kind: 'paid', art: '<span class="gm-coin">$</span>', kicker: 'Cha-ching!', title: `${cents(c.collected - last.collected)} collected`,
+            sub: c.owingN ? `${cents(c.owing)} still owing on ${c.owingN} invoice${c.owingN === 1 ? '' : 's'}` : 'Nothing else owing. All square!', fx: 'coins', sound: 'coin', buzz: [20, 40, 20] });
+        }
+        if (!bulk && d('archDays') === 1 && t.lastDay) {
+          const today = Math.max(0, totalXp(c) - (day.xp0 || 0));
+          shows.push({ kind: 'day', art: '<span class="gm-bn-ico"><i class="fas fa-flag-checkered"></i></span>', kicker: 'Day wrapped',
+            title: `${hrs(t.lastDay.min)} · ${t.lastDay.jobs} job${t.lastDay.jobs === 1 ? '' : 's'}`, sub: today ? `+${num(today)} XP today. See you tomorrow!` : 'Nice work today.', fx: 'small', sound: 'quest' });
+        }
+        if (streak > (day.streakSeen || 0) && streak >= 2 && t.jobs > 0 && !bulk) {
+          shows.push({ kind: 'streak', art: '<span class="gm-bn-ico gm-flame"><i class="fas fa-fire"></i></span>', kicker: 'Streak',
+            title: `${streak}-day streak`, sub: streak >= S.best && streak > 2 ? 'Your best yet. Keep it going tomorrow!' : 'Keep it going tomorrow!', fx: 'flame', sound: 'xp', buzz: [15] });
+        }
+        day.streakSeen = Math.max(day.streakSeen || 0, streak);
+
+        // Quests
+        let questsDone = 0;
+        day.quests.forEach(id => {
+          const Q = QUEST_BY_ID[id];
+          if (!Q || day.done[id]) return;
+          if (questVal(Q, q) >= Q.goal) {
+            day.done[id] = true; S.questXp = (S.questXp || 0) + QUEST_XP; questsDone++;
+            if (!quiet) { pill(QUEST_XP, 'Quest done: ' + Q.title, 'fa-circle-check'); sfx('quest'); buzz([12]); }
+          }
+        });
+        if (questsDone && !day.swept && day.quests.every(id => day.done[id])) {
+          day.swept = true; S.sweeps = (S.sweeps || 0) + 1; S.questXp += SWEEP_XP; c.sweeps = S.sweeps;
+          shows.push({ kind: 'sweep', art: '<span class="gm-bn-ico"><i class="fas fa-broom"></i></span>', kicker: 'Clean sweep!',
+            title: 'All 3 quests done', sub: `+${SWEEP_XP} XP bonus. New quests tomorrow.`, fx: 'big', sound: 'badge', buzz: [20, 30, 20] });
+        }
+
+        // Badges (kept once earned)
+        const fresh = BADGES.filter(b => !S.earned[b.id] && qualifies(b, c));
+        fresh.forEach(b => { S.earned[b.id] = q.today; });
+        if (fresh.length > 2) {
+          shows.push({ kind: 'badge', art: medal(fresh[fresh.length - 1]), kicker: `${fresh.length} badges earned`,
+            title: fresh.map(b => b.name).slice(0, 3).join(', ') + (fresh.length > 3 ? '…' : ''),
+            sub: `+${num(fresh.reduce((s, b) => s + TIER[b.tier].xp, 0))} XP`, fx: 'big', sound: 'badge', buzz: [20, 30, 20] });
+        } else {
+          fresh.forEach(b => shows.push({ kind: 'badge', art: medal(b), kicker: `Badge earned · ${TIER[b.tier].name}`, title: b.name,
+            sub: `${b.desc}. +${TIER[b.tier].xp} XP`, fx: b.tier >= 3 ? 'big' : 'small', sound: 'badge', buzz: [20, 30, 20] }));
+        }
+
+        const xpNow = totalXp(c), lvB = levelOf(xpBefore), lvA = levelOf(xpNow);
+        if (lvA > lvB) {
+          const R = rankOf(lvA), newRank = R.i > rankOf(lvB).i;
+          shows.unshift({ kind: 'level', art: emblem(lvA, 'gm-emblem-lg'), kicker: newRank ? 'New rank!' : 'Level up!', title: `Level ${lvA}`,
+            sub: newRank ? `You're now a ${R.title}` : R.title, fx: 'big', sound: 'level', buzz: [30, 40, 30, 40, 60], ms: 4200 });
+        }
+        S.last = c; S.xpLast = xpNow;
+        lastQ = q; lastStreak = streak;
+        save();
+        render(lvA > lvB);
+        if (!quiet) shows.forEach(banner);
+      }
+      let runTimer = 0;
+      const schedule = () => { clearTimeout(runTimer); runTimer = setTimeout(() => { try { run(); } catch (e) { console.warn('[Game]', e); } }, 450); };
+
+      // ── Drawing ─────────────────────────────────────────────────────────
+      function render(pop) {
+        document.body.classList.toggle('game-off', !S.on);
+        if (!lastQ) return;
+        const L = levelInfo(S.xpLast || 0), q = lastQ, day = S.day || { quests: [], done: {} };
+        const doneN = day.quests.filter(id => day.done[id]).length;
+        const todayXp = Math.max(0, (S.xpLast || 0) - (day.xp0 || 0));
+        // Header chip
+        const fg = $('gmRingFg');
+        if (fg) fg.style.strokeDashoffset = String(97.4 * (1 - L.pct / 100));
+        const lvEl = $('gmChipLv'); if (lvEl) lvEl.textContent = L.lv;
+        const chip = $('gmChip');
+        if (chip) {
+          chip.className = 'gm-chip r' + L.rank.i + (lastStreak ? ' lit' : '') + (pop ? ' pop' : '');
+          chip.setAttribute('aria-label', `Level ${L.lv}, ${L.rank.title}. ${lastStreak}-day streak. Open the trophy room`);
+        }
+        const sn = $('gmChipStreakN'); if (sn) sn.textContent = lastStreak;
+        // Timesheet card
+        const card = $('gmCard');
+        if (card) {
+          card.innerHTML = `${emblem(L.lv)}
+            <span class="gm-card-mid">
+              <span class="gm-card-top"><b>${h(L.rank.title)}</b>${todayXp ? `<span class="gm-today">+${num(todayXp)} XP today</span>` : ''}</span>
+              <span class="gm-bar"><i style="width:${L.pct.toFixed(1)}%"></i></span>
+              <small>${num(L.toNext)} XP to Level ${L.lv + 1}</small>
+            </span>
+            <span class="gm-card-q"><span class="gm-dots">${day.quests.map(id => `<i class="${day.done[id] ? 'on' : ''}"></i>`).join('')}</span><small>${doneN}/3 quests</small></span>`;
+          card.setAttribute('aria-label', `Level ${L.lv}, ${L.rank.title}. ${doneN} of 3 daily quests done. Open the trophy room`);
+        }
+        // More
+        const me = $('gmMoreEmblem');
+        if (me) { me.className = `li-ico gm-emblem r${L.rank.i}`; me.innerHTML = `<b>${L.lv}</b>`; }
+        const ms = $('gmMoreSub');
+        if (ms) ms.textContent = `${L.rank.title} · ${Object.keys(S.earned).length} of ${BADGES.length} badges · ${lastStreak}-day streak`;
+        // Settings
+        const on = $('gmOnToggle'); if (on) on.checked = !!S.on;
+        const so = $('gmSoundToggle'); if (so) so.checked = !!S.sound;
+        const gl = $('gmGoal'); if (gl && document.activeElement !== gl) gl.value = S.goal || 40;
+        if ($('gameModal') && $('gameModal').classList.contains('show')) renderRoom();
+      }
+
+      let pickedBadge = null;
+      function badgeInfoHtml(b) {
+        const c = (S.last || {}), got = S.earned[b.id];
+        const [v, n] = badgeProgress(b, Object.assign({}, c, { best: S.best || 0, sweeps: S.sweeps || 0 }));
+        const when = got ? parseYmd(got) : null;
+        return `${medal(b)}<span><b>${h(b.name)}</b> <em class="gm-tier t${b.tier}">${TIER[b.tier].name} · +${TIER[b.tier].xp} XP</em>
+          <span class="gm-dim">${h(b.desc)}.</span>
+          ${got ? `<span class="gm-got"><i class="fas fa-check"></i> Earned${when ? ' ' + when.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : ''}</span>`
+            : `<span class="gm-bar sm"><i style="width:${Math.min(100, v / n * 100).toFixed(1)}%"></i></span><span class="gm-dim">${fmtUnit(v, b.unit)} of ${fmtUnit(n, b.unit)}</span>`}</span>`;
+      }
+      function renderRoom() {
+        const room = $('gmRoom'); if (!room || !lastQ) return;
+        const q = lastQ, c = S.last || q.c, t = q.t, L = levelInfo(S.xpLast || 0), day = S.day || { quests: [], done: {}, ev: {} };
+        const todayXp = Math.max(0, (S.xpLast || 0) - (day.xp0 || 0));
+        // Week strip
+        const mon = parseYmd(q.weekStart), set = new Set(q.dates), names = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+        const week = names.map((nm, i) => {
+          const d = new Date(mon); d.setDate(mon.getDate() + i);
+          const k = ymd(d), on = set.has(k), isToday = k === q.today;
+          return `<span class="gm-wd${on ? ' on' : ''}${isToday ? ' today' : ''}${i > 4 ? ' wknd' : ''}"><i class="fas ${on ? 'fa-fire' : 'fa-circle'}"></i><small>${nm}</small></span>`;
+        }).join('');
+        const goalMin = (S.goal || 40) * 60, wk = Math.min(1, t.weekMin / goalMin), R = 42, CIRC = 2 * Math.PI * R;
+        const quests = day.quests.map(id => {
+          const Q = QUEST_BY_ID[id]; if (!Q) return '';
+          const v = questVal(Q, q), done = !!day.done[id];
+          return `<div class="gm-quest${done ? ' done' : ''}"><span class="gm-q-ico"><i class="fas ${done ? 'fa-check' : Q.icon}"></i></span>
+            <span class="gm-q-text"><b>${h(Q.title)}</b><span class="gm-bar sm"><i style="width:${done ? 100 : Math.min(100, v / Q.goal * 100).toFixed(1)}%"></i></span>
+            <small>${done ? 'Done' : questText(Q, v)}</small></span><span class="gm-q-xp">+${QUEST_XP}</span></div>`;
+        }).join('');
+        const groups = [];
+        BADGES.forEach(b => { let g = groups.find(x => x.g === b.g); if (!g) groups.push(g = { g: b.g, list: [] }); g.list.push(b); });
+        const nGot = Object.keys(S.earned).filter(id => BADGES.some(b => b.id === id)).length;
+        const badges = groups.map(g => `<div class="gm-bgroup"><h6>${h(g.g)}</h6><div class="gm-badges">${g.list.map(b =>
+          `<button type="button" class="gm-badge${S.earned[b.id] ? ' got' : ''}${pickedBadge === b.id ? ' picked' : ''}" data-badge="${b.id}" aria-label="${h(b.name)}${S.earned[b.id] ? ', earned' : ', not earned yet'}">
+            ${medal(b)}<small>${h(b.name)}</small></button>`).join('')}</div></div>`).join('');
+        const picked = BADGES.find(b => b.id === pickedBadge);
+        const stats = [
+          ['fa-briefcase', num(c.jobs), 'jobs'], ['fa-clock', num(Math.floor((c.min || 0) / 60)), 'hours'], ['fa-calendar-check', num(c.days), 'days worked'],
+          ['fa-fire', num(S.best), 'best streak'], ['fa-file-invoice-dollar', num(c.sent), 'invoices sent'], ['fa-sack-dollar', money(c.invoiced), 'invoiced'],
+          ['fa-coins', money(c.collected), 'collected'], ['fa-handshake', num(c.won), 'quotes won'], ['fa-snowflake', num(c.refrig), 'refrigerant records'],
+          ['fa-screwdriver-wrench', num(c.units), 'units saved'], ['fa-triangle-exclamation', num(c.redTags), 'red tags'], ['fa-cube', num((c.plenums || 0) + (c.pipes || 0)), 'layouts']
+        ].map(([ic, v, l]) => `<div class="gm-stat"><i class="fas ${ic}"></i><b>${v}</b><small>${l}</small></div>`).join('');
+        const ranks = RANKS.map((name, i) => {
+          const from = i * 3 + 1, cls = i < L.rank.i ? 'past' : i === L.rank.i ? 'now' : 'next';
+          return `<li class="${cls}">${emblem(from)}<span><b>${name}</b><small>${i === RANKS.length - 1 ? `Level ${from} and up` : `Levels ${from}–${from + 2}`} · ${num(xpFor(from))} XP</small></span>${cls === 'now' ? '<em>You</em>' : cls === 'past' ? '<i class="fas fa-check"></i>' : '<i class="fas fa-lock"></i>'}</li>`;
+        }).join('');
+        room.innerHTML = `
+          <section class="gm-hero r${L.rank.i}">
+            ${emblem(L.lv, 'gm-emblem-xl')}
+            <div class="gm-hero-text">
+              <small>Level ${L.lv}</small>
+              <h4>${h(L.rank.title)}</h4>
+              <span class="gm-bar"><i style="width:${L.pct.toFixed(1)}%"></i></span>
+              <p>${num(L.xp - L.cur)} / ${num(L.next - L.cur)} XP · <b>${num(L.toNext)}</b> to Level ${L.lv + 1}</p>
+              <p class="gm-dim">${L.nextRank ? `${h(L.nextRank.name)} at Level ${L.nextRank.lv}` : 'The top rank. Every 3 levels adds a star to your title.'} · ${num(L.xp)} XP in all</p>
+            </div>
+          </section>
+          <section class="gm-sec gm-streak-sec">
+            <div class="gm-streak-big${lastStreak ? ' lit' : ''}"><i class="fas fa-fire"></i><b>${lastStreak}</b><span>day streak<small>Best ${num(S.best)}</small></span></div>
+            <div class="gm-week">${week}</div>
+            <p class="gm-dim">Log a job every weekday to keep the fire going. Weekends never break it.</p>
+          </section>
+          <section class="gm-sec">
+            <div class="gm-sec-h"><h5>Today's quests</h5>${todayXp ? `<span class="gm-today">+${num(todayXp)} XP today</span>` : ''}</div>
+            ${quests}
+            <p class="gm-dim">${day.swept ? '<i class="fas fa-broom"></i> Clean sweep! New quests tomorrow.' : `Finish all three for a +${SWEEP_XP} XP clean sweep. New quests every day.`}</p>
+          </section>
+          <section class="gm-sec gm-week-sec">
+            <svg class="gm-wring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" class="bg"/><circle cx="50" cy="50" r="${R}" class="fg" style="stroke-dasharray:${CIRC.toFixed(1)};stroke-dashoffset:${(CIRC * (1 - wk)).toFixed(1)}"/></svg>
+            <div><h5>This week</h5><b class="gm-wk-big">${hrs(t.weekMin)}</b><span class="gm-dim"> of your ${S.goal || 40} h goal · ${t.weekJobs} job${t.weekJobs === 1 ? '' : 's'}</span>
+              <p class="gm-dim">${wk >= 1 ? '<i class="fas fa-trophy"></i> Goal reached!' : `${hrs(Math.max(0, goalMin - t.weekMin))} to go. Change the goal in Settings → Game.`}</p></div>
+          </section>
+          <section class="gm-sec">
+            <div class="gm-sec-h"><h5>Badges</h5><span class="gm-dim">${nGot} of ${BADGES.length}</span></div>
+            <div class="gm-badge-info" id="gmBadgeInfo">${picked ? badgeInfoHtml(picked) : '<span class="gm-dim">Tap a badge to see how to earn it.</span>'}</div>
+            ${badges}
+          </section>
+          <section class="gm-sec"><h5>Career</h5><div class="gm-stats">${stats}</div></section>
+          <section class="gm-sec"><h5>Ranks</h5><ol class="gm-ranks">${ranks}</ol></section>
+          <section class="gm-sec"><h5>How to earn XP</h5>
+            <ul class="gm-rules">
+              <li><span>Each job you log</span><b>+25</b></li>
+              <li><span>Each hour on the clock</span><b>+10</b></li>
+              <li><span>Each day you work</span><b>+20</b></li>
+              <li><span>A full description (40+ letters)</span><b>+5</b></li>
+              <li><span>Invoice sent, plus 1 for every $25</span><b>+40</b></li>
+              <li><span>Payment recorded, plus 1 for every $25</span><b>+30</b></li>
+              <li><span>Quote sent · customer says yes</span><b>+20 · +60</b></li>
+              <li><span>Customer signature</span><b>+15</b></li>
+              <li><span>Refrigerant record or red tag</span><b>+30</b></li>
+              <li><span>Unit saved · service reminder set</span><b>+20 · +10</b></li>
+              <li><span>Plenum or pipe layout saved</span><b>+40</b></li>
+              <li><span>Daily quest · all three</span><b>+50 · +100</b></li>
+              <li><span>Badges</span><b>+50 to +1,000</b></li>
+            </ul>
+            <p class="gm-dim">Points come from what is saved in the app, so they come back with a backup. Delete a job and its points go too.</p>
+          </section>
+          <div class="gm-room-foot">
+            <button type="button" class="btn btn-ghost" id="gmRoomSound"><i class="fas ${S.sound ? 'fa-volume-high' : 'fa-volume-xmark'}"></i> Sound effects: ${S.sound ? 'On' : 'Off'}</button>
+          </div>`;
+      }
+
+      function openRoom() {
+        clearBanners();
+        const m = $('gameModal'); if (!m) return;
+        if (window.closeMoreSheet) { try { window.closeMoreSheet(); } catch (e) {} }
+        const sd = $('settingsDrawer');
+        if (sd && sd.classList.contains('show')) { const cb = $('closeSettingsBtn'); if (cb) cb.click(); }
+        renderRoom();
+        m.classList.add('show'); m.setAttribute('aria-hidden', 'false');
+        const body = m.querySelector('.saved-materials-body'); if (body) body.scrollTop = 0;
+      }
+      function closeRoom() { const m = $('gameModal'); if (!m) return; m.classList.remove('show'); m.setAttribute('aria-hidden', 'true'); }
+      window.openTrophyRoom = openRoom;
+
+      // ── Wiring ──────────────────────────────────────────────────────────
+      // Every save the app makes also goes to localStorage: watch those.
+      try {
+        const proto = Storage.prototype, oSet = proto.setItem, oDel = proto.removeItem;
+        proto.setItem = function (k) { try { return oSet.apply(this, arguments); } finally { if (this === window.localStorage && WATCH.has(String(k))) schedule(); } };
+        proto.removeItem = function (k) { try { return oDel.apply(this, arguments); } finally { if (this === window.localStorage && WATCH.has(String(k))) schedule(); } };
+      } catch (e) {}
+
+      function wire() {
+        ['gmChip', 'gmCard', 'gmMore', 'gmOpenRoom'].forEach(id => { const el = $(id); if (el) el.addEventListener('click', openRoom); });
+        const cl = $('gmCloseBtn'); if (cl) cl.addEventListener('click', closeRoom);
+        const m = $('gameModal');
+        if (m) m.addEventListener('click', e => {
+          if (e.target === m) { closeRoom(); return; }
+          const b = e.target.closest && e.target.closest('[data-badge]');
+          if (b) {
+            pickedBadge = b.dataset.badge;
+            m.querySelectorAll('.gm-badge.picked').forEach(x => x.classList.remove('picked'));
+            b.classList.add('picked');
+            const info = $('gmBadgeInfo'), B = BADGES.find(x => x.id === pickedBadge);
+            if (info && B) { info.innerHTML = badgeInfoHtml(B); info.classList.remove('flash'); void info.offsetWidth; info.classList.add('flash'); }
+            return;
+          }
+          if (e.target.closest && e.target.closest('#gmRoomSound')) { setSound(!S.sound); renderRoom(); }
+        });
+        const bn = $('gmBanner'); if (bn) bn.addEventListener('click', openRoom);
+        const on = $('gmOnToggle');
+        if (on) on.addEventListener('change', () => {
+          S.on = on.checked; save();
+          if (!S.on) { clearBanners(); const tb = $('gmToasts'); if (tb) tb.innerHTML = ''; }
+          render();
+          if (S.on && window.showToast) window.showToast('Levels and badges are on. Have fun!', 'success');
+        });
+        const so = $('gmSoundToggle'); if (so) so.addEventListener('change', () => setSound(so.checked));
+        const gl = $('gmGoal');
+        if (gl) gl.addEventListener('change', () => {
+          const v = Math.round(+gl.value);
+          S.goal = v >= 1 && v <= 100 ? v : 40; gl.value = S.goal; save(); render();
+        });
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) schedule(); });
+        setInterval(() => { if (S.day && S.day.date !== ymd(new Date())) schedule(); }, 60000);
+        // Phones only play sound after a tap
+        document.addEventListener('pointerdown', () => { if (S.sound) audio(); }, { once: true, passive: true });
+      }
+      function setSound(v) {
+        S.sound = !!v; save(); render();
+        if (S.sound) sfx('badge', true);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        wire();
+        try { run({ startup: true }); } catch (e) { console.warn('[Game]', e); }
       });
     })();
     </script>
