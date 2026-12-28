@@ -510,11 +510,11 @@
       @media (prefers-reduced-motion: reduce) { .dg-order .dg-opt.no { animation: none; } }
       .dg-help { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 12px; }
       .dg-help > small { grid-column: 1 / -1; color: var(--d); font-size: 13px; }
-      #driveGame .dg-call { display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 7px 10px; border: 1px solid #46535e; border-radius: 8px; background: transparent; color: #f1efe8; text-align: left; font-size: 14px; font-weight: 600; line-height: 1.2; }
-      #driveGame .dg-call:only-of-type { grid-column: 1 / -1; }
-      #driveGame .dg-call i { color: var(--b); flex: 0 0 auto; }
-      #driveGame .dg-call small { display: block; margin-top: 2px; color: var(--d); font-size: 12.5px; font-weight: 500; }
-      #driveGame .dg-call:disabled { opacity: .45; }
+      #driveGame .dg-ring { display: flex; align-items: center; gap: 9px; min-height: 48px; padding: 7px 10px; border: 1px solid #46535e; border-radius: 8px; background: transparent; color: #f1efe8; text-align: left; font-size: 14px; font-weight: 600; line-height: 1.2; }
+      #driveGame .dg-ring:only-of-type { grid-column: 1 / -1; }
+      #driveGame .dg-ring i { color: var(--b); flex: 0 0 auto; }
+      #driveGame .dg-ring small { display: block; margin-top: 2px; color: var(--d); font-size: 12.5px; font-weight: 500; }
+      #driveGame .dg-ring:disabled { opacity: .45; }
       .dg-tip { background: #22323f; border-radius: 4px 12px 12px 12px; padding: 9px 13px 10px; margin: 10px 0; }
       .dg-tip small { display: flex; align-items: center; gap: 7px; color: var(--b); font-size: 12.5px; font-weight: 600; }
       .dg-tip p, .dg-ask .dg-tip p { margin: 3px 0 0; color: #f1efe8; font-size: 15px; font-weight: 400; }
@@ -522,7 +522,7 @@
       #driveGame .dg-chk.tell { box-shadow: inset 0 0 0 1px var(--b); }
       #driveGame .dg-order .dg-opt i.num { color: var(--y); }
       #driveGame .dg-order .dg-opt.yes i.num { color: #10240f; }
-      @media (max-width: 350px) { #driveGame .dg-call i { display: none; } }
+      @media (max-width: 350px) { #driveGame .dg-ring i { display: none; } }
       #driveGame .dg-eq.sm { height: clamp(84px, 17vh, 170px); object-fit: cover; object-position: 50% 45%; }
       #driveGame .dg-eq.sm { object-position: 50% 25%; }
       @media (max-height: 600px) { #driveGame .dg-eq.sm { height: 66px; } }
@@ -2510,7 +2510,7 @@
         'Contractor registration': 'That one is about the company.', 'Your gas technician certificate': 'That one is about you.', 'The pressure test record': 'How much pressure, for how long, and who did it.', 'The written notice to the owner': 'Anything you shut off, they get in writing.'
       };
       const HELPXP = { sup: 5, tech: 15 }, SUPSAY = ['Thank you for holding.', 'You were caller nine.', 'Can I get the model and serial? Thanks.', 'I have the wiring diagram open.', 'That is in the manual, near the back.', 'We get that one a lot.', 'Sorry about the music.', 'Okay, tell me what you are reading.'], TECHSAY = ['Yeah, I have seen that one.', 'Had the same thing last week.', 'I am on a roof, so I will be quick.', 'You owe me a coffee.', 'Good thing you called.', 'Read me what you have. Okay.', 'Took me an hour the first time.', 'Hang on, let me get off this ladder.'];
-      const supWait = () => { const h = W ? W.clock / 60 % 24 : 12; return h >= 18 || h < 7 ? 25 : 15; }, helpBtn = (k, i, n, s, off) => `<button type="button" class="dg-call" data-help="${k}"${off ? ' disabled' : ''}><i class="fas ${i}"></i><span>${n}<small>${s}</small></span></button>`;
+      const supWait = () => { const h = W ? W.clock / 60 % 24 : 12; return h >= 18 || h < 7 ? 25 : 15; }, helpBtn = (k, i, n, s, off) => `<button type="button" class="dg-ring" data-help="${k}"${off ? ' disabled' : ''}><i class="fas ${i}"></i><span>${n}<small>${s}</small></span></button>`;
       const helpRow = (off, only) => `<div class="dg-help"><small>${only ? 'Not sure?' : 'Not sure? Call somebody'}</small>${only === 'tech' ? '' : helpBtn('sup', 'fa-headset', 'Tech support', `${supWait()} min, ${HELPXP.sup} XP`, off)}${helpBtn('tech', 'fa-phone', only ? 'Call another technician' : 'Another technician', `${HELPXP.tech} XP`, off)}</div>`;
       // The XP comes off what this call earns. With no call on the go it comes off the next one
       function phone(k) { const o = G.job || G; o.hx = (o.hx || 0) + HELPXP[k]; if (k === 'sup') W.clock += supWait(); sfx('ring'); saveG(); hud(); const L = k === 'sup' ? SUPSAY : TECHSAY; return { k, say: L[fl(R() * L.length)] }; }
