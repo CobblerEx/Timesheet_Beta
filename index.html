@@ -2339,14 +2339,15 @@
         if (!UI || !UI.says) return; const old = bubbles.find(b => b.p === p); if (old) { old.el.remove(); bubbles.splice(bubbles.indexOf(old), 1); } while (bubbles.length > 2) bubbles.shift().el.remove();
         const el = document.createElement('div'); el.className = 'dg-quip'; el.innerHTML = `<span>${esc(text)}</span><i></i>`; UI.says.appendChild(el); const b = { p, el, t0: W.t, end: W.t + 2 + text.length * .032, w: el.offsetWidth, h: el.offsetHeight }; bubbles.push(b); placeSays();
       }
-      // Sometimes they shout as they jump, sometimes they get up first, sometimes both
+      // Most people just get out of the way. About one in seven has something to say, as they jump or once they are up, and then the street is quiet for a while
+      let quiet = 0;
       function quip(p, up) {
         const car = t => W.look.ride === 'hatch' ? t.replace(/\btruck(s?)\b/g, 'car$1') : t;
-        if (up) { const s = who(); if (hyp(p.x - s.x, p.y - s.y) < 260 && (p.mum || luck() < .45)) speak(p, car(nextLine('after'))); p.mum = false; return; }
-        p.jumps = (p.jumps || 0) + 1; jumps = jumps.filter(t => W.t - t < 5); jumps.push(W.t); p.mum = luck() < .15; if (p.mum) return;
+        if (up) { const s = who(); if (p.mum && hyp(p.x - s.x, p.y - s.y) < 260) speak(p, car(nextLine('after'))); p.mum = false; return; }
+        p.jumps = (p.jumps || 0) + 1; jumps = jumps.filter(t => W.t - t < 5); jumps.push(W.t); p.mum = false; if (W.t < quiet || luck() > .15) return; quiet = W.t + 45 + luck() * 75; if (luck() < .35) { p.mum = true; return; }
         const L = moods(p); speak(p, car(nextLine(L[0] === 'again' || L.length && luck() < .3 + Math.min(.3, L.length * .06) ? any1(L) : 'any')));
       }
-      const hush = () => { bubbles.splice(0).forEach(b => b.el.remove()); jumps = []; };
+      const hush = () => { bubbles.splice(0).forEach(b => b.el.remove()); jumps = []; quiet = 0; };
       // Keep each bubble over its person. When they leave the screen it waits at the edge until it has been read
       function placeSays() {
         if (!bubbles.length) return; const k = UI.cv.clientWidth / R3.w, vw = UI.el.clientWidth, vh = UI.el.clientHeight, card = UI.card.parentNode.getBoundingClientRect(), map = UI.mapc.parentNode.getBoundingClientRect(), ped = UI.act.parentNode.getBoundingClientRect(), done = [];
